@@ -5,7 +5,7 @@ Nothing here has been run yet. Each external action (creating a public repo, pus
 ## 1. Pre-flight (safe, local)
 
 - [x] `npm run build`
-- [x] `npm test` (40 tests)
+- [x] `npm test` (46 tests)
 - [x] `npm run plugin:validate` → "Plugin daily-paper is valid."
 - [x] `openclaw plugins lint --root .` → complete (only a typebox codegen warning)
 - [x] `node dist/cli-standalone.js demo --dir /tmp/dp-demo` → PNG renders
@@ -27,7 +27,7 @@ gh repo create maplepaladin73/openclaw-plugin-daily-paper --public \
 - Confirm the account/org name first (`gh auth status`).
 - Add topics: `openclaw`, `openclaw-plugin`, `newspaper`, `family`, `ai-agent`.
 - Put the sample image at the top of the README? It is already linked as `docs/sample-edition.png`; add an inline `<img>` line if desired.
-- Tag `v0.1.0` once published.
+- Tag `v0.1.1` once published (0.1.0 was the initial package; 0.1.1 adds verify and security hardening).
 
 ## 3. ClawHub
 

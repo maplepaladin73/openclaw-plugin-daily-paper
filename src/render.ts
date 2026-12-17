@@ -46,15 +46,68 @@ function esc(v: unknown): string {
   return escapeHtml(v);
 }
 
+const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
+
+function sniffImageMime(buf: Buffer): string | null {
+  if (buf.length >= 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return "image/png";
+  }
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  if (buf.length >= 6 && (buf.subarray(0, 6).toString("ascii") === "GIF87a" || buf.subarray(0, 6).toString("ascii") === "GIF89a")) {
+    return "image/gif";
+  }
+  if (buf.length >= 12 && buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP") {
+    return "image/webp";
+  }
+  return null;
+}
+
+function insideDir(root: string, target: string): boolean {
+  const rel = path.relative(root, target);
+  return Boolean(rel) && !rel.startsWith("..") && !path.isAbsolute(rel);
+}
+
 function imageOrNull(p: string | undefined, baseDir: string, warnings: string[], label: string): string | null {
   if (!p) return null;
-  const file = resolveFrom(baseDir, p);
-  if (!exists(file)) {
+  const clean = typeof p === "string" ? p.trim() : "";
+  if (!clean || clean.includes("\0") || clean.startsWith("~") || path.isAbsolute(clean) || clean.includes("\\")) {
+    warnings.push(`${label}: image path must be a relative path inside the edition (${p})`);
+    return null;
+  }
+  if (clean.split("/").some((seg) => seg === "..")) {
+    warnings.push(`${label}: image path must stay inside the edition (${p})`);
+    return null;
+  }
+  let root: string;
+  let real: string;
+  try {
+    root = fs.realpathSync(baseDir);
+    real = fs.realpathSync(path.resolve(baseDir, clean));
+  } catch {
     warnings.push(`${label}: image not found (${p})`);
     return null;
   }
+  if (!insideDir(root, real)) {
+    warnings.push(`${label}: image path escapes the edition directory (${p})`);
+    return null;
+  }
   try {
-    return fileToDataUri(file);
+    const st = fs.statSync(real);
+    if (!st.isFile()) {
+      warnings.push(`${label}: image is not a regular file (${p})`);
+      return null;
+    }
+    if (st.size > MAX_IMAGE_BYTES) {
+      warnings.push(`${label}: image is larger than ${MAX_IMAGE_BYTES} bytes (${p})`);
+      return null;
+    }
+    const buf = fs.readFileSync(real);
+    const mime = sniffImageMime(buf);
+    if (!mime) {
+      warnings.push(`${label}: unsupported or invalid image file (${p})`);
+      return null;
+    }
+    return `data:${mime};base64,${buf.toString("base64")}`;
   } catch (err) {
     warnings.push(`${label}: image unreadable (${p}): ${String(err)}`);
     return null;

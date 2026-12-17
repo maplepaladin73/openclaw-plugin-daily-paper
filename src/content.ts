@@ -77,6 +77,28 @@ function isObj(v: unknown): v is Record<string, unknown> {
   return Boolean(v) && typeof v === "object" && !Array.isArray(v);
 }
 
+function rejectUnknown(obj: Record<string, unknown>, allowed: string[], pathName: string, errors: string[]): void {
+  for (const key of Object.keys(obj)) {
+    if (!allowed.includes(key)) errors.push(`${pathName}.${key}: unknown property`);
+  }
+}
+
+const ROOT_KEYS = [
+  "hero",
+  "hero_image",
+  "rail",
+  "stories",
+  "outings",
+  "boxes",
+  "run_sheet",
+  "horizon",
+  "word",
+  "doodles",
+  "art_prompts",
+  "signoff",
+  "tagline",
+];
+
 function str(v: unknown, max = 2000): string | null {
   if (typeof v === "number") v = String(v);
   if (typeof v !== "string") return null;
@@ -111,11 +133,13 @@ export function validateContent(content: unknown): ValidationResult {
   if (!isObj(content)) {
     return { ok: false, errors: ["content: root must be a JSON object"], warnings };
   }
+  rejectUnknown(content, ROOT_KEYS, "content", errors);
 
   // hero
   if (!isObj(content.hero)) {
     errors.push("hero: required object with headline and body");
   } else {
+    rejectUnknown(content.hero, ["headline", "body", "tag", "badge"], "hero", errors);
     checkText(content.hero.headline, "hero.headline", errors, 160);
     checkText(content.hero.body, "hero.body", errors, 900);
     if (content.hero.tag !== undefined) checkText(content.hero.tag, "hero.tag", errors, 40, false);
@@ -135,6 +159,7 @@ export function validateContent(content: unknown): ValidationResult {
         errors.push(`${p}: must be an object`);
         return;
       }
+      rejectUnknown(tile, ["title", "body", "icons", "color"], p, errors);
       checkText(tile.title, `${p}.title`, errors, 80);
       checkText(tile.body, `${p}.body`, errors, 320);
       if (tile.icons !== undefined) checkText(tile.icons, `${p}.icons`, errors, 64, false);
@@ -154,6 +179,7 @@ export function validateContent(content: unknown): ValidationResult {
           errors.push(`${p}: must be an object`);
           return;
         }
+        rejectUnknown(story, ["kicker", "headline", "body", "src", "image"], p, errors);
         checkText(story.kicker, `${p}.kicker`, errors, 60);
         checkText(story.headline, `${p}.headline`, errors, 160);
         checkText(story.body, `${p}.body`, errors, 700);
@@ -175,6 +201,7 @@ export function validateContent(content: unknown): ValidationResult {
           errors.push(`${p}: must be an object`);
           return;
         }
+        rejectUnknown(outing, ["when", "title", "body", "fit", "image"], p, errors);
         checkText(outing.when, `${p}.when`, errors, 80);
         checkText(outing.title, `${p}.title`, errors, 120);
         checkText(outing.body, `${p}.body`, errors, 500);
@@ -196,6 +223,7 @@ export function validateContent(content: unknown): ValidationResult {
           errors.push(`${p}: must be an object`);
           return;
         }
+        rejectUnknown(box, ["title", "items"], p, errors);
         checkText(box.title, `${p}.title`, errors, 60);
         if (!Array.isArray(box.items) || box.items.length === 0) {
           errors.push(`${p}.items: required non-empty array`);
@@ -212,6 +240,7 @@ export function validateContent(content: unknown): ValidationResult {
             errors.push(`${q}: must be a string or {label, text}`);
             return;
           }
+          rejectUnknown(item, ["label", "text"], q, errors);
           checkText(item.text, `${q}.text`, errors, 300);
           if (item.label !== undefined) checkText(item.label, `${q}.label`, errors, 60, false);
         });
@@ -228,6 +257,7 @@ export function validateContent(content: unknown): ValidationResult {
       content.run_sheet.forEach((item, i) => {
         if (typeof item === "string") checkText(item, `run_sheet[${i}]`, errors, 240);
         else if (isObj(item)) {
+          rejectUnknown(item, ["label", "text"], `run_sheet[${i}]`, errors);
           checkText(item.text, `run_sheet[${i}].text`, errors, 240);
           if (item.label !== undefined) checkText(item.label, `run_sheet[${i}].label`, errors, 60, false);
         } else errors.push(`run_sheet[${i}]: must be a string or {label, text}`);
@@ -251,6 +281,7 @@ export function validateContent(content: unknown): ValidationResult {
           errors.push(`${p}: must be an object`);
           return;
         }
+        rejectUnknown(item, ["label", "text"], p, errors);
         checkText(item.label, `${p}.label`, errors, 60);
         checkText(item.text, `${p}.text`, errors, 280);
       });
@@ -261,6 +292,7 @@ export function validateContent(content: unknown): ValidationResult {
   if (content.word !== undefined && content.word !== null) {
     if (!isObj(content.word)) errors.push("word: must be an object or null");
     else {
+      rejectUnknown(content.word, ["term", "def"], "word", errors);
       checkText(content.word.term, "word.term", errors, 60);
       checkText(content.word.def, "word.def", errors, 400);
     }
@@ -277,6 +309,7 @@ export function validateContent(content: unknown): ValidationResult {
           errors.push(`${p}: must be an object`);
           return;
         }
+        rejectUnknown(d, ["image", "caption"], p, errors);
         checkText(d.image, `${p}.image`, errors, 500);
         if (d.caption !== undefined) checkText(d.caption, `${p}.caption`, errors, 120, false);
       });
@@ -286,10 +319,72 @@ export function validateContent(content: unknown): ValidationResult {
   if (content.signoff !== undefined) checkText(content.signoff, "signoff", errors, 120, false);
   if (content.tagline !== undefined) checkText(content.tagline, "tagline", errors, 160, false);
 
+  if (content.art_prompts !== undefined) {
+    if (!isObj(content.art_prompts)) {
+      errors.push("art_prompts: must be an object");
+    } else {
+      rejectUnknown(content.art_prompts, ["hero", "stories", "outings", "doodles"], "art_prompts", errors);
+      if (content.art_prompts.hero !== undefined) checkText(content.art_prompts.hero, "art_prompts.hero", errors, 2000, false);
+      for (const key of ["stories", "outings", "doodles"] as const) {
+        const arr = content.art_prompts[key];
+        if (arr === undefined) continue;
+        if (!Array.isArray(arr)) {
+          errors.push(`art_prompts.${key}: must be an array of strings`);
+          continue;
+        }
+        if (arr.length > 8) errors.push(`art_prompts.${key}: at most 8 prompts`);
+        arr.forEach((p, i) => checkText(p, `art_prompts.${key}[${i}]`, errors, 2000));
+      }
+    }
+  }
+
   if (errors.length === 0 && Array.isArray(content.stories) && content.stories.length === 0) {
     warnings.push("stories is empty — the stories section will be omitted");
   }
   return { ok: errors.length === 0, errors, warnings };
+}
+
+function pickFields(value: unknown, keys: string[]): Record<string, unknown> | undefined {
+  if (!isObj(value)) return undefined;
+  const out: Record<string, unknown> = {};
+  for (const key of keys) if (value[key] !== undefined) out[key] = value[key];
+  return out;
+}
+
+export function sanitizeContent(content: unknown): EditionContent {
+  const c = isObj(content) ? content : {};
+  const out: Record<string, unknown> = {};
+  if (isObj(c.hero)) out.hero = pickFields(c.hero, ["headline", "body", "tag", "badge"]);
+  if (c.hero_image !== undefined) out.hero_image = c.hero_image;
+  if (Array.isArray(c.rail)) out.rail = c.rail.map((x) => pickFields(x, ["title", "body", "icons", "color"]));
+  if (Array.isArray(c.stories)) out.stories = c.stories.map((x) => pickFields(x, ["kicker", "headline", "body", "src", "image"]));
+  if (Array.isArray(c.outings)) out.outings = c.outings.map((x) => pickFields(x, ["when", "title", "body", "fit", "image"]));
+  if (Array.isArray(c.boxes)) {
+    out.boxes = c.boxes.map((b) => {
+      const box = pickFields(b, ["title", "items"]);
+      if (box && Array.isArray(box.items)) {
+        box.items = box.items.map((item) => (isObj(item) ? pickFields(item, ["label", "text"]) : item));
+      }
+      return box;
+    });
+  }
+  if (Array.isArray(c.run_sheet)) out.run_sheet = c.run_sheet.map((x) => (isObj(x) ? pickFields(x, ["label", "text"]) : x));
+  if (Array.isArray(c.horizon)) out.horizon = c.horizon.map((x) => (isObj(x) ? pickFields(x, ["label", "text"]) : x));
+  if (c.word === null) out.word = null;
+  else if (isObj(c.word)) out.word = pickFields(c.word, ["term", "def"]);
+  if (Array.isArray(c.doodles)) out.doodles = c.doodles.map((x) => pickFields(x, ["image", "caption"]));
+  if (isObj(c.art_prompts)) {
+    const ap = pickFields(c.art_prompts, ["hero", "stories", "outings", "doodles"]);
+    if (ap) {
+      for (const key of ["stories", "outings", "doodles"]) {
+        if (Array.isArray(ap[key])) ap[key] = (ap[key] as unknown[]).filter((x) => typeof x === "string");
+      }
+      out.art_prompts = ap;
+    }
+  }
+  if (c.signoff !== undefined) out.signoff = c.signoff;
+  if (c.tagline !== undefined) out.tagline = c.tagline;
+  return out as unknown as EditionContent;
 }
 
 export function normalizeBoxItems(items: unknown): BoxItem[] {

@@ -268,7 +268,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the full threat model and [docs/ARC
 ```bash
 npm install
 npm run build         # tsc → dist/
-npm test              # vitest: parser, validation, render, cron, discovery, verify tests (40)
+npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (46)
 npm run plugin:validate
 node dist/cli-standalone.js demo --dir /tmp/dp-demo
 ```

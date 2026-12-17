@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { editionPaths, loadConfig, type PaperConfig } from "./config.js";
-import { validateContent, type EditionContent, type ValidationResult } from "./content.js";
+import { sanitizeContent, validateContent, type EditionContent, type ValidationResult } from "./content.js";
 import { buildEditionHtml, renderEditionPng, type PressResult, type WireData } from "./render.js";
 import { applyStockImages } from "./stock.js";
 import { ensureDir, exists, readJson, writeJson } from "./util.js";
@@ -25,8 +25,9 @@ export function saveEditionContent(
   if (!validation.ok && !opts.force) throw new ContentValidationError(validation.errors);
   const paths = editionPaths(paperDir, date);
   ensureDir(paths.dir);
-  writeJson(paths.content, content);
-  return { contentPath: paths.content, validation, content: content as EditionContent };
+  const cleaned = sanitizeContent(content);
+  writeJson(paths.content, cleaned);
+  return { contentPath: paths.content, validation, content: cleaned };
 }
 
 export function loadEditionContent(paperDir: string, date: string): { content: EditionContent | null; contentPath: string } {

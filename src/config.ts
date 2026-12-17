@@ -1,5 +1,6 @@
 import path from "node:path";
-import { defaultPaperDir, ensureDir, exists, readJson, resolveFrom, writeJson } from "./util.js";
+import fs from "node:fs";
+import { assertEditionDate, defaultPaperDir, ensureDir, exists, readJson, resolveFrom, writeJson } from "./util.js";
 import { defaultArtConfig, type ArtConfig } from "./style.js";
 
 export interface PaperLocation {
@@ -172,7 +173,17 @@ export function resolveConfigFile(paperDir: string, config: PaperConfig, key: ke
 }
 
 export function editionDir(paperDir: string, date: string): string {
-  return path.join(paperDir, "editions", date);
+  const safeDate = assertEditionDate(date);
+  const editionsRoot = path.resolve(paperDir, "editions");
+  const dir = path.resolve(editionsRoot, safeDate);
+  if (path.dirname(dir) !== editionsRoot) throw new Error(`Edition date escapes the paper directory: ${date}`);
+  try {
+    if (fs.lstatSync(dir).isSymbolicLink()) throw new Error(`Edition directory must not be a symbolic link: ${dir}`);
+  } catch (e) {
+    if (e instanceof Error && e.message.includes("symbolic link")) throw e;
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+  }
+  return dir;
 }
 
 export function editionPaths(paperDir: string, date: string) {

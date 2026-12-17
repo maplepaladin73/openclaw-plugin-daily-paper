@@ -19,7 +19,7 @@ Every family has a morning problem. The weather is in one app, the day's schedul
 
 **Daily Paper** is an OpenClaw plugin that does that assembly while you sleep. It discovers what your OpenClaw already knows about your household, gathers the day in scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG, and sends it to the family chat.
 
-It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, five agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 40 tests, and a mock family so anyone can see a finished edition without configuring a model.
+It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, five agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 46 tests, and a mock family so anyone can see a finished edition without configuring a model.
 
 ### What a morning looks like
 
@@ -94,6 +94,8 @@ openclaw daily-paper install --register
 **A newspaper is not one prompt.** Splitting it into waves made each step inspectable and re-runnable. When the art wave fails, the press wave still prints. When the calendar is empty, the run sheet is empty rather than invented.
 
 **Strict schema beats hopeful prose.** Early experiments with free-form output produced placeholder text and invented events. A validator plus a "calendar entries are authoritative" rule in the prompt fixed more than any model swap.
+
+**Security is part of the layout.** Edition dates are validated as real `YYYY-MM-DD` dates and confined to the paper's `editions/` directory; only whitelisted content fields are written, so a content JSON cannot smuggle in configuration; and images embedded into the page must be real PNG/JPEG/WebP/GIF files inside that edition directory, with traversal and symlink escapes rejected. The 46-test suite includes regression tests for those boundaries.
 
 **Snap Chromium is picky.** The home workflow already knew this; porting the loopback-server and home-scratch tricks into the plugin made the renderer work on a normal Linux box without root.
 

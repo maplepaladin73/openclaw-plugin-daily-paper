@@ -79,7 +79,22 @@ export function localTimeInTz(timeZone: string, now: Date = new Date()): string 
   }).format(now);
 }
 
+export function assertEditionDate(date: string): string {
+  if (typeof date !== "string") throw new Error("Invalid edition date (expected YYYY-MM-DD)");
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!m) throw new Error(`Invalid date (expected YYYY-MM-DD): ${date}`);
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+    throw new Error(`Invalid calendar date: ${date}`);
+  }
+  return date;
+}
+
 export function parseDateOnly(date: string): Date {
+  assertEditionDate(date);
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!m) throw new Error(`Invalid date (expected YYYY-MM-DD): ${date}`);
   return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0));
