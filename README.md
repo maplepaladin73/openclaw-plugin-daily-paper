@@ -138,7 +138,7 @@ Secret-like keys are never copied; discovery does not read credentials. The map 
   "edition": "Home Edition",
   "price": "Price: one cup of coffee",
   "timezone": "America/Toronto",
-  "location": { "name": "Ottawa", "region": "ON", "lat": null, "lon": null },
+  "location": { "name": "Maplewood", "region": "ON", "lat": null, "lon": null },
   "extraLocations": [],
   "footer": "The Daily Paper · assembled by OpenClaw",
   "signoff": "…a brilliant day ahead.",
@@ -212,7 +212,7 @@ Limits: `rail` 2–4; `stories` 0–6; `outings` 0–3; `boxes` 0–4 (each ≤ 
 ## Privacy and safety
 
 - Discovery is read-only and local. It never uploads and never reads key material.
-- The plugin does not include any Anderson family data. `examples/mock/` is entirely fictional and `assets/sample/` art is bundled.
+- The plugin does not include any real family data. `examples/mock/` is entirely fictional and `assets/sample/` art is bundled.
 - The editorial wave only searches when the host's search tool is available; the press wave only sends when `delivery.channel` + `delivery.target` are configured.
 - The editorial prompt treats calendar entries as authoritative and forbids inventing events, URLs, or holiday times.
 - Rendering serves the self-contained HTML on `127.0.0.1` for the duration of the screenshot only; photos/art are embedded as data URIs.

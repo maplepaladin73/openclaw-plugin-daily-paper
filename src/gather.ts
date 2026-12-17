@@ -50,7 +50,7 @@ function compass(deg: number): string {
 }
 
 export async function fetchWttr(location: PaperLocation): Promise<WeatherNow | null> {
-  const q = encodeURIComponent(location.name || location.region || "Ottawa");
+  const q = encodeURIComponent(location.name || location.region || "Home");
   const res = await fetchJson<any>(`https://wttr.in/${q}?format=j1`, { timeoutMs: 9000 });
   if (!res.ok || !res.data) return null;
   try {

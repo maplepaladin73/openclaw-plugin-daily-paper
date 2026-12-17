@@ -15,6 +15,8 @@
     "dist",
     "assets",
     "prompts",
+    "examples",
+    "docs",
     "openclaw.plugin.json",
     "README.md",
     "LICENSE"
