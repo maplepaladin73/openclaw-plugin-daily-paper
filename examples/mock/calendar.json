@@ -1,0 +1,7 @@
+{
+  "events": [
+    { "date": "{{DATE}}", "time": "12:15", "title": "Parent council call (Jordan)" },
+    { "date": "{{DATE}}", "time": "18:00", "title": "Dinner — barley soup + bread" },
+    { "date": "{{DATE}}", "time": "19:30", "title": "Tidy the porch; cold-frame plants inside" }
+  ]
+}

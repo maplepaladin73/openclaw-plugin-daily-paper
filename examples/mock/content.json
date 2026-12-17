@@ -1,0 +1,139 @@
+{
+  "hero": {
+    "headline": "Library reading room reopens Saturday with new window seats",
+    "body": "After a nine-week repair, the River Street reading room opens at 10 a.m. Saturday. Story hour moves to 10:30, the seed library is restocked, and the friends' group is serving cocoa. It is the one dry, free, indoor pick for a cold weekend.",
+    "tag": "Lead Story",
+    "badge": "Hello"
+  },
+  "rail": [
+    {
+      "title": "Around Town",
+      "body": "Burn permits are back on as of Monday; the depot drop-off for evergreen branches runs through the first week of the month.",
+      "icons": "🏛️ 🍂 🧹",
+      "color": "coral"
+    },
+    {
+      "title": "School & Clubs",
+      "body": "Book fair Thursday and Friday. Two volunteers still needed for the Thursday 1:00–3:00 shift — email the office.",
+      "icons": "📚 ✏️ 🎒",
+      "color": "green"
+    },
+    {
+      "title": "Holiday Desk",
+      "body": "Winter Fair in three days · bake two dozen cookies · order the family-dinner roast by Saturday.",
+      "icons": "🧣 🕯️ 🛷",
+      "color": "purple"
+    },
+    {
+      "title": "Kitchen",
+      "body": "One pot of barley soup covers two school lunches and one late evening. Recipe idea on the back page.",
+      "icons": "🥣 🥕 🍞",
+      "color": "cream"
+    }
+  ],
+  "stories": [
+    {
+      "kicker": "Civic",
+      "headline": "Council adds Maple Avenue to the early gritting route",
+      "body": "The works committee voted Tuesday to put Maple Avenue on the pre-dawn salting loop after the first icy week of the month. The change takes effect on the next scheduled run; the full route map is posted at the village office.",
+      "src": "Maplewood council notes, Dec 15",
+      "image": "art/spot-2.svg"
+    },
+    {
+      "kicker": "Weather",
+      "headline": "Frost warning tonight — bring in the cold frame",
+      "body": "Clear skies and a light north wind put tonight's low near −7°C. Move the cold frame to the porch and disconnect the garden hose after dinner. Tomorrow warms to about 1°C with scattered flurries, clearing by Saturday morning.",
+      "src": "Open-Meteo forecast, this morning"
+    },
+    {
+      "kicker": "School",
+      "headline": "Book fair needs two more Thursday volunteers",
+      "body": "The library fair opens Thursday; the 1:00–3:00 shift is still short two helpers. The cash box takes small bills, and the classroom wish lists are posted outside the office. Classes visit on the hour.",
+      "src": "School newsletter"
+    },
+    {
+      "kicker": "Kitchen",
+      "headline": "Barley soup: one pot, two lunches, no new shopping trip",
+      "body": "Start with onions and carrots, add a cup of pearl barley, a can of tomatoes, and water to cover. Simmer 35 minutes, finish with a splash of vinegar, and pack the leftovers warm in thermoses. Everything except the carrots is already in the pantry.",
+      "src": "Kitchen desk"
+    },
+    {
+      "kicker": "History",
+      "headline": "Why the post office moved into the old depot",
+      "body": "When the rail line closed, the depot sat empty for a year until the post office took over the waiting room in 1968. The oak counter came with it; it is still the one visitors take photos of.",
+      "src": "Maplewood Historical Society"
+    }
+  ],
+  "outings": [
+    {
+      "when": "Saturday · 10:00 a.m. · free",
+      "title": "Reading room re-opening",
+      "body": "New window seats, story hour at 10:30, and cocoa by the door. Drop in for twenty minutes or stay until lunch.",
+      "fit": "Best for: all ages · indoor · free",
+      "image": "art/spot-1.svg"
+    },
+    {
+      "when": "Sunday · 2:00 p.m. · free",
+      "title": "Winter Market on the village green",
+      "body": "Locally made goods, a soup stall, and a used-book table. Dress warm; the stalls are outdoors and the green stays dry until evening.",
+      "fit": "Best for: families · outdoor · bundle up",
+      "image": "art/spot-3.svg"
+    }
+  ],
+  "run_sheet": [
+    { "label": "7:40", "text": "School bus — Bram & Lucy" },
+    { "label": "12:15", "text": "Parent council call (Jordan)" },
+    { "label": "3:30", "text": "Bus home; homework at the kitchen table" },
+    { "label": "6:00", "text": "Dinner — barley soup + bread" },
+    { "label": "7:30", "text": "Tidy the porch; cold-frame plants inside" }
+  ],
+  "horizon": [
+    { "label": "Thu 6:30 p.m.", "text": "Parent council meeting — school library" },
+    { "label": "Thu–Fri", "text": "Book fair (classes visit on the hour)" },
+    { "label": "Sat 10:00", "text": "Reading room re-opening" },
+    { "label": "Sun 2:00 p.m.", "text": "Winter Market — village green" },
+    { "label": "Next week", "text": "Order the family-dinner roast by Saturday" }
+  ],
+  "word": {
+    "term": "hibernal",
+    "def": "of or belonging to winter; a good word for the week the pond first froze over."
+  },
+  "boxes": [
+    {
+      "title": "To-Do",
+      "items": [
+        { "label": "Fri", "text": "Order the new cold-frame cover" },
+        { "label": "Today", "text": "Email Sam about the weekend carpool" },
+        { "label": "", "text": "Pick up picture frames from the repair shop" }
+      ]
+    },
+    {
+      "title": "Holiday Planner",
+      "items": [
+        { "label": "In 3 days", "text": "Winter Fair — bake two dozen cookies; bring the tote bag" },
+        { "label": "In 7 days", "text": "Family dinner — order the roast by Saturday" }
+      ]
+    },
+    {
+      "title": "Shopping",
+      "items": [
+        { "text": "Rolled oats" },
+        { "text": "Brown sugar" },
+        { "text": "Stamps" },
+        { "text": "Cocoa" }
+      ]
+    }
+  ],
+  "doodles": [
+    { "image": "art/doodle-1.svg", "caption": "From the Art Desk" },
+    { "image": "art/doodle-2.svg", "caption": "Morning, Maplewood" }
+  ],
+  "art_prompts": {
+    "hero": "Warm small-town library with big windows on a snowy morning, people walking in with books",
+    "stories": ["Town work truck salting a snowy street at dawn", "Frost on a wooden cold frame in a backyard", "School library table stacked with new books"],
+    "outings": ["Reading room with window seats and a cocoa table", "Outdoor winter market with stalls and string lights on a village green"],
+    "doodles": ["Tiny ink doodle of a cup and a library book", "Tiny ink doodle of a scarf and mittens"]
+  },
+  "signoff": "…a warm and well-read week.",
+  "tagline": "Maplewood's morning paper · demo edition"
+}

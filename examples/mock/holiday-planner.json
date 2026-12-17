@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "date": "{{DATE}}",
+      "title": "Winter Fair",
+      "daysBefore": 3,
+      "note": "bake two dozen cookies; bring the tote bag",
+      "shopping": ["Butter", "Cocoa", "Tote bag"]
+    },
+    {
+      "date": "{{DATE}}",
+      "title": "Family dinner",
+      "daysBefore": 7,
+      "note": "order the roast by Saturday",
+      "shopping": ["Roast", "Candles"]
+    }
+  ]
+}

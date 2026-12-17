@@ -1,0 +1,163 @@
+import fs from "node:fs";
+import path from "node:path";
+import { Type } from "typebox";
+import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
+import { registerDailyPaperCli } from "./cli.js";
+import { loadConfig } from "./config.js";
+import { editionStatus, renderEdition, saveEditionContent } from "./edition.js";
+import { defaultRenderDate } from "./render.js";
+import { discover } from "./waves.js";
+import { version } from "./version.js";
+
+function paperDirFrom(arg: unknown): string | undefined {
+  return typeof arg === "string" && arg.trim() ? arg.trim() : process.env.DAILY_PAPER_DIR || undefined;
+}
+
+function textResult(text: string, details: Record<string, unknown> = {}) {
+  return { content: [{ type: "text" as const, text }], details };
+}
+
+export default definePluginEntry({
+  id: "daily-paper",
+  name: "Daily Paper",
+  description:
+    "Turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
+  register(api) {
+    // -----------------------------------------------------------------
+    // Agent tools
+    // -----------------------------------------------------------------
+    api.registerTool({
+      name: "daily_paper_discover",
+      label: "Daily Paper discovery",
+      description:
+        "Scan the OpenClaw environment read-only — workspace memory/profile, session history, integrations (calendar, search, images, delivery, to-dos) — and write sources.json for the Daily Paper. Returns a short map of what is available and what needs setup.",
+      parameters: Type.Object({
+        dir: Type.Optional(Type.String({ description: "Paper directory (default: $DAILY_PAPER_DIR or ~/.openclaw/daily-paper)." })),
+        quick: Type.Optional(Type.Boolean({ description: "Skip network probes." })),
+      }),
+      async execute(_toolCallId: string, params: { dir?: string; quick?: boolean }) {
+        const r = await discover(paperDirFrom(params.dir), { quick: Boolean(params.quick) });
+        return textResult(r.summary.join("\n"), { paperDir: r.paperDir, sources: r.result });
+      },
+    });
+
+    api.registerTool({
+      name: "daily_paper_save_content",
+      label: "Save Daily Paper edition content",
+      description:
+        "Validate and save the structured content JSON for one edition (hero, rail tiles, stories, outings, run sheet, horizon, word, extra boxes, doodles, art prompts). Use this in the editorial and art waves instead of writing files by hand.",
+      parameters: Type.Object({
+        editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
+        dir: Type.Optional(Type.String({ description: "Paper directory." })),
+        content: Type.Any({ description: "The edition content object." }),
+      }),
+      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string; content: unknown }) {
+        const loaded = loadConfig(paperDirFrom(params.dir));
+        const date = params.editionDate || defaultRenderDate(loaded.config);
+        const saved = saveEditionContent(loaded.paperDir, date, params.content);
+        const warnings = saved.validation.warnings.length ? `\nwarnings:\n- ${saved.validation.warnings.join("\n- ")}` : "";
+        return textResult(`Saved ${saved.contentPath} for ${date}.${warnings}`, {
+          contentPath: saved.contentPath,
+          date,
+          warnings: saved.validation.warnings,
+        });
+      },
+    });
+
+    api.registerTool({
+      name: "daily_paper_render",
+      label: "Render Daily Paper edition",
+      description:
+        "Validate the saved content, assemble the newspaper HTML, render it to PNG with headless Chromium, and return the PNG path. Use this in the press wave before delivering the file.",
+      parameters: Type.Object({
+        editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
+        dir: Type.Optional(Type.String({ description: "Paper directory." })),
+        keepHtml: Type.Optional(Type.Boolean({ description: "Keep the intermediate HTML file." })),
+      }),
+      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string; keepHtml?: boolean }) {
+        const loaded = loadConfig(paperDirFrom(params.dir));
+        const date = params.editionDate || defaultRenderDate(loaded.config);
+        const r = await renderEdition({
+          paperDir: loaded.paperDir,
+          date,
+          config: loaded.config,
+          keepHtml: Boolean(params.keepHtml),
+        });
+        const warn = r.warnings.length ? `\nwarnings:\n- ${r.warnings.join("\n- ")}` : "";
+        return textResult(`Rendered ${r.pngPath} (${date}).${warn}`, {
+          pngPath: r.pngPath,
+          htmlPath: r.htmlPath,
+          date,
+          warnings: r.warnings,
+          trimmedTo: r.trimmedTo,
+        });
+      },
+    });
+
+    api.registerTool({
+      name: "daily_paper_status",
+      label: "Daily Paper status",
+      description: "Show the Daily Paper configuration, discovery state, and latest rendered edition.",
+      parameters: Type.Object({
+        dir: Type.Optional(Type.String({ description: "Paper directory." })),
+      }),
+      async execute(_toolCallId: string, params: { dir?: string }) {
+        const loaded = loadConfig(paperDirFrom(params.dir));
+        const status = editionStatus(loaded.paperDir, loaded.config);
+        const latest = status.latest as { date?: string; pngPath?: string } | null;
+        const text = [
+          `${loaded.config.title} — ${loaded.paperDir}`,
+          `timezone: ${loaded.config.timezone}`,
+          `sources: ${status.sourcesExists ? `present (${status.sourcesGeneratedAt})` : "missing — run daily_paper_discover"}`,
+          latest?.date ? `latest: ${latest.date} — ${latest.pngPath}` : "latest: none yet",
+        ].join("\n");
+        return textResult(text, status);
+      },
+    });
+
+    // -----------------------------------------------------------------
+    // CLI: openclaw daily-paper ...
+    // -----------------------------------------------------------------
+    api.registerCli(async ({ program }: { program: any }) => registerDailyPaperCli(program), {
+      descriptors: [
+        {
+          name: "daily-paper",
+          description: "Daily Paper — a family newspaper assembled by OpenClaw",
+          hasSubcommands: true,
+        },
+      ],
+    });
+
+    // -----------------------------------------------------------------
+    // Chat command: /paper [status|discover]
+    // -----------------------------------------------------------------
+    api.registerCommand({
+      name: "paper",
+      description: "Daily Paper: status or discovery map",
+      acceptsArgs: true,
+      async handler(ctx: { args?: string }) {
+        const arg = (ctx.args ?? "").trim().toLowerCase();
+        const dir = paperDirFrom(undefined);
+        if (arg.startsWith("disc")) {
+          const r = await discover(dir, { quick: true });
+          return { text: r.summary.join("\n") };
+        }
+        const loaded = loadConfig(dir);
+        const status = editionStatus(loaded.paperDir, loaded.config);
+        const latest = status.latest as { date?: string; pngPath?: string } | null;
+        const lines = [
+          `**${loaded.config.title}**`,
+          `Dir: ${loaded.paperDir}`,
+          `Sources: ${status.sourcesExists ? "ready" : "missing (use /paper discover)"}`,
+          latest?.date ? `Latest edition: ${latest.date}` : "No edition rendered yet",
+          "Waves: wire → local → editorial → art → press",
+        ];
+        return { text: lines.join("\n") };
+      },
+    });
+
+    void fs;
+    void path;
+    void version;
+  },
+});

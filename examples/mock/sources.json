@@ -1,0 +1,47 @@
+{
+  "schema": "openclaw.daily-paper.sources.v1",
+  "generatedAt": "2026-12-17T10:20:00.000Z",
+  "date": "{{DATE}}",
+  "environment": {
+    "platform": "demo",
+    "arch": "mock",
+    "hostname": "demo-host",
+    "node": "v24.22.1",
+    "timezone": "America/Toronto",
+    "paperDir": ".daily-paper-demo",
+    "workspace": ".daily-paper-demo/workspace",
+    "openclawConfig": "demo/openclaw.json",
+    "gatewayConfigFound": true,
+    "chromium": "demo-chromium"
+  },
+  "workspace": {
+    "found": true,
+    "files": [],
+    "memoryDays": 3,
+    "recentTopics": [
+      "Maplewood demo: library repair finished, reading room reopens Saturday",
+      "Maplewood demo: book fair volunteers and the Winter Fair shopping list"
+    ],
+    "profile": {
+      "owner": "Sam",
+      "household": ["Partner: Jordan", "Children: Bram & Lucy", "Pet: Pepper the rabbit"]
+    }
+  },
+  "sessions": {
+    "found": true,
+    "stores": [{ "path": "demo/sessions", "files": 12, "recent7d": 4 }],
+    "recentTopics": ["Bookshelf for the kitchen", "Roast order for family dinner", "Library card renewal"],
+    "note": "Demo sources — a real discovery reads the local OpenClaw workspace read-only."
+  },
+  "integrations": {
+    "weather": { "status": "available", "detail": "wttr.in / Open-Meteo", "evidence": ["demo"], "usedBy": ["wire", "editorial"] },
+    "calendar": { "status": "available", "detail": "calendar.json demo", "evidence": ["calendar.json"], "usedBy": ["local", "editorial"] },
+    "search": { "status": "available", "detail": "agent web_search", "evidence": ["demo"], "usedBy": ["editorial"] },
+    "images": { "status": "available", "detail": "image_generate", "evidence": ["demo"], "usedBy": ["art"] },
+    "delivery": { "status": "available", "detail": "demo channel", "evidence": ["demo"], "usedBy": ["press"] },
+    "todos": { "status": "available", "detail": "todos.json demo", "evidence": ["todos.json"], "usedBy": ["local", "editorial"] },
+    "shopping": { "status": "available", "detail": "shopping.json demo", "evidence": ["shopping.json"], "usedBy": ["local", "editorial"] }
+  },
+  "config": { "channels": ["demo-chat"], "webSearchProvider": "demo", "deliveryConfigured": false },
+  "recommendations": { "waves": [], "notes": [] }
+}

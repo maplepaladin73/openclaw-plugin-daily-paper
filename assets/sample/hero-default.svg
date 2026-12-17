@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb3c9"/>
+      <stop offset="0.55" stop-color="#e8c9a0"/>
+      <stop offset="1" stop-color="#f3dfc0"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f8f6a"/>
+      <stop offset="1" stop-color="#4f6f52"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8aa678"/>
+      <stop offset="1" stop-color="#66835f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="640" fill="url(#sky)"/>
+  <circle cx="1090" cy="170" r="76" fill="#fff3d6" opacity="0.9"/>
+  <g opacity="0.35" fill="#ffffff">
+    <ellipse cx="250" cy="150" rx="150" ry="34"/>
+    <ellipse cx="370" cy="120" rx="110" ry="28"/>
+    <ellipse cx="820" cy="110" rx="130" ry="26"/>
+  </g>
+  <path d="M0 430 C 180 360 320 380 470 420 C 620 460 760 370 900 390 C 1060 415 1220 350 1400 400 L1400 640 L0 640 Z" fill="url(#hill2)"/>
+  <path d="M0 500 C 200 450 400 470 600 505 C 800 540 1000 460 1200 485 C 1300 498 1360 510 1400 520 L1400 640 L0 640 Z" fill="url(#hill)"/>
+  <g>
+    <rect x="420" y="360" width="120" height="90" fill="#e9dcc7"/>
+    <polygon points="410,360 480,300 550,360" fill="#9b5c48"/>
+    <rect x="472" y="405" width="22" height="45" fill="#6d4a3c"/>
+    <rect x="520" y="380" width="16" height="18" fill="#f6e6ba"/>
+    <rect x="440" y="380" width="16" height="18" fill="#f6e6ba"/>
+    <rect x="590" y="390" width="90" height="60" fill="#d9c9b0"/>
+    <polygon points="580,390 635,350 690,390" fill="#7a6350"/>
+    <rect x="620" y="415" width="16" height="35" fill="#6d4a3c"/>
+  </g>
+  <g fill="#43573f">
+    <ellipse cx="220" cy="470" rx="70" ry="46"/>
+    <rect x="214" y="490" width="12" height="44" fill="#5c4636"/>
+    <ellipse cx="1010" cy="455" rx="86" ry="54"/>
+    <rect x="1003" y="480" width="14" height="52" fill="#5c4636"/>
+    <ellipse cx="1160" cy="500" rx="64" ry="42"/>
+    <rect x="1154" y="515" width="12" height="42" fill="#5c4636"/>
+  </g>
+  <g stroke="#3e3a33" stroke-width="3" fill="none" opacity="0.55">
+    <path d="M730 200 q 12 -16 24 0 q 12 -16 24 0"/>
+    <path d="M790 240 q 10 -13 20 0 q 10 -13 20 0"/>
+    <path d="M680 260 q 8 -10 16 0 q 8 -10 16 0"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "id": "daily-paper",
+  "name": "Daily Paper",
+  "description": "Turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
+  "version": "0.1.0",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "defaultDir": {
+        "type": "string",
+        "description": "Default paper directory (otherwise $DAILY_PAPER_DIR or ~/.openclaw/daily-paper)."
+      }
+    }
+  },
+  "contracts": {
+    "tools": [
+      "daily_paper_discover",
+      "daily_paper_save_content",
+      "daily_paper_render",
+      "daily_paper_status"
+    ]
+  },
+  "cliCommands": [
+    {
+      "name": "daily-paper",
+      "description": "Daily Paper — a family newspaper assembled by OpenClaw",
+      "hasSubcommands": true
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+# Daily Paper
+
+**An OpenClaw plugin that turns your agent into a family newspaper press.**
+
+Every morning while you sleep, OpenClaw discovers what it already knows about your household, gathers the day in a few scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG, and delivers it to your family chat.
+
+It is built for a real problem: keeping a busy household informed without anyone having to assemble the picture themselves. Weather, the day's calendar and routines, the handful of stories that actually matter to this family, real outings, to-dos, holiday planning, and a shopping list — in one warm, readable page instead of six apps and a group chat.
+
+```
+discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ──▶ press ──▶ family chat
+ (sources)   (weather) (calendar)  (content)   (images)  (PNG)
+```
+
+- **Plugin, not a prompt.** TypeScript tool plugin with four agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
+- **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
+- **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
+- **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
+- **Graceful failure.** Weather unavailable? The page still renders. Image tool down? The static hero stays. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
+
+This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**Workshop Wonders** track).
+
+---
+
+## What a morning looks like
+
+| Time | Wave | What happens |
+|---|---|---|
+| 04:30 | `wire` | Weather for the household location (wttr.in, Open-Meteo fallback). |
+| 05:25 | `local` | Calendar + routines + to-dos + holiday planner + shopping list → today's run sheet, horizon, and back-page boxes. |
+| 05:40 | `editorial` | Agent reads the gathered files and the discovery map, optionally searches for a few relevant stories, and saves the day's structured content JSON. |
+| 05:55 | `art` | Agent generates the hero illustration, optional thumbnails, outings art, and 1–4 margin doodles. Missing art degrades to the static hero. |
+| 06:05 | `press` | Validate → HTML → PNG (headless Chromium) → deliver through OpenClaw messaging. |
+
+The exact times, timezone, title, edition line, location, delivery target, and whether art/outings/word-of-the-day sections appear are all in `paper.json`.
+
+## Quick start
+
+Requirements: OpenClaw ≥ 2026.5.17, Node 24.22.1+ (or 26.12.1+), and Chrome/Chromium for the press wave.
+
+```bash
+# 1. Install the plugin (once published to ClawHub) or from a git checkout
+openclaw plugins install openclaw-plugin-daily-paper
+
+# 2. See a full edition with mock data — no model, no network
+openclaw daily-paper demo
+
+# 3. Set up your own paper directory (runs discovery; does NOT register cron yet)
+openclaw daily-paper install \
+  --title "The Hollis Paper" \
+  --edition "Maplewood Edition" \
+  --location "Maplewood" \
+  --timezone "America/Toronto" \
+  --channel telegram --target "<chat id>"
+
+# 4. Read the discovery map, then register the five cron waves
+openclaw daily-paper discover
+openclaw daily-paper install --register
+```
+
+`demo` writes a self-contained edition under `./.daily-paper-demo/editions/<date>/daily-paper-<date>.png`. The bundled family is fictional (Sam, Jordan, Bram, Lucy, and Pepper the rabbit).
+
+From a local checkout without installing the plugin:
+
+```bash
+npm install
+npm run build
+node dist/cli-standalone.js demo --dir /tmp/dp-demo
+```
+
+### Where things live
+
+Default paper directory: `$DAILY_PAPER_DIR` or `~/.openclaw/daily-paper`.
+
+```
+paper.json                 your configuration
+sources.json               read-only discovery map (written by discover)
+calendar.json | *.ics      optional calendar input (or use files.calendarCommand)
+routines.json              optional weekly routine lines
+todos.json                 optional to-do list
+shopping.json              optional shopping list
+holiday-planner.json       optional upcoming events + shopping notes
+editions/<YYYY-MM-DD>/
+  wire.json                weather + wire notes
+  local.json               calendar, run sheet, horizon, lists
+  content-<date>.json      the day's structured edition
+  art/                     generated illustrations
+  daily-paper-<date>.png   the rendered front page
+latest.json                pointer to the most recent edition
+```
+
+## CLI
+
+```text
+openclaw daily-paper discover [--quick]        Scan environment, workspace, sessions, integrations → sources.json
+openclaw daily-paper install [--register]      Create paper.json, run discovery, optionally register cron waves
+openclaw daily-paper wave <wire|local|editorial|art|press> [--date YYYY-MM-DD]
+openclaw daily-paper content --date D --file f Validate + save an edition content JSON
+openclaw daily-paper render [--date D] [--keep-html]
+openclaw daily-paper status
+openclaw daily-paper prompt <editorial|art|press>
+openclaw daily-paper cron [--register]         Print (or register) the five cron wave specifications
+openclaw daily-paper today
+openclaw daily-paper demo
+```
+
+Common options: `--dir <path>`, `--json`, `--date YYYY-MM-DD`.
+
+## Agent tools
+
+Registered by the plugin and available to any OpenClaw agent:
+
+- `daily_paper_discover` — read-only scan; writes `sources.json`; returns a human-readable map.
+- `daily_paper_save_content` — validate and save the structured edition content (used by the editorial and art waves).
+- `daily_paper_render` — validate, build HTML, render PNG; returns the PNG path.
+- `daily_paper_status` — config, discovery state, latest edition.
+
+Plus a chat command: `/paper` (status) and `/paper discover`.
+
+## What discovery actually inspects
+
+`sources.json` is deterministic, local, and read-only. It records:
+
+- **Environment**: platform, arch, hostname, Node version, timezone, paper directory, workspace path, Chromium path, whether an OpenClaw config exists.
+- **Workspace and memory**: which files exist (`USER.md`, `MEMORY.md`, `wiki/family.md`, `wiki/people`, `memory/`), how many memory days exist, a few recent memory topics, and a light profile parse (owner name and household lines) used only to make the editorial wave relevant.
+- **Session history**: session store locations and file counts (including recent activity), plus up to five recent user-line topics from a small number of uncompressed recent sessions. Archived zstd sessions are not opened.
+- **Integrations**: calendar sources (khal, ICS, JSON, command), weather, web search provider (from OpenClaw config or a local SearXNG probe), image generation (ComfyUI probe; otherwise the host's `image_generate` tool), delivery channels and target, to-do and shopping files.
+- **Recommendations**: which waves are ready and what still needs setup.
+
+Secret-like keys are never copied; discovery does not read credentials. The map is written only inside your paper directory.
+
+## Configuration
+
+`paper.json` (created by `install`; edit freely):
+
+```jsonc
+{
+  "title": "The Daily Paper",
+  "edition": "Home Edition",
+  "price": "Price: one cup of coffee",
+  "timezone": "America/Toronto",
+  "location": { "name": "Ottawa", "region": "ON", "lat": null, "lon": null },
+  "extraLocations": [],
+  "footer": "The Daily Paper · assembled by OpenClaw",
+  "signoff": "…a brilliant day ahead.",
+  "sections": { "outings": true, "doodles": true, "horizon": true, "word": true, "boxes": true },
+  "schedule": {
+    "wire": "30 4 * * *",
+    "local": "25 5 * * *",
+    "editorial": "40 5 * * *",
+    "art": "55 5 * * *",
+    "press": "5 6 * * *"
+  },
+  "delivery": { "channel": "", "target": "" },
+  "render": { "chromiumPath": "", "width": 1400, "height": 5200, "trim": true },
+  "llm": { "baseUrl": "", "model": "", "apiKeyEnv": "" },
+  "sources": "sources.json",
+  "files": {
+    "calendar": "calendar.json",
+    "calendarCommand": "",
+    "todos": "todos.json",
+    "shopping": "shopping.json",
+    "holidayPlanner": "holiday-planner.json",
+    "routines": "routines.json"
+  }
+}
+```
+
+Notes:
+
+- **Calendar**: point `files.calendar` at a JSON file (`[{ "date": "YYYY-MM-DD", "time": "HH:MM", "title": "…" }]` or `{ "events": [...] }`), an `.ics` file, or set `files.calendarCommand` to any command that prints lines. `calendarCommand` output is best-effort parsed as `YYYY-MM-DD HH:MM title`.
+- **LLM (optional)**: by default the editorial and art waves run as OpenClaw agent turns. If you prefer a deterministic headless editorial call, set `llm.baseUrl` to an OpenAI-compatible `/v1` endpoint, `llm.model`, and `llm.apiKeyEnv` (the name of the env var holding the key). `openclaw daily-paper wave editorial` will then call it directly.
+- **Art (optional)**: the art wave prompt tells an OpenClaw agent to use the host's `image_generate` tool (or a local image backend) and save files under `editions/<date>/art/`. If no image is produced, the renderer uses the bundled hero and text-only stories.
+- **Delivery**: set `delivery.channel` and `delivery.target` so the press wave's message tool call knows where to send the PNG. Leave blank to only print the path.
+- **Routes compared with the original home workflow**: it is the same idea (gather → write → art → render → post) packaged so anyone can install it, with a generic year-round content model instead of one family's hardcoded sections.
+
+## Content schema (what the editorial wave writes)
+
+All content is plain text (HTML-escaped on render). No Markdown. Placeholders (`TODO`, `TBD`, `Lorem ipsum`, template braces) are rejected.
+
+```jsonc
+{
+  "hero": { "headline": "…", "body": "…", "tag": "Lead Story", "badge": "Hello" },
+  "hero_image": "art/hero.png",
+  "rail": [
+    { "title": "Around Town", "body": "…", "icons": "🏛️ 📚", "color": "coral" }
+  ],
+  "stories": [
+    { "kicker": "Civic", "headline": "…", "body": "…", "src": "Source", "image": "art/story-1.png" }
+  ],
+  "outings": [
+    { "when": "Saturday · 10 a.m.", "title": "…", "body": "…", "fit": "All ages · free", "image": "art/outing-1.png" }
+  ],
+  "run_sheet": [{ "label": "7:40", "text": "School bus" }],
+  "horizon": [{ "label": "Thu 6:30 p.m.", "text": "Parent council meeting" }],
+  "word": { "term": "hibernal", "def": "of or belonging to winter" },
+  "boxes": [
+    { "title": "To-Do", "items": [{ "label": "Fri", "text": "Order the cold-frame cover" }] },
+    { "title": "Holiday Planner", "items": [{ "label": "In 3 days", "text": "Winter Fair — bake cookies" }] },
+    { "title": "Shopping", "items": [{ "text": "Rolled oats" }] }
+  ],
+  "doodles": [{ "image": "art/doodle-1.png", "caption": "From the Art Desk" }],
+  "art_prompts": {
+    "hero": "…", "stories": ["…"], "outings": ["…"], "doodles": ["…"]
+  },
+  "signoff": "…a warm week.",
+  "tagline": "Maplewood's morning paper"
+}
+```
+
+Limits: `rail` 2–4; `stories` 0–6; `outings` 0–3; `boxes` 0–4 (each ≤ 12 items); `horizon` 0–5; `doodles` 0–4. `run_sheet` accepts strings too. Sections with no real items are omitted from the page.
+
+## Privacy and safety
+
+- Discovery is read-only and local. It never uploads and never reads key material.
+- The plugin does not include any Anderson family data. `examples/mock/` is entirely fictional and `assets/sample/` art is bundled.
+- The editorial wave only searches when the host's search tool is available; the press wave only sends when `delivery.channel` + `delivery.target` are configured.
+- The editorial prompt treats calendar entries as authoritative and forbids inventing events, URLs, or holiday times.
+- Rendering serves the self-contained HTML on `127.0.0.1` for the duration of the screenshot only; photos/art are embedded as data URIs.
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the full threat model and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for data flow and failure modes.
+
+## Development
+
+```bash
+npm install
+npm run build         # tsc → dist/
+npm test              # vitest: parser, validation, render, cron, discovery tests (25)
+npm run plugin:validate
+node dist/cli-standalone.js demo --dir /tmp/dp-demo
+```
+
+`tsconfig.json` compiles `src/**/*.ts` to `dist/`. Tests live beside the modules. The only runtime dependencies are `typebox` and `commander` (plus the OpenClaw plugin SDK and Node built-ins).
+
+## Pre-existing work and disclosure
+
+The idea and renderer evolved from a personal daily family newspaper that has run in one OpenClaw home since late October 2026. Everything in this repository — the plugin, CLI, discovery, wave commands, content validation, generic HTML renderer, mock family, tests, and docs — is new work created for the OpenClaw Challenge: Round 2. No personal data, prompts, or credentials from the original home instance are included.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,16 @@
+{
+  "date": "{{DATE}}",
+  "fetchedAt": "2026-12-17T10:30:00.000Z",
+  "weather": [
+    {
+      "name": "Maplewood",
+      "tempC": "-2",
+      "desc": "light snow",
+      "wind": "wind NW 12 km/h",
+      "todayHi": "1",
+      "todayLo": "-7",
+      "source": "demo"
+    }
+  ],
+  "notes": ["Demo wire data — a real run fetches wttr.in / Open-Meteo."]
+}

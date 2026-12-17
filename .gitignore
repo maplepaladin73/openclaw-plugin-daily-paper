@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.daily-paper-demo/
+*.tsbuildinfo
+.DS_Store
+paper-data/

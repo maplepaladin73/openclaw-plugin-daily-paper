@@ -1,0 +1,36 @@
+{
+  "date": "{{DATE}}",
+  "generatedAt": "2026-12-17T10:25:00.000Z",
+  "todayEvents": [
+    { "time": "12:15 p.m.", "title": "Parent council call (Jordan)" }
+  ],
+  "runSheet": [
+    "7:40 School bus — Bram & Lucy",
+    "12:15 p.m. Parent council call (Jordan)",
+    "3:30 Bus home; homework at the kitchen table",
+    "6:00 Dinner — barley soup + bread",
+    "7:30 Tidy the porch; cold-frame plants inside"
+  ],
+  "horizon": [
+    { "label": "Thu 6:30 p.m.", "text": "Parent council meeting — school library" },
+    { "label": "Sat 10:00", "text": "Reading room re-opening" },
+    { "label": "Sun 2:00 p.m.", "text": "Winter Market — village green" }
+  ],
+  "todos": [
+    { "label": "Fri", "text": "Order the new cold-frame cover" },
+    { "label": "Today", "text": "Email Sam about the weekend carpool" },
+    { "text": "Pick up picture frames from the repair shop" }
+  ],
+  "shopping": [
+    { "text": "Rolled oats" },
+    { "text": "Brown sugar" },
+    { "text": "Stamps" },
+    { "text": "Cocoa" }
+  ],
+  "holidayPlanner": [
+    { "label": "In 3 days Winter Fair", "text": "bake two dozen cookies; bring the tote bag" },
+    { "label": "In 7 days Family dinner", "text": "order the roast by Saturday" }
+  ],
+  "notes": ["Demo local data — a real run reads calendar.json / ICS / routines / to-dos."],
+  "sources": { "calendar": "calendar.json" }
+}
