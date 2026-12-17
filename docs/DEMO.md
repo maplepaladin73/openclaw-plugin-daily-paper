@@ -17,7 +17,7 @@ On robert2 (Linux, snap Chromium) the command prints the PNG path. Have the PNG 
 ## Shots
 
 1. **(0:00–0:08) The problem.** Say: "Every morning a family assembles the same picture from six apps. This plugin does it while you sleep." Show the finished front page, slowly scrolling from masthead to footer.
-2. **(0:08–0:20) The five waves.** Show the README pipeline line and say: "Discovery, weather, calendar and lists, editorial, art, press — five scheduled waves. Only the editorial and art steps use a model; the facts come from plain code."
+2. **(0:08–0:20) The five waves.** Show the README pipeline line and say: "Discovery, weather, calendar and lists, editorial, art, press — five scheduled waves. The facts come from plain code; the art wave can drive the local Krea 2 workflow itself, or fall back to a bundled stock library when no generator is available."
 3. **(0:20–0:35) Discovery.** Run `node dist/cli-standalone.js discover --dir /tmp/dp-demo-demo --quick` (or point at the demo dir: `node dist/cli-standalone.js discover --dir /tmp/dp-demo --quick` — it reads the real environment read-only; fine for a demo, but the output is about the machine, not the family). Highlight: workspace resources, session topics, integration bullets, "sources written".
 4. **(0:35–0:50) Year-round sections.** Zoom on the back page: To-Do, Holiday Planner, Shopping. Say: "These are data, not seasonal code. Any box, any month. Empty sections disappear."
 5. **(0:50–1:05) Press.** Run:
@@ -25,7 +25,7 @@ On robert2 (Linux, snap Chromium) the command prints the PNG path. Have the PNG 
    node dist/cli-standalone.js render --dir /tmp/dp-demo --json
    ```
    Show the JSON (pngPath, warnings empty, trimmedTo). Then re-open the PNG.
-6. **(1:05–1:20) Plugin surface.** Show `openclaw.plugin.json` briefly and the tools list: discovery, save content, render, status. Show the printed cron specs (`node dist/cli-standalone.js cron --dir /tmp/dp-demo | head -5`) — "the installer prints the five jobs; it only registers with --register".
+6. **(1:05–1:20) Plugin surface.** Show `openclaw.plugin.json` briefly and the tools list: discover, save content, art, render, status. Show one stock fallback line: "50 holiday and seasonal illustrations are bundled, so a missing generator never leaves an empty hero." Show the printed cron specs (`node dist/cli-standalone.js cron --dir /tmp/dp-demo | head -5`) — "the installer prints the five jobs; it only registers with --register".
 7. **(1:20–1:30) Close.** "Daily Paper: install, demo, install --register. The repo is linked below."
 
 ## Commands cheat sheet (for captions)

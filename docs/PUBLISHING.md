@@ -5,16 +5,17 @@ Nothing here has been run yet. Each external action (creating a public repo, pus
 ## 1. Pre-flight (safe, local)
 
 - [x] `npm run build`
-- [x] `npm test` (26 tests)
+- [x] `npm test` (37 tests)
 - [x] `npm run plugin:validate` → "Plugin daily-paper is valid."
 - [x] `openclaw plugins lint --root .` → complete (only a typebox codegen warning)
 - [x] `node dist/cli-standalone.js demo --dir /tmp/dp-demo` → PNG renders
 - [x] Grep for real family data → none (only the author name/copyright, the fictional Maplewood demo, and `Ottawa` removed from docs examples)
-- [ ] Run `npm pack --dry-run` and check the file list (`dist`, `prompts`, `assets`, `examples`, docs, manifest, README, LICENSE)
+- [x] `npm pack --dry-run` → 117 files, ~25.5 MB packed incl. 50-image stock library
+- [x] `node dist/cli-standalone.js stock --list` → 50 images (10 hero, 13 story, 11 outing, 16 doodle)
 
 ## 2. GitHub
 
-Repo is a local git repo at `projects/daily-paper`, commit `22dddce`, branch `main`. `dist/` is gitignored.
+Repo is a local git repo at `projects/daily-paper`, commit `3a30b63` (plus later doc commits), branch `main`. `dist/` is gitignored.
 
 ```bash
 # after Rob approves public visibility
