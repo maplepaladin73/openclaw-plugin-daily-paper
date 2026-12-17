@@ -55,5 +55,13 @@
     "newspaper",
     "family",
     "daily"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maplepaladin73/openclaw-plugin-daily-paper.git"
+  },
+  "homepage": "https://github.com/maplepaladin73/openclaw-plugin-daily-paper#readme",
+  "bugs": {
+    "url": "https://github.com/maplepaladin73/openclaw-plugin-daily-paper/issues"
+  }
 }
