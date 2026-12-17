@@ -10,13 +10,14 @@
 - Sample edition: https://github.com/maplepaladin73/openclaw-plugin-daily-paper/blob/main/docs/sample-edition.png
 - ClawHub package: https://clawhub.ai/maplepaladin73/plugins/daily-paper
 - Cover image: `docs/demo-thumbnail.jpg`
-- Agent session: optional; not uploaded yet.
 
 Paste the article body below into DEV (Markdown).
 
 ---
 
 *This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
+
+`#openclawchallenge`
 
 ## Daily Paper: a family newspaper press for OpenClaw
 
@@ -129,10 +130,6 @@ openclaw daily-paper verify --sentinel "Paper setup check 4F7K" --strict
 ```
 
 The `verify --sentinel` flow is the acceptance test for setup: add the sentinel to a real to-do list or calendar, confirm the PASS line names the source, then remove it. If a source item does not reach the gathered paper data, `verify` explains why (for example, beyond the eight active to-dos the paper prints, or outside the today + 10-day calendar horizon).
-
-## Agent Session
-
-Optional — not included in this draft. The plugin, tests, demo edition, video, and security hardening were built in an OpenClaw agent session on the author's machine; a curated public transcript can be added through DEV's Agent Sessions feature before submission.
 
 ## Disclosures and pre-existing work
 
