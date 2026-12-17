@@ -654,6 +654,361 @@
         "any"
       ],
       "holidays": []
+    },
+    {
+      "id": "kwanzaa-hero",
+      "file": "hero-kwanzaa.png",
+      "kind": "hero",
+      "title": "Kinara on the mat",
+      "tags": [
+        "kwanzaa",
+        "kinara",
+        "candles",
+        "mkeka",
+        "unity cup",
+        "fruit",
+        "corn",
+        "family",
+        "evening"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "story-kwanzaa-karamu",
+      "file": "story-kwanzaa-karamu.png",
+      "kind": "story",
+      "title": "Karamu feast",
+      "tags": [
+        "kwanzaa",
+        "karamu",
+        "feast",
+        "family",
+        "table",
+        "unity",
+        "harvest"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "story-kwanzaa-candles",
+      "file": "story-kwanzaa-candles.png",
+      "kind": "story",
+      "title": "Lighting the candles",
+      "tags": [
+        "kwanzaa",
+        "kinara",
+        "candles",
+        "child",
+        "mkeka",
+        "unity"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "outing-kwanzaa-community",
+      "file": "outing-kwanzaa-community.png",
+      "kind": "outing",
+      "title": "Community Kwanzaa",
+      "tags": [
+        "kwanzaa",
+        "community",
+        "celebration",
+        "drums",
+        "kinara",
+        "harvest"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "outing-kwanzaa-market",
+      "file": "outing-kwanzaa-market.png",
+      "kind": "outing",
+      "title": "Handmade gifts market",
+      "tags": [
+        "kwanzaa",
+        "market",
+        "gifts",
+        "baskets",
+        "textiles",
+        "winter",
+        "lanterns"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "doodle-kinara",
+      "file": "doodle-kinara.png",
+      "kind": "doodle",
+      "title": "Kinara",
+      "tags": [
+        "kwanzaa",
+        "kinara",
+        "candles",
+        "unity",
+        "seven"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "doodle-unity-cup",
+      "file": "doodle-unity-cup.png",
+      "kind": "doodle",
+      "title": "Unity cup",
+      "tags": [
+        "kwanzaa",
+        "unity cup",
+        "cup",
+        "fruit",
+        "harvest"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "doodle-corn",
+      "file": "doodle-corn.png",
+      "kind": "doodle",
+      "title": "Ears of corn",
+      "tags": [
+        "kwanzaa",
+        "corn",
+        "harvest",
+        "mat",
+        "mkeka"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "kwanzaa"
+      ]
+    },
+    {
+      "id": "christmas-eve-hero",
+      "file": "hero-christmas-eve.png",
+      "kind": "hero",
+      "title": "Christmas Eve living room",
+      "tags": [
+        "christmas",
+        "christmas eve",
+        "tree",
+        "stockings",
+        "fireplace",
+        "gifts",
+        "family",
+        "cozy"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "story-christmas-tree-decorating",
+      "file": "story-christmas-tree-decorating.png",
+      "kind": "story",
+      "title": "Decking the tree",
+      "tags": [
+        "christmas",
+        "tree",
+        "ornaments",
+        "decorating",
+        "family",
+        "child"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "story-christmas-gingerbread",
+      "file": "story-christmas-gingerbread.png",
+      "kind": "story",
+      "title": "Gingerbread afternoon",
+      "tags": [
+        "christmas",
+        "gingerbread",
+        "cookies",
+        "baking",
+        "kitchen",
+        "cocoa"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "outing-christmas-tree-farm",
+      "file": "outing-christmas-tree-farm.png",
+      "kind": "outing",
+      "title": "Tree farm",
+      "tags": [
+        "christmas",
+        "tree farm",
+        "evergreens",
+        "sled",
+        "family",
+        "winter",
+        "snow"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "outing-christmas-caroling",
+      "file": "outing-christmas-caroling.png",
+      "kind": "outing",
+      "title": "Caroling on the porch",
+      "tags": [
+        "christmas",
+        "carols",
+        "singing",
+        "snow",
+        "porch",
+        "lanterns",
+        "wreath"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "doodle-christmas-tree",
+      "file": "doodle-christmas-tree.png",
+      "kind": "doodle",
+      "title": "Christmas tree",
+      "tags": [
+        "christmas",
+        "tree",
+        "star",
+        "ornaments"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "doodle-stocking",
+      "file": "doodle-stocking.png",
+      "kind": "doodle",
+      "title": "Stocking",
+      "tags": [
+        "christmas",
+        "stocking",
+        "candy cane"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "doodle-ornament",
+      "file": "doodle-ornament.png",
+      "kind": "doodle",
+      "title": "Ornament",
+      "tags": [
+        "christmas",
+        "ornament",
+        "bauble",
+        "star",
+        "bow"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "doodle-holly",
+      "file": "doodle-holly.png",
+      "kind": "doodle",
+      "title": "Holly",
+      "tags": [
+        "christmas",
+        "holly",
+        "berries",
+        "bell"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "doodle-gingerbread",
+      "file": "doodle-gingerbread.png",
+      "kind": "doodle",
+      "title": "Gingerbread friend",
+      "tags": [
+        "christmas",
+        "gingerbread",
+        "cookie"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
     }
   ]
 }

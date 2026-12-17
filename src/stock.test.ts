@@ -9,12 +9,12 @@ describe("stock library", () => {
   it("ships holiday, seasonal and everyday images for every slot kind", () => {
     const stock = loadStock();
     const summary = stockSummary();
-    expect(stock.length).toBeGreaterThanOrEqual(28);
-    expect(summary.byKind.hero).toBeGreaterThanOrEqual(6);
+    expect(stock.length).toBeGreaterThanOrEqual(48);
+    expect(summary.byKind.hero).toBeGreaterThanOrEqual(8);
     expect(summary.byKind.story).toBeGreaterThanOrEqual(6);
     expect(summary.byKind.outing).toBeGreaterThanOrEqual(5);
     expect(summary.byKind.doodle).toBeGreaterThanOrEqual(6);
-    expect(summary.holidays).toEqual(expect.arrayContaining(["hanukkah", "shabbat", "christmas", "new-year", "autumn"]));
+    expect(summary.holidays).toEqual(expect.arrayContaining(["hanukkah", "shabbat", "christmas", "kwanzaa", "new-year", "autumn"]));
     for (const e of stock) {
       expect(fs.existsSync(path.join("assets", "stock", e.file))).toBe(true);
     }
@@ -38,6 +38,14 @@ describe("stock library", () => {
     expect(spring?.seasons).toContain("spring");
     const doodle = pickStock({ kind: "doodle", query: "a tiny dreidel spinning", date: "2026-12-17" });
     expect(doodle?.id).toBe("doodle-dreidel");
+    const kwanzaa = pickStock({ kind: "hero", query: "A kinara with seven candles on a mkeka mat for Kwanzaa", date: "2026-12-27" });
+    expect(kwanzaa?.holidays).toContain("kwanzaa");
+    const karamu = pickStock({ kind: "story", query: "A family Kwanzaa karamu feast with a unity cup", date: "2026-12-28" });
+    expect(karamu?.holidays).toContain("kwanzaa");
+    const gingerbread = pickStock({ kind: "story", query: "Gingerbread cookies and a little house in the kitchen at Christmas", date: "2026-12-20" });
+    expect(gingerbread?.id).toBe("story-christmas-gingerbread");
+    const kinara = pickStock({ kind: "doodle", query: "a tiny kinara with candles", date: "2026-12-27" });
+    expect(kinara?.id).toBe("doodle-kinara");
   });
 
   it("fills every missing image slot in an edition and copies files into art/", () => {
