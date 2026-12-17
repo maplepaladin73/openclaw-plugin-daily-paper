@@ -1,8 +1,8 @@
 # Demo video
 
-**Rendered video:** [`docs/demo.mp4`](demo.mp4) — 1 min 40 s, 1920x1080, narrated with Piper (`en_US-amy-medium`), captions included as on-screen lower-thirds and in [`docs/demo.srt`](demo.srt). Thumbnail: [`docs/demo-thumbnail.jpg`](demo-thumbnail.jpg).
+**Rendered video:** [`docs/demo.mp4`](demo.mp4) — 1 min 40 s, 1920x1080, narrated with Mistral Voxtral TTS (`voxtral-mini-tts-3`, voice Sheila `voice_478`) through the local relay at port 5003, loudness-normalized, captions included as on-screen lower-thirds and in [`docs/demo.srt`](demo.srt). Thumbnail: [`docs/demo-thumbnail.jpg`](demo-thumbnail.jpg).
 
-The video was assembled from eight rendered title cards over the real demo edition (`/tmp/dp-demo`), with actual CLI output for discovery, render, stock, and cron. To remake it, edit the narration in `docs/DEMO.md`, regenerate the Piper WAVs, render the cards with headless Chromium, and join with ffmpeg. No real family data appears; the page shown is the fictional Maplewood demo edition.
+The video was assembled from eight rendered title cards over the real demo edition (`/tmp/dp-demo`), with actual CLI output for discovery, render, stock, and cron. To remake it, edit the narration in `docs/DEMO.md`, regenerate the Voxtral MP3s through the relay, render the cards with headless Chromium, and join with ffmpeg. No real family data appears; the page shown is the fictional Maplewood demo edition.
 
 ## Original recording script (target: ~90 seconds)
 
