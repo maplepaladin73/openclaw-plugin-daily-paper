@@ -57,10 +57,31 @@ openclaw daily-paper install \
 
 # 4. Read the discovery map, then register the five cron waves
 openclaw daily-paper discover
+
+# 5. Check that your real to-do list and calendar are picked up
+openclaw daily-paper verify
+
 openclaw daily-paper install --register
 ```
 
 `demo` writes a self-contained edition under `./.daily-paper-demo/editions/<date>/daily-paper-<date>.png`. The bundled family is fictional (Sam, Jordan, Bram, Lucy, and Pepper the rabbit); the bundled illustrations in `assets/sample/` were generated with the plugin’s own Krea 2 art backend and are part of the repo.
+
+### Verify your setup (especially to-dos)
+
+`verify` runs the same local gather the morning wave uses, against your real configured files, and prints what reached the page data: calendar events today and in the next 10 days, active to-do items, shopping items, holiday planner entries, routines, renderer, discovery map, and delivery. It exits non-zero on failures.
+
+For an unambiguous end-to-end check, use a sentinel:
+
+1. Add a distinctive item such as `Paper setup check 4F7K` to your to-do list (and, optionally, a calendar event today with the same text).
+2. Run:
+
+   ```bash
+   openclaw daily-paper verify --sentinel "Paper setup check 4F7K" --strict
+   ```
+
+3. Confirm the `PASS Sentinel item` line names the source it came from (for example `to-do list`), then remove the test item.
+
+If the sentinel is present in a source file but is not in the gathered data, `verify` explains why — for example, a to-do beyond the eight active items the paper prints, or a calendar event outside the today + 10-day horizon. `verify --json` returns the same result for scripts.
 
 From a local checkout without installing the plugin:
 
@@ -95,6 +116,7 @@ latest.json                pointer to the most recent edition
 
 ```text
 openclaw daily-paper discover [--quick]        Scan environment, workspace, sessions, integrations → sources.json
+openclaw daily-paper verify [--sentinel TEXT]  Check that real to-dos, calendar, lists, renderer, delivery are picked up
 openclaw daily-paper install [--register]      Create paper.json, run discovery, optionally register cron waves
 openclaw daily-paper wave <wire|local|editorial|art|press> [--date YYYY-MM-DD]
 openclaw daily-paper content --date D --file f Validate + save an edition content JSON
@@ -115,6 +137,7 @@ Registered by the plugin and available to any OpenClaw agent:
 
 - `daily_paper_discover` — read-only scan; writes `sources.json`; returns a human-readable map.
 - `daily_paper_save_content` — validate and save the structured edition content (used by the editorial and art waves).
+- `daily_paper_art` — generate illustrations for an edition (ComfyUI Krea 2 backend when configured).
 - `daily_paper_render` — validate, build HTML, render PNG; returns the PNG path.
 - `daily_paper_status` — config, discovery state, latest edition.
 
@@ -245,7 +268,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the full threat model and [docs/ARC
 ```bash
 npm install
 npm run build         # tsc → dist/
-npm test              # vitest: parser, validation, render, cron, discovery tests (25)
+npm test              # vitest: parser, validation, render, cron, discovery, verify tests (40)
 npm run plugin:validate
 node dist/cli-standalone.js demo --dir /tmp/dp-demo
 ```

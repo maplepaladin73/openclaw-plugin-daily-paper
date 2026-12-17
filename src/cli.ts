@@ -11,6 +11,7 @@ import { defaultRenderDate } from "./render.js";
 import type { WaveName } from "./cron.js";
 import { todayInTz } from "./util.js";
 import { applyStockImages, loadStock, stockSummary } from "./stock.js";
+import { verifySetup, verifySummary } from "./verify.js";
 
 function printJson(value: unknown): void {
   process.stdout.write(JSON.stringify(value, null, 2) + "\n");
@@ -127,6 +128,34 @@ export function registerDailyPaperCli(program: Command): void {
       }
     },
   );
+
+  root
+    .command("verify")
+    .description("Check that configured to-dos, calendar, lists, renderer, and delivery are picked up by the local wave")
+    .option("-d, --dir <path>", "Paper directory")
+    .option("--date <YYYY-MM-DD>", "Edition date (default: today in the paper timezone)")
+    .option("--sentinel <text>", "Assert that this exact text reaches the gathered paper data")
+    .option("--strict", "Exit non-zero on warnings as well as failures")
+    .option("--json", "Print JSON")
+    .action(
+      async (opts: { dir?: string; date?: string; sentinel?: string; strict?: boolean; json?: boolean }) => {
+        try {
+          const loaded = loadConfig(opts.dir);
+          const result = await verifySetup({
+            paperDir: loaded.paperDir,
+            config: loaded.config,
+            date: opts.date,
+            sentinel: opts.sentinel,
+          });
+          if (opts.json) printJson(result);
+          else for (const line of verifySummary(result)) process.stdout.write(line + "\n");
+          if (!result.ok || (opts.strict && result.counts.warn > 0)) process.exitCode = 1;
+        } catch (e) {
+          process.stderr.write(`daily-paper verify: ${e instanceof Error ? e.message : String(e)}\n`);
+          process.exitCode = 1;
+        }
+      },
+    );
 
   root
     .command("wave <name>")

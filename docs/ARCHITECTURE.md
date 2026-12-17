@@ -16,10 +16,11 @@ Daily Paper makes each of those a separate, inspectable step. A failure in one s
 
 ```
 openclaw-plugin-daily-paper
-├── src/index.ts         plugin entry: 4 tools, CLI registration, /paper command
+├── src/index.ts         plugin entry: 5 tools, CLI registration, /paper command
 ├── src/cli.ts           `openclaw daily-paper …` (Commander)
 ├── src/config.ts        paper.json: defaults, merge, edition paths
 ├── src/discover.ts      read-only source discovery → sources.json
+├── src/verify.ts        setup verification: real gather, source counts, sentinel check
 ├── src/gather.ts        wire (weather) + local (calendar/routines/todos/shopping/planner)
 ├── src/content.ts       edition schema + validation (placeholders, bounds, escaping)
 ├── src/editorial.ts     editorial prompt + optional OpenAI-compatible call
@@ -32,7 +33,7 @@ openclaw-plugin-daily-paper
 ├── src/cron.ts          five cron specs, prompt rendering, registration
 ├── prompts/             editorial.md, art.md, press.md (agent-turn prompts)
 ├── examples/mock/       fictional family data for tests and `demo`
-└── assets/sample/       bundled sample illustrations (SVG)
+└── assets/sample/       bundled sample illustrations
 ```
 
 No daemon, no database, no queue. State is files under the paper directory. The only external processes are headless Chromium (press), optional `openclaw cron add` (installer), and optional `python3` + Pillow (canvas trim; failure is ignored).

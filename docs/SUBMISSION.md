@@ -19,7 +19,7 @@ Every family has a morning problem. The weather is in one app, the day's schedul
 
 **Daily Paper** is an OpenClaw plugin that does that assembly while you sleep. It discovers what your OpenClaw already knows about your household, gathers the day in scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG, and sends it to the family chat.
 
-It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, four agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 26 tests, and a mock family so anyone can see a finished edition without configuring a model.
+It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, five agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 40 tests, and a mock family so anyone can see a finished edition without configuring a model.
 
 ### What a morning looks like
 
@@ -57,6 +57,8 @@ Before the first paper, `openclaw daily-paper discover` writes a read-only `sour
 
 It never copies credentials. The discovery map lives only in the paper directory. Then `openclaw daily-paper install --register` creates the five cron jobs with exact prompts, tool allowlists, and declaration keys so re-running does not duplicate them.
 
+Setup is verifiable, not just hopeful. `openclaw daily-paper verify` runs the same local gather the morning wave uses against the real configured sources and prints the count and samples of today's calendar events, upcoming horizon, active to-dos, shopping items, planner entries, and routines. For a definitive acceptance test, add a distinctive sentinel such as `Paper setup check 4F7K` to the to-do list (and optionally today's calendar), run `openclaw daily-paper verify --sentinel "Paper setup check 4F7K" --strict`, and confirm the PASS line names the source. If the item exists in a source but not in the gathered data, `verify` says why — beyond the eight active to-dos the paper prints, or outside the today + 10-day calendar horizon.
+
 ### Try it
 
 ```bash
@@ -74,6 +76,7 @@ openclaw daily-paper install \
   --location "Maplewood" --timezone "America/Toronto" \
   --channel telegram --target "<chat id>"
 openclaw daily-paper discover
+openclaw daily-paper verify
 openclaw daily-paper install --register
 ```
 

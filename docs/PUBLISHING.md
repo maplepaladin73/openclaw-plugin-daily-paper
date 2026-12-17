@@ -5,7 +5,7 @@ Nothing here has been run yet. Each external action (creating a public repo, pus
 ## 1. Pre-flight (safe, local)
 
 - [x] `npm run build`
-- [x] `npm test` (37 tests)
+- [x] `npm test` (40 tests)
 - [x] `npm run plugin:validate` → "Plugin daily-paper is valid."
 - [x] `openclaw plugins lint --root .` → complete (only a typebox codegen warning)
 - [x] `node dist/cli-standalone.js demo --dir /tmp/dp-demo` → PNG renders
