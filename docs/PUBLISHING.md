@@ -53,7 +53,7 @@ Check first whether `plugin:build` metadata is required by ClawHub validation fo
 ## 5. Live install on the home OpenClaw (optional, separate approval)
 
 ```bash
-openclaw plugins install path:/home/robert/.openclaw/workspace/projects/daily-paper
+openclaw plugins install path:<path-to-daily-paper>   # e.g. the repo checkout
 openclaw daily-paper discover
 openclaw daily-paper demo
 ```
