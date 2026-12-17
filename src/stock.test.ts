@@ -73,11 +73,11 @@ describe("stock library", () => {
     const r = applyStockImages({ paperDir: root, date, config, save: true });
     expect(r.changed).toBe(true);
     const saved = JSON.parse(fs.readFileSync(path.join(editionDir, `content-${date}.json`), "utf8"));
-    expect(saved.hero_image).toMatch(/^art\/hero-hanukkah\.png$/);
-    expect(saved.stories[0].image).toMatch(/^art\/story-hanukkah-latkes\.png$/);
-    expect(saved.outings[0].image).toMatch(/^art\/outing-holiday-market\.png$/);
+    expect(saved.hero_image).toMatch(/^art\/hero-hanukkah\.webp$/);
+    expect(saved.stories[0].image).toMatch(/^art\/story-hanukkah-latkes\.webp$/);
+    expect(saved.outings[0].image).toMatch(/^art\/outing-holiday-market\.webp$/);
     expect(saved.doodles).toHaveLength(2);
-    expect(saved.doodles[0].image).toBe("art/doodle-dreidel.png");
+    expect(saved.doodles[0].image).toBe("art/doodle-dreidel.webp");
     for (const rel of [saved.hero_image, saved.stories[0].image, saved.outings[0].image, ...saved.doodles.map((d: any) => d.image)]) {
       expect(fs.existsSync(path.join(editionDir, rel))).toBe(true);
     }

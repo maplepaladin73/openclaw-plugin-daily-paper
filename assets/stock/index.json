@@ -1,10 +1,10 @@
 {
-  "credit": "Daily Paper stock library — generated with Krea 2 (house style) for fallback use",
+  "credit": "Daily Paper stock library \u2014 generated with Krea 2 (house style) for fallback use",
   "generatedAt": "2026-12-17",
   "images": [
     {
       "id": "hanukkah-hero",
-      "file": "hero-hanukkah.png",
+      "file": "hero-hanukkah.webp",
       "kind": "hero",
       "title": "A menorah in the window",
       "tags": [
@@ -26,7 +26,7 @@
     },
     {
       "id": "shabbat-hero",
-      "file": "hero-shabbat.png",
+      "file": "hero-shabbat.webp",
       "kind": "hero",
       "title": "Shabbat table at dusk",
       "tags": [
@@ -47,7 +47,7 @@
     },
     {
       "id": "christmas-hero",
-      "file": "hero-christmas.png",
+      "file": "hero-christmas.webp",
       "kind": "hero",
       "title": "Village green lights",
       "tags": [
@@ -68,7 +68,7 @@
     },
     {
       "id": "newyear-hero",
-      "file": "hero-newyear.png",
+      "file": "hero-newyear.webp",
       "kind": "hero",
       "title": "Midnight over town",
       "tags": [
@@ -90,7 +90,7 @@
     },
     {
       "id": "spring-hero",
-      "file": "hero-spring.png",
+      "file": "hero-spring.webp",
       "kind": "hero",
       "title": "Garden in first blossom",
       "tags": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "autumn-hero",
-      "file": "hero-autumn.png",
+      "file": "hero-autumn.webp",
       "kind": "hero",
       "title": "Road at maple harvest",
       "tags": [
@@ -136,7 +136,7 @@
     },
     {
       "id": "summer-hero",
-      "file": "hero-summer.png",
+      "file": "hero-summer.webp",
       "kind": "hero",
       "title": "Lake dock at golden hour",
       "tags": [
@@ -157,7 +157,7 @@
     },
     {
       "id": "winter-hero",
-      "file": "hero-winter-library.png",
+      "file": "hero-winter-library.webp",
       "kind": "hero",
       "title": "Library on a snowy morning",
       "tags": [
@@ -175,7 +175,7 @@
     },
     {
       "id": "story-hanukkah-latkes",
-      "file": "story-hanukkah-latkes.png",
+      "file": "story-hanukkah-latkes.webp",
       "kind": "story",
       "title": "Latkes at the table",
       "tags": [
@@ -195,7 +195,7 @@
     },
     {
       "id": "story-holiday-baking",
-      "file": "story-holiday-baking.png",
+      "file": "story-holiday-baking.webp",
       "kind": "story",
       "title": "Cookies in the oven",
       "tags": [
@@ -216,7 +216,7 @@
     },
     {
       "id": "story-gift-wrapping",
-      "file": "story-gift-wrapping.png",
+      "file": "story-gift-wrapping.webp",
       "kind": "story",
       "title": "Wrapping evening",
       "tags": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "story-menorah-snow",
-      "file": "story-menorah-snow.png",
+      "file": "story-menorah-snow.webp",
       "kind": "story",
       "title": "Lights on the sill",
       "tags": [
@@ -258,7 +258,7 @@
     },
     {
       "id": "story-snow-day",
-      "file": "story-snow-day.png",
+      "file": "story-snow-day.webp",
       "kind": "story",
       "title": "Snow on the hill",
       "tags": [
@@ -276,7 +276,7 @@
     },
     {
       "id": "story-garden-spring",
-      "file": "story-garden-spring.png",
+      "file": "story-garden-spring.webp",
       "kind": "story",
       "title": "First seedlings",
       "tags": [
@@ -297,7 +297,7 @@
     },
     {
       "id": "story-autumn-harvest",
-      "file": "story-autumn-harvest.png",
+      "file": "story-autumn-harvest.webp",
       "kind": "story",
       "title": "Basket of harvest",
       "tags": [
@@ -319,7 +319,7 @@
     },
     {
       "id": "story-summer-lake",
-      "file": "story-summer-lake.png",
+      "file": "story-summer-lake.webp",
       "kind": "story",
       "title": "Hand in the water",
       "tags": [
@@ -339,7 +339,7 @@
     },
     {
       "id": "story-mending",
-      "file": "story-mending.png",
+      "file": "story-mending.webp",
       "kind": "story",
       "title": "Evening mending",
       "tags": [
@@ -358,7 +358,7 @@
     },
     {
       "id": "outing-holiday-market",
-      "file": "outing-holiday-market.png",
+      "file": "outing-holiday-market.webp",
       "kind": "outing",
       "title": "Holiday market",
       "tags": [
@@ -381,7 +381,7 @@
     },
     {
       "id": "outing-sledding",
-      "file": "outing-sledding.png",
+      "file": "outing-sledding.webp",
       "kind": "outing",
       "title": "Sledding hill",
       "tags": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "outing-community-soup",
-      "file": "outing-community-soup.png",
+      "file": "outing-community-soup.webp",
       "kind": "outing",
       "title": "Soup supper",
       "tags": [
@@ -423,7 +423,7 @@
     },
     {
       "id": "outing-lights-walk",
-      "file": "outing-lights-walk.png",
+      "file": "outing-lights-walk.webp",
       "kind": "outing",
       "title": "Evening lights walk",
       "tags": [
@@ -446,7 +446,7 @@
     },
     {
       "id": "outing-ice-rink",
-      "file": "outing-ice-rink.png",
+      "file": "outing-ice-rink.webp",
       "kind": "outing",
       "title": "Outdoor ice rink",
       "tags": [
@@ -465,7 +465,7 @@
     },
     {
       "id": "outing-spring-park",
-      "file": "outing-spring-park.png",
+      "file": "outing-spring-park.webp",
       "kind": "outing",
       "title": "Spring picnic",
       "tags": [
@@ -487,7 +487,7 @@
     },
     {
       "id": "outing-apple-orchard",
-      "file": "outing-apple-orchard.png",
+      "file": "outing-apple-orchard.webp",
       "kind": "outing",
       "title": "Apple orchard",
       "tags": [
@@ -510,7 +510,7 @@
     },
     {
       "id": "doodle-dreidel",
-      "file": "doodle-dreidel.png",
+      "file": "doodle-dreidel.webp",
       "kind": "doodle",
       "title": "Dreidel",
       "tags": [
@@ -528,7 +528,7 @@
     },
     {
       "id": "doodle-menorah",
-      "file": "doodle-menorah.png",
+      "file": "doodle-menorah.webp",
       "kind": "doodle",
       "title": "Menorah",
       "tags": [
@@ -546,7 +546,7 @@
     },
     {
       "id": "doodle-snowflake",
-      "file": "doodle-snowflake.png",
+      "file": "doodle-snowflake.webp",
       "kind": "doodle",
       "title": "Snowflake",
       "tags": [
@@ -563,7 +563,7 @@
     },
     {
       "id": "doodle-gift",
-      "file": "doodle-gift.png",
+      "file": "doodle-gift.webp",
       "kind": "doodle",
       "title": "Gift",
       "tags": [
@@ -584,7 +584,7 @@
     },
     {
       "id": "doodle-cocoa",
-      "file": "doodle-cocoa.png",
+      "file": "doodle-cocoa.webp",
       "kind": "doodle",
       "title": "Cocoa",
       "tags": [
@@ -601,7 +601,7 @@
     },
     {
       "id": "doodle-challah",
-      "file": "doodle-challah.png",
+      "file": "doodle-challah.webp",
       "kind": "doodle",
       "title": "Challah",
       "tags": [
@@ -620,7 +620,7 @@
     },
     {
       "id": "doodle-leaf",
-      "file": "doodle-leaf.png",
+      "file": "doodle-leaf.webp",
       "kind": "doodle",
       "title": "Leaf",
       "tags": [
@@ -640,7 +640,7 @@
     },
     {
       "id": "doodle-book",
-      "file": "doodle-book.png",
+      "file": "doodle-book.webp",
       "kind": "doodle",
       "title": "Book and tea",
       "tags": [
@@ -657,7 +657,7 @@
     },
     {
       "id": "kwanzaa-hero",
-      "file": "hero-kwanzaa.png",
+      "file": "hero-kwanzaa.webp",
       "kind": "hero",
       "title": "Kinara on the mat",
       "tags": [
@@ -680,7 +680,7 @@
     },
     {
       "id": "story-kwanzaa-karamu",
-      "file": "story-kwanzaa-karamu.png",
+      "file": "story-kwanzaa-karamu.webp",
       "kind": "story",
       "title": "Karamu feast",
       "tags": [
@@ -701,7 +701,7 @@
     },
     {
       "id": "story-kwanzaa-candles",
-      "file": "story-kwanzaa-candles.png",
+      "file": "story-kwanzaa-candles.webp",
       "kind": "story",
       "title": "Lighting the candles",
       "tags": [
@@ -721,7 +721,7 @@
     },
     {
       "id": "outing-kwanzaa-community",
-      "file": "outing-kwanzaa-community.png",
+      "file": "outing-kwanzaa-community.webp",
       "kind": "outing",
       "title": "Community Kwanzaa",
       "tags": [
@@ -741,7 +741,7 @@
     },
     {
       "id": "outing-kwanzaa-market",
-      "file": "outing-kwanzaa-market.png",
+      "file": "outing-kwanzaa-market.webp",
       "kind": "outing",
       "title": "Handmade gifts market",
       "tags": [
@@ -762,7 +762,7 @@
     },
     {
       "id": "doodle-kinara",
-      "file": "doodle-kinara.png",
+      "file": "doodle-kinara.webp",
       "kind": "doodle",
       "title": "Kinara",
       "tags": [
@@ -781,7 +781,7 @@
     },
     {
       "id": "doodle-unity-cup",
-      "file": "doodle-unity-cup.png",
+      "file": "doodle-unity-cup.webp",
       "kind": "doodle",
       "title": "Unity cup",
       "tags": [
@@ -800,7 +800,7 @@
     },
     {
       "id": "doodle-corn",
-      "file": "doodle-corn.png",
+      "file": "doodle-corn.webp",
       "kind": "doodle",
       "title": "Ears of corn",
       "tags": [
@@ -819,7 +819,7 @@
     },
     {
       "id": "christmas-eve-hero",
-      "file": "hero-christmas-eve.png",
+      "file": "hero-christmas-eve.webp",
       "kind": "hero",
       "title": "Christmas Eve living room",
       "tags": [
@@ -841,7 +841,7 @@
     },
     {
       "id": "story-christmas-tree-decorating",
-      "file": "story-christmas-tree-decorating.png",
+      "file": "story-christmas-tree-decorating.webp",
       "kind": "story",
       "title": "Decking the tree",
       "tags": [
@@ -861,7 +861,7 @@
     },
     {
       "id": "story-christmas-gingerbread",
-      "file": "story-christmas-gingerbread.png",
+      "file": "story-christmas-gingerbread.webp",
       "kind": "story",
       "title": "Gingerbread afternoon",
       "tags": [
@@ -881,7 +881,7 @@
     },
     {
       "id": "outing-christmas-tree-farm",
-      "file": "outing-christmas-tree-farm.png",
+      "file": "outing-christmas-tree-farm.webp",
       "kind": "outing",
       "title": "Tree farm",
       "tags": [
@@ -902,7 +902,7 @@
     },
     {
       "id": "outing-christmas-caroling",
-      "file": "outing-christmas-caroling.png",
+      "file": "outing-christmas-caroling.webp",
       "kind": "outing",
       "title": "Caroling on the porch",
       "tags": [
@@ -923,7 +923,7 @@
     },
     {
       "id": "doodle-christmas-tree",
-      "file": "doodle-christmas-tree.png",
+      "file": "doodle-christmas-tree.webp",
       "kind": "doodle",
       "title": "Christmas tree",
       "tags": [
@@ -941,7 +941,7 @@
     },
     {
       "id": "doodle-stocking",
-      "file": "doodle-stocking.png",
+      "file": "doodle-stocking.webp",
       "kind": "doodle",
       "title": "Stocking",
       "tags": [
@@ -958,7 +958,7 @@
     },
     {
       "id": "doodle-ornament",
-      "file": "doodle-ornament.png",
+      "file": "doodle-ornament.webp",
       "kind": "doodle",
       "title": "Ornament",
       "tags": [
@@ -977,7 +977,7 @@
     },
     {
       "id": "doodle-holly",
-      "file": "doodle-holly.png",
+      "file": "doodle-holly.webp",
       "kind": "doodle",
       "title": "Holly",
       "tags": [
@@ -995,7 +995,7 @@
     },
     {
       "id": "doodle-gingerbread",
-      "file": "doodle-gingerbread.png",
+      "file": "doodle-gingerbread.webp",
       "kind": "doodle",
       "title": "Gingerbread friend",
       "tags": [
