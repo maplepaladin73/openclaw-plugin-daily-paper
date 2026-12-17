@@ -83,7 +83,8 @@ openclaw daily-paper install --register
 - **Generic renderer.** The HTML builder assembles the page from typed content: sections appear only when present, all text is HTML-escaped, images are embedded as data URIs.
 - **Pragmatic Chromium.** The self-contained HTML is served on `127.0.0.1` just long enough for a headless screenshot, and the shot is written to a home temp path before being copied into the paper folder (snap-confined Chromium can't reach `/tmp` or dot-directories).
 - **House art direction.** Two style presets live in the plugin: painterly newspaper illustration (warm muted palette, clean shapes, richly detailed scene, expressive light, layered depth) and fine-line ink doodles on cream. The editorial wave is instructed to write art prompts as rich paragraphs — place, time of day, season, light, and telling details — and the art wave keeps slot sizes and aspect hints consistent. The bundled demo illustrations were generated with this backend.
-- **Graceful failure.** Weather down? Page still renders. Image tool down? Static hero. Calendar missing? Discovery tells you before the first run.
+- **Never an empty page.** If no image generator is available or a generation fails, the press fills missing art slots from a bundled stock library of 32 holiday, seasonal, and everyday illustrations (Hanukkah, Shabbat, Christmas, New Year, spring, summer, autumn, winter, general), chosen by prompt words, holiday hints, and season. The library is also usable directly (`daily-paper stock --list`), and matches the house style because it was generated with the same Krea 2 workflow.
+- **Graceful failure.** Weather down? Page still renders. Image tool down? Stock illustration. Calendar missing? Discovery tells you before the first run.
 
 ### What I learned
 

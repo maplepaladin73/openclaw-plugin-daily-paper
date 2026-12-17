@@ -25,6 +25,7 @@ openclaw-plugin-daily-paper
 ├── src/editorial.ts     editorial prompt + optional OpenAI-compatible call
 ├── src/style.ts         house art direction: style suffixes, sizes, prompt guide
 ├── src/art.ts           Krea 2 ComfyUI client + edition art generation
+├── src/stock.ts         bundled stock library scoring + fallback fill at press time
 ├── src/render.ts        generic HTML builder + headless Chromium PNG
 ├── src/edition.ts       validate → render orchestration, status, latest.json
 ├── src/waves.ts         wave dispatch, install wiring, demo (mock edition)
@@ -66,7 +67,7 @@ No daemon, no database, no queue. State is files under the paper directory. The 
 | `local` | command | `calendar.json`/`.ics`/command, `routines.json`, `todos.json`, `shopping.json`, `holiday-planner.json` | `editions/<date>/local.json` | Missing files → empty lists + notes |
 | `editorial` | agent turn (or LLM) | `sources.json`, `wire.json`, `local.json`, web search | `content-<date>.json` | Validation rejects placeholders/bounds; nothing is written if invalid |
 | `art` | command (comfy) or agent turn (host) | content JSON + `art_prompts`, Krea workflow | `art/*.png`, updated content JSON | Missing image or ComfyUI down → renderer falls back to static hero / text |
-| `press` | agent turn | content JSON, `wire.json`, images | HTML, PNG, `press-<date>.json`, `latest.json` | Missing Chromium or invalid content → named error, no PNG |
+| `press` | agent turn | content JSON, `wire.json`, images, stock library | HTML, PNG, `press-<date>.json`, `latest.json` | Missing images are filled from stock; missing Chromium or invalid content → named error, no PNG |
 
 ## Design decisions
 
@@ -79,6 +80,8 @@ No daemon, no database, no queue. State is files under the paper directory. The 
 **Chromium over loopback.** The self-contained HTML is served on `127.0.0.1` for the seconds it takes to screenshot. This avoids filesystem restrictions (including snap-confined Chromium), and means images never need to be reachable from the browser. The screenshot is written inside the home directory first, then copied to the paper directory, for the same reason.
 
 **The art desk is part of the plugin.** The paper's look is a house style, not an afterthought: two suffix presets (painterly newspaper illustration for scenes, fine-line ink on cream for doodles), fixed slot sizes, and a pure-Node client for the Krea 2 Turbo + Realism ComfyUI workflow. The workflow graph is found structurally (KSampler → CLIPTextEncode positive, EmptyLatentImage, SaveImage), so variants keep working. When no local workflow exists, the art wave falls back to the host's `image_generate` tool with the same suffixes and aspect hints; the editorial prompt carries the art-direction guide so image prompts are written as rich paragraphs, not keywords.
+
+**Stock keeps the page whole when the generator is absent.** A reader never sees a headline floating over an empty hero band. `stock.ts` scores each entry by prompt keywords, holiday hints (menorah, challah, fireworks…), and season; the press copies a matching file into `editions/<date>/art/` and writes the path back into the content JSON. Existing commissioned/generated art is never replaced, and `art.stockFallback=false` turns the behaviour off. Entries are generated with the same Krea 2 house style (and the separate ink doodle style), so a stock page looks like a generated one.
 
 **Demo first.** `daily-paper demo` runs the full render pipeline with a fictional family and bundled illustrations. Judges, new users, and tests get a real PNG without configuring a model, search, calendar, or network.
 

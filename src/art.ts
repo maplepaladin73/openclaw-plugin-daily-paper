@@ -119,7 +119,7 @@ export async function generateComfyImage(opts: ComfyImageOptions): Promise<{ pat
   g[nodes.samplerNode].inputs.seed = seed;
   g[nodes.saveNode].inputs.filename_prefix = opts.prefix;
   if (nodes.negativeNode && g[nodes.negativeNode]?.inputs && "text" in g[nodes.negativeNode].inputs) {
-    g[nodes.negativeNode].inputs.text = "text, letters, words, watermark, logo, frame, border, blurry, deformed, extra limbs, ugly, family unfriendly";
+    g[nodes.negativeNode].inputs.text = "text, letters, words, signage, shop sign, poster, newspaper, printed page, signature, watermark, logo, frame, border, blurry, deformed, extra limbs, ugly, family unfriendly";
   }
 
   const submit = await fetch(`${comfy}/prompt`, {

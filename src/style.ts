@@ -34,6 +34,8 @@ export interface ArtConfig {
   comfyUrl: string;
   workflowPath: string;
   timeoutMs: number;
+  /** When true (default), the press fills missing art slots from the bundled stock library. */
+  stockFallback: boolean;
   styleSuffix: string;
   doodleStyleSuffix: string;
   sizes: ArtSizes;
@@ -45,6 +47,7 @@ export function defaultArtConfig(): ArtConfig {
     comfyUrl: process.env.COMFY_URL || "http://127.0.0.1:8188",
     workflowPath: process.env.KREA2_WORKFLOW || "",
     timeoutMs: 240_000,
+    stockFallback: true,
     styleSuffix: HOUSE_STYLE,
     doodleStyleSuffix: DOODLE_STYLE,
     sizes: { ...DEFAULT_ART_SIZES },

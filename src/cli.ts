@@ -10,6 +10,7 @@ import { demoEdition, runWave } from "./waves.js";
 import { defaultRenderDate } from "./render.js";
 import type { WaveName } from "./cron.js";
 import { todayInTz } from "./util.js";
+import { applyStockImages, loadStock, stockSummary } from "./stock.js";
 
 function printJson(value: unknown): void {
   process.stdout.write(JSON.stringify(value, null, 2) + "\n");
@@ -274,6 +275,33 @@ export function registerDailyPaperCli(program: Command): void {
       } catch (e) {
         process.stderr.write(`daily-paper demo: ${e instanceof Error ? e.message : String(e)}\n`);
         process.exitCode = 1;
+      }
+    });
+
+  root
+    .command("stock")
+    .description("List the bundled stock image library, or apply it to fill missing art in an edition")
+    .option("-d, --dir <path>", "Paper directory")
+    .option("--date <YYYY-MM-DD>", "Edition date (default: today)")
+    .option("--list", "List the stock library (default may be overridden with --apply)")
+    .option("--apply", "Fill missing/broken image slots in the edition content from the stock library")
+    .option("--json", "Print JSON")
+    .action((opts: { dir?: string; date?: string; list?: boolean; apply?: boolean; json?: boolean }) => {
+      const loaded = loadConfig(opts.dir);
+      if (opts.apply && !opts.list) {
+        const date = opts.date || defaultRenderDate(loaded.config);
+        const r = applyStockImages({ paperDir: loaded.paperDir, date, config: loaded.config, save: true });
+        if (opts.json) printJson({ date, applied: r.applied, changed: r.changed });
+        else process.stdout.write(`stock: ${r.applied.length} image(s) applied\n${r.applied.map((a) => `  ${a.slot} -> ${a.id}`).join("\n")}${r.applied.length ? "\n" : ""}`);
+        return;
+      }
+      const entries = loadStock();
+      const summary = stockSummary();
+      if (opts.json) printJson({ summary, images: entries });
+      else {
+        process.stdout.write(`stock library: ${summary.count} images — ${Object.entries(summary.byKind).map(([k, v]) => `${v} ${k}`).join(", ")}\n`);
+        process.stdout.write(`holidays/themes: ${summary.holidays.join(", ") || "—"}\n`);
+        for (const e of entries) process.stdout.write(`  ${e.kind.padEnd(6)} ${e.id.padEnd(24)} ${e.title}\n`);
       }
     });
 

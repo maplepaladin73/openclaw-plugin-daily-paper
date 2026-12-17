@@ -15,7 +15,7 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
 - **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
 - **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
 - **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
-- **A real art desk.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes — or fall back to the host `image_generate` tool. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
+- **A real art desk, and a stock library.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes — or fall back to the host `image_generate` tool. If no generator is available (or a slot fails), the press fills missing images from a bundled stock library of 32 holiday/seasonal/everyday Krea illustrations — Hanukkah, Shabbat, Christmas, New Year, spring, autumn, summer, winter and general — matched to the prompt, holiday, and season. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
 - **Graceful failure.** Weather unavailable? The page still renders. Image tool down? The static hero stays. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
 
 This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**Workshop Wonders** track).
@@ -98,6 +98,7 @@ openclaw daily-paper wave <wire|local|editorial|art|press> [--date YYYY-MM-DD]
 openclaw daily-paper content --date D --file f Validate + save an edition content JSON
 openclaw daily-paper render [--date D] [--keep-html]
 openclaw daily-paper status
+openclaw daily-paper stock --list|--apply
 openclaw daily-paper prompt <editorial|art|press>
 openclaw daily-paper cron [--register]         Print (or register) the five cron wave specifications
 openclaw daily-paper today
@@ -159,6 +160,7 @@ Secret-like keys are never copied; discovery does not read credentials. The map 
     "comfyUrl": "http://127.0.0.1:8188",
     "workflowPath": "",
     "timeoutMs": 240000,
+    "stockFallback": true,
     "styleSuffix": "…house style…",
     "doodleStyleSuffix": "…ink doodle style…",
     "sizes": { "hero": [1216, 640], "story": [512, 320], "outing": [512, 384], "doodle": [384, 384] }
@@ -185,6 +187,7 @@ Notes:
   - `auto` — try ComfyUI, otherwise report that an agent art turn is needed.
   - `none` — skip art.
   In every case, if no image is produced the renderer uses the bundled hero and text-only stories.
+  Missing slots (or all art when `backend` is `host` and no generator is connected) are filled at press time from `assets/stock/` unless `art.stockFallback` is `false`. List the library with `openclaw daily-paper stock --list` or apply it to an edition with `openclaw daily-paper stock --apply --dir <dir>`.
 - **House style**: `styleSuffix` and `doodleStyleSuffix` are appended to every prompt (`src/style.ts` holds the defaults). The defaults are the paper's DNA: vintage newspaper illustration, warm muted palette, clean shapes, richly detailed scene, expressive light and atmosphere, painted brush texture, layered depth, no signature, no text; doodles use fine-line ink on cream. Keep them unless you want a different-looking paper.
 - **Delivery**: set `delivery.channel` and `delivery.target` so the press wave's message tool call knows where to send the PNG. Leave blank to only print the path.
 - **Routes compared with the original home workflow**: it is the same idea (gather → write → art → render → post) packaged so anyone can install it, with a generic year-round content model instead of one family's hardcoded sections.

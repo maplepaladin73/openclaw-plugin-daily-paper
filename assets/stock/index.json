@@ -1,0 +1,659 @@
+{
+  "credit": "Daily Paper stock library — generated with Krea 2 (house style) for fallback use",
+  "generatedAt": "2026-12-17",
+  "images": [
+    {
+      "id": "hanukkah-hero",
+      "file": "hero-hanukkah.png",
+      "kind": "hero",
+      "title": "A menorah in the window",
+      "tags": [
+        "hanukkah",
+        "menorah",
+        "candles",
+        "dreidel",
+        "latkes",
+        "snow",
+        "window",
+        "evening"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "shabbat-hero",
+      "file": "hero-shabbat.png",
+      "kind": "hero",
+      "title": "Shabbat table at dusk",
+      "tags": [
+        "shabbat",
+        "challah",
+        "candles",
+        "kiddush",
+        "wine",
+        "friday night",
+        "table"
+      ],
+      "seasons": [
+        "any"
+      ],
+      "holidays": [
+        "shabbat"
+      ]
+    },
+    {
+      "id": "christmas-hero",
+      "file": "hero-christmas.png",
+      "kind": "hero",
+      "title": "Village green lights",
+      "tags": [
+        "christmas",
+        "tree",
+        "lights",
+        "winter",
+        "snow",
+        "village",
+        "evening"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas"
+      ]
+    },
+    {
+      "id": "newyear-hero",
+      "file": "hero-newyear.png",
+      "kind": "hero",
+      "title": "Midnight over town",
+      "tags": [
+        "new year",
+        "fireworks",
+        "midnight",
+        "sparklers",
+        "winter",
+        "snow",
+        "town",
+        "celebration"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "new-year"
+      ]
+    },
+    {
+      "id": "spring-hero",
+      "file": "hero-spring.png",
+      "kind": "hero",
+      "title": "Garden in first blossom",
+      "tags": [
+        "spring",
+        "garden",
+        "blossom",
+        "lilac",
+        "robin",
+        "lemonade",
+        "seedlings"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "holidays": [
+        "spring",
+        "passover"
+      ]
+    },
+    {
+      "id": "autumn-hero",
+      "file": "hero-autumn.png",
+      "kind": "hero",
+      "title": "Road at maple harvest",
+      "tags": [
+        "autumn",
+        "fall",
+        "leaves",
+        "pumpkins",
+        "harvest",
+        "farm",
+        "road",
+        "apples"
+      ],
+      "seasons": [
+        "autumn"
+      ],
+      "holidays": [
+        "thanksgiving",
+        "sukkot",
+        "autumn"
+      ]
+    },
+    {
+      "id": "summer-hero",
+      "file": "hero-summer.png",
+      "kind": "hero",
+      "title": "Lake dock at golden hour",
+      "tags": [
+        "summer",
+        "lake",
+        "canoe",
+        "dock",
+        "cabin",
+        "swimming",
+        "pines"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "holidays": [
+        "summer"
+      ]
+    },
+    {
+      "id": "winter-hero",
+      "file": "hero-winter-library.png",
+      "kind": "hero",
+      "title": "Library on a snowy morning",
+      "tags": [
+        "winter",
+        "snow",
+        "library",
+        "town",
+        "morning",
+        "books"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "story-hanukkah-latkes",
+      "file": "story-hanukkah-latkes.png",
+      "kind": "story",
+      "title": "Latkes at the table",
+      "tags": [
+        "hanukkah",
+        "latkes",
+        "menorah",
+        "candles",
+        "kitchen",
+        "snow"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "story-holiday-baking",
+      "file": "story-holiday-baking.png",
+      "kind": "story",
+      "title": "Cookies in the oven",
+      "tags": [
+        "baking",
+        "cookies",
+        "holiday",
+        "kitchen",
+        "stars",
+        "child"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas",
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "story-gift-wrapping",
+      "file": "story-gift-wrapping.png",
+      "kind": "story",
+      "title": "Wrapping evening",
+      "tags": [
+        "gifts",
+        "wrapping",
+        "ribbon",
+        "holiday",
+        "presents",
+        "tea"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas",
+        "hanukkah",
+        "new-year"
+      ]
+    },
+    {
+      "id": "story-menorah-snow",
+      "file": "story-menorah-snow.png",
+      "kind": "story",
+      "title": "Lights on the sill",
+      "tags": [
+        "menorah",
+        "hanukkah",
+        "candles",
+        "snow",
+        "window",
+        "evening"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "story-snow-day",
+      "file": "story-snow-day.png",
+      "kind": "story",
+      "title": "Snow on the hill",
+      "tags": [
+        "snow",
+        "sled",
+        "children",
+        "winter",
+        "hill",
+        "cardinals"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "story-garden-spring",
+      "file": "story-garden-spring.png",
+      "kind": "story",
+      "title": "First seedlings",
+      "tags": [
+        "spring",
+        "garden",
+        "seedlings",
+        "planting",
+        "soil",
+        "watering can"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "holidays": [
+        "spring",
+        "passover"
+      ]
+    },
+    {
+      "id": "story-autumn-harvest",
+      "file": "story-autumn-harvest.png",
+      "kind": "story",
+      "title": "Basket of harvest",
+      "tags": [
+        "autumn",
+        "apples",
+        "pumpkins",
+        "harvest",
+        "orchard",
+        "fall"
+      ],
+      "seasons": [
+        "autumn"
+      ],
+      "holidays": [
+        "thanksgiving",
+        "sukkot",
+        "autumn"
+      ]
+    },
+    {
+      "id": "story-summer-lake",
+      "file": "story-summer-lake.png",
+      "kind": "story",
+      "title": "Hand in the water",
+      "tags": [
+        "summer",
+        "lake",
+        "dock",
+        "swimming",
+        "water",
+        "pines"
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "holidays": [
+        "summer"
+      ]
+    },
+    {
+      "id": "story-mending",
+      "file": "story-mending.png",
+      "kind": "story",
+      "title": "Evening mending",
+      "tags": [
+        "mending",
+        "yarn",
+        "sweater",
+        "lamp",
+        "tea",
+        "home",
+        "evening"
+      ],
+      "seasons": [
+        "any"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "outing-holiday-market",
+      "file": "outing-holiday-market.png",
+      "kind": "outing",
+      "title": "Holiday market",
+      "tags": [
+        "market",
+        "holiday",
+        "lights",
+        "winter",
+        "snow",
+        "stalls",
+        "wreaths"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas",
+        "hanukkah",
+        "new-year"
+      ]
+    },
+    {
+      "id": "outing-sledding",
+      "file": "outing-sledding.png",
+      "kind": "outing",
+      "title": "Sledding hill",
+      "tags": [
+        "sledding",
+        "sled",
+        "hill",
+        "snow",
+        "children",
+        "winter",
+        "outdoor"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "outing-community-soup",
+      "file": "outing-community-soup.png",
+      "kind": "outing",
+      "title": "Soup supper",
+      "tags": [
+        "soup",
+        "supper",
+        "community",
+        "volunteers",
+        "winter",
+        "table",
+        "bread"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "thanksgiving",
+        "christmas",
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "outing-lights-walk",
+      "file": "outing-lights-walk.png",
+      "kind": "outing",
+      "title": "Evening lights walk",
+      "tags": [
+        "lights",
+        "walk",
+        "evening",
+        "snow",
+        "wreaths",
+        "holiday",
+        "twilight"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas",
+        "hanukkah",
+        "new-year"
+      ]
+    },
+    {
+      "id": "outing-ice-rink",
+      "file": "outing-ice-rink.png",
+      "kind": "outing",
+      "title": "Outdoor ice rink",
+      "tags": [
+        "ice",
+        "rink",
+        "skating",
+        "winter",
+        "lanterns",
+        "bonfire",
+        "outdoor"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "outing-spring-park",
+      "file": "outing-spring-park.png",
+      "kind": "outing",
+      "title": "Spring picnic",
+      "tags": [
+        "spring",
+        "picnic",
+        "park",
+        "kite",
+        "blossom",
+        "children",
+        "grass"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "holidays": [
+        "spring",
+        "passover"
+      ]
+    },
+    {
+      "id": "outing-apple-orchard",
+      "file": "outing-apple-orchard.png",
+      "kind": "outing",
+      "title": "Apple orchard",
+      "tags": [
+        "autumn",
+        "apple",
+        "orchard",
+        "picking",
+        "pumpkins",
+        "wagon",
+        "fall"
+      ],
+      "seasons": [
+        "autumn"
+      ],
+      "holidays": [
+        "autumn",
+        "sukkot",
+        "thanksgiving"
+      ]
+    },
+    {
+      "id": "doodle-dreidel",
+      "file": "doodle-dreidel.png",
+      "kind": "doodle",
+      "title": "Dreidel",
+      "tags": [
+        "dreidel",
+        "hanukkah",
+        "gelt",
+        "spin"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "doodle-menorah",
+      "file": "doodle-menorah.png",
+      "kind": "doodle",
+      "title": "Menorah",
+      "tags": [
+        "menorah",
+        "hanukkah",
+        "candles",
+        "flames"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "hanukkah"
+      ]
+    },
+    {
+      "id": "doodle-snowflake",
+      "file": "doodle-snowflake.png",
+      "kind": "doodle",
+      "title": "Snowflake",
+      "tags": [
+        "snowflake",
+        "snow",
+        "mitten",
+        "thermometer",
+        "winter"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "doodle-gift",
+      "file": "doodle-gift.png",
+      "kind": "doodle",
+      "title": "Gift",
+      "tags": [
+        "gift",
+        "present",
+        "bow",
+        "ribbon",
+        "holiday"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": [
+        "christmas",
+        "hanukkah",
+        "new-year"
+      ]
+    },
+    {
+      "id": "doodle-cocoa",
+      "file": "doodle-cocoa.png",
+      "kind": "doodle",
+      "title": "Cocoa",
+      "tags": [
+        "cocoa",
+        "mug",
+        "steam",
+        "candy cane",
+        "winter"
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "holidays": []
+    },
+    {
+      "id": "doodle-challah",
+      "file": "doodle-challah.png",
+      "kind": "doodle",
+      "title": "Challah",
+      "tags": [
+        "challah",
+        "shabbat",
+        "bread",
+        "candles",
+        "friday"
+      ],
+      "seasons": [
+        "any"
+      ],
+      "holidays": [
+        "shabbat"
+      ]
+    },
+    {
+      "id": "doodle-leaf",
+      "file": "doodle-leaf.png",
+      "kind": "doodle",
+      "title": "Leaf",
+      "tags": [
+        "leaf",
+        "maple",
+        "acorn",
+        "rake",
+        "autumn"
+      ],
+      "seasons": [
+        "autumn"
+      ],
+      "holidays": [
+        "autumn",
+        "thanksgiving"
+      ]
+    },
+    {
+      "id": "doodle-book",
+      "file": "doodle-book.png",
+      "kind": "doodle",
+      "title": "Book and tea",
+      "tags": [
+        "book",
+        "tea",
+        "reading",
+        "cup",
+        "library"
+      ],
+      "seasons": [
+        "any"
+      ],
+      "holidays": []
+    }
+  ]
+}

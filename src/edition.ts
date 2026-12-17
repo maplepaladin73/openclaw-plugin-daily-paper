@@ -3,6 +3,7 @@ import path from "node:path";
 import { editionPaths, loadConfig, type PaperConfig } from "./config.js";
 import { validateContent, type EditionContent, type ValidationResult } from "./content.js";
 import { buildEditionHtml, renderEditionPng, type PressResult, type WireData } from "./render.js";
+import { applyStockImages } from "./stock.js";
 import { ensureDir, exists, readJson, writeJson } from "./util.js";
 
 export class ContentValidationError extends Error {
@@ -66,7 +67,8 @@ export async function renderEdition(opts: {
   }
   const validation = validateContent(contentFile);
   if (!validation.ok) throw new ContentValidationError(validation.errors);
-  const content = contentFile as EditionContent;
+  const stock = applyStockImages({ paperDir, date, config, content: contentFile, save: true });
+  const content = stock.content as EditionContent;
   const wire = loadWire(paperDir, date);
   const built = buildEditionHtml(content, config, date, wire, { baseDir: paths.dir });
   const press = await renderEditionPng(built.html, paths.html, paths.png, config, { keepHtml: opts.keepHtml });

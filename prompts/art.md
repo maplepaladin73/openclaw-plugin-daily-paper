@@ -35,6 +35,8 @@ The editorial wave writes `art_prompts` with a paragraph per image: place, time 
 
 If you generate a prompt for a slot that has no `art_prompts` entry and no real material, skip it. Do not invent generic placeholder art.
 
+**If no image generator is available (or a generation fails):** leave the field absent. The Press/render step automatically fills missing slots from the bundled stock library (`assets/stock/`, holiday/seasonal/everyday Krea images), choosing by prompt text, holiday, and season. You can also list or apply it yourself: `openclaw daily-paper stock --list` / `openclaw daily-paper stock --apply --dir {{PAPER_DIR}}`. Never put a placeholder path in the JSON.
+
 ## Update content
 
 After the images exist, save the content JSON with `daily_paper_save_content` (same date/dir), adding:
