@@ -1,5 +1,6 @@
 import path from "node:path";
 import { defaultPaperDir, ensureDir, exists, readJson, resolveFrom, writeJson } from "./util.js";
+import { defaultArtConfig, type ArtConfig } from "./style.js";
 
 export interface PaperLocation {
   name: string;
@@ -43,6 +44,7 @@ export interface PaperConfig {
     trim: boolean;
   };
   sources: string;
+  art: ArtConfig;
   llm: {
     baseUrl: string;
     model: string;
@@ -88,6 +90,7 @@ export function defaultConfig(partial: Partial<PaperConfig> = {}): PaperConfig {
     delivery: { channel: "", target: "" },
     render: { chromiumPath: "", width: 1400, height: 5200, trim: true },
     sources: "sources.json",
+    art: defaultArtConfig(),
     llm: { baseUrl: "", model: "", apiKeyEnv: "" },
     files: {
       calendar: "calendar.json",

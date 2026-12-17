@@ -4,6 +4,7 @@ import { editionPaths, initConfig, loadConfig, saveConfig, type PaperConfig } fr
 import { discoverResources, discoverySummary } from "./discover.js";
 import { renderEdition, type EditionRenderSummary } from "./edition.js";
 import { buildEditorialPrompt, runEditorialWithLlm } from "./editorial.js";
+import { generateArtForEdition, comfyAvailable } from "./art.js";
 import { gatherLocal, gatherWire } from "./gather.js";
 import { defaultRenderDate } from "./render.js";
 import { ensureDir, exists, packageAsset, readJson, todayInTz, writeJson } from "./util.js";
@@ -70,14 +71,32 @@ export async function runWave(wave: WaveName, opts: WaveOptions = {}): Promise<W
       };
     }
     case "art": {
+      const backend = config.art?.backend ?? "host";
+      const agentNote =
+        "The art wave runs as an OpenClaw agent turn using the host's image_generate tool (see prompts/art.md or `openclaw daily-paper prompt art`). " +
+        "Set art.backend to \"comfy\" in paper.json to generate locally with the Krea 2 workflow. " +
+        "Renderer falls back to static art when images are absent.";
+      if (backend === "none") {
+        return { wave, ok: true, date, summary: "art: disabled (art.backend=none)", data: { generated: [], skipped: [], failed: [] } };
+      }
+      if (backend === "host" || (backend === "auto" && !(await comfyAvailable(config)))) {
+        return { wave, ok: false, date, note: agentNote, summary: "art: agent turn required" };
+      }
+      const r = await generateArtForEdition({ paperDir, date, config });
+      const unavailable = !r.generated.length && !r.skipped.length && !r.failed.length;
+      if (unavailable && r.notes.length) {
+        if (backend === "auto") {
+          return { wave, ok: false, date, note: `${r.notes.join("; ")}. ${agentNote}`, data: r, summary: "art: agent turn required" };
+        }
+        return { wave, ok: false, date, note: r.notes.join("; "), data: r, summary: `art: ${r.notes[0]}` };
+      }
       return {
         wave,
-        ok: false,
+        ok: r.ok,
         date,
-        note:
-          "The art wave runs as an OpenClaw agent turn using the host's image tool (see prompts/art.md or `openclaw daily-paper prompt art`). " +
-          "Renderer falls back to static art when images are absent.",
-        summary: "art: agent turn required",
+        summary: `art: ${r.generated.length} generated, ${r.skipped.length} kept, ${r.failed.length} failed`,
+        note: r.notes.length ? r.notes.join("; ") : undefined,
+        data: r,
       };
     }
     case "press": {
@@ -161,7 +180,7 @@ export async function demoEdition(opts: { dir?: string; date?: string } = {}): P
 
   const paths = editionPaths(paperDir, date);
   ensureDir(path.join(paths.dir, "art"));
-  for (const f of ["spot-1.svg", "spot-2.svg", "spot-3.svg", "doodle-1.svg", "doodle-2.svg"]) {
+  for (const f of ["demo-hero.png", "demo-story-1.png", "demo-story-2.png", "demo-story-3.png", "demo-outing-1.png", "demo-outing-2.png", "demo-doodle-1.png", "demo-doodle-2.png"]) {
     const src = path.join(sampleDir, f);
     if (exists(src)) fs.copyFileSync(src, path.join(paths.dir, "art", f));
   }

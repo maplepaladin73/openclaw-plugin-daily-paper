@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Type } from "typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
+import { generateArtForEdition } from "./art.js";
 import { registerDailyPaperCli } from "./cli.js";
 import { loadConfig } from "./config.js";
 import { editionStatus, renderEdition, saveEditionContent } from "./edition.js";
@@ -61,6 +62,34 @@ export default definePluginEntry({
           date,
           warnings: saved.validation.warnings,
         });
+      },
+    });
+
+    api.registerTool({
+      name: "daily_paper_art",
+      label: "Generate Daily Paper illustrations",
+      description:
+        "Generate the edition's illustrations from its art_prompts using the configured backend (local ComfyUI Krea 2 workflow when art.backend is comfy, or auto with ComfyUI reachable). Updates the content JSON with image paths. Does nothing for host image_generate — use image_generate directly in that setup.",
+      parameters: Type.Object({
+        editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
+        dir: Type.Optional(Type.String({ description: "Paper directory." })),
+        force: Type.Optional(Type.Boolean({ description: "Regenerate images even if files already exist." })),
+      }),
+      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string; force?: boolean }) {
+        const loaded = loadConfig(paperDirFrom(params.dir));
+        const date = params.editionDate || defaultRenderDate(loaded.config);
+        const r = await generateArtForEdition({
+          paperDir: loaded.paperDir,
+          date,
+          config: loaded.config,
+          force: Boolean(params.force),
+        });
+        const lines = [
+          `art: ${r.generated.length} generated, ${r.skipped.length} kept, ${r.failed.length} failed (${r.backend})`,
+        ];
+        if (r.notes.length) lines.push(`notes: ${r.notes.join("; ")}`);
+        if (r.failed.length) lines.push(...r.failed.map((f) => `failed ${f.slot}: ${f.error}`));
+        return textResult(lines.join("\n"), r as unknown as Record<string, unknown>);
       },
     });
 

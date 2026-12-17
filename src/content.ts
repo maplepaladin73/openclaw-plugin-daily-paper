@@ -54,6 +54,12 @@ export interface EditionContent {
   horizon?: BoxItem[];
   word?: { term: string; def: string } | null;
   doodles?: DoodleContent[];
+  art_prompts?: {
+    hero?: string;
+    stories?: string[];
+    outings?: string[];
+    doodles?: string[];
+  };
   signoff?: string;
   tagline?: string;
 }

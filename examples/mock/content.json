@@ -37,19 +37,21 @@
       "headline": "Council adds Maple Avenue to the early gritting route",
       "body": "The works committee voted Tuesday to put Maple Avenue on the pre-dawn salting loop after the first icy week of the month. The change takes effect on the next scheduled run; the full route map is posted at the village office.",
       "src": "Maplewood council notes, Dec 15",
-      "image": "art/spot-2.svg"
+      "image": "art/demo-story-1.png"
     },
     {
       "kicker": "Weather",
       "headline": "Frost warning tonight — bring in the cold frame",
       "body": "Clear skies and a light north wind put tonight's low near −7°C. Move the cold frame to the porch and disconnect the garden hose after dinner. Tomorrow warms to about 1°C with scattered flurries, clearing by Saturday morning.",
-      "src": "Open-Meteo forecast, this morning"
+      "src": "Open-Meteo forecast, this morning",
+      "image": "art/demo-story-2.png"
     },
     {
       "kicker": "School",
       "headline": "Book fair needs two more Thursday volunteers",
       "body": "The library fair opens Thursday; the 1:00–3:00 shift is still short two helpers. The cash box takes small bills, and the classroom wish lists are posted outside the office. Classes visit on the hour.",
-      "src": "School newsletter"
+      "src": "School newsletter",
+      "image": "art/demo-story-3.png"
     },
     {
       "kicker": "Kitchen",
@@ -70,29 +72,59 @@
       "title": "Reading room re-opening",
       "body": "New window seats, story hour at 10:30, and cocoa by the door. Drop in for twenty minutes or stay until lunch.",
       "fit": "Best for: all ages · indoor · free",
-      "image": "art/spot-1.svg"
+      "image": "art/demo-outing-1.png"
     },
     {
       "when": "Sunday · 2:00 p.m. · free",
       "title": "Winter Market on the village green",
       "body": "Locally made goods, a soup stall, and a used-book table. Dress warm; the stalls are outdoors and the green stays dry until evening.",
       "fit": "Best for: families · outdoor · bundle up",
-      "image": "art/spot-3.svg"
+      "image": "art/demo-outing-2.png"
     }
   ],
   "run_sheet": [
-    { "label": "7:40", "text": "School bus — Bram & Lucy" },
-    { "label": "12:15", "text": "Parent council call (Jordan)" },
-    { "label": "3:30", "text": "Bus home; homework at the kitchen table" },
-    { "label": "6:00", "text": "Dinner — barley soup + bread" },
-    { "label": "7:30", "text": "Tidy the porch; cold-frame plants inside" }
+    {
+      "label": "7:40",
+      "text": "School bus — Bram & Lucy"
+    },
+    {
+      "label": "12:15",
+      "text": "Parent council call (Jordan)"
+    },
+    {
+      "label": "3:30",
+      "text": "Bus home; homework at the kitchen table"
+    },
+    {
+      "label": "6:00",
+      "text": "Dinner — barley soup + bread"
+    },
+    {
+      "label": "7:30",
+      "text": "Tidy the porch; cold-frame plants inside"
+    }
   ],
   "horizon": [
-    { "label": "Thu 6:30 p.m.", "text": "Parent council meeting — school library" },
-    { "label": "Thu–Fri", "text": "Book fair (classes visit on the hour)" },
-    { "label": "Sat 10:00", "text": "Reading room re-opening" },
-    { "label": "Sun 2:00 p.m.", "text": "Winter Market — village green" },
-    { "label": "Next week", "text": "Order the family-dinner roast by Saturday" }
+    {
+      "label": "Thu 6:30 p.m.",
+      "text": "Parent council meeting — school library"
+    },
+    {
+      "label": "Thu–Fri",
+      "text": "Book fair (classes visit on the hour)"
+    },
+    {
+      "label": "Sat 10:00",
+      "text": "Reading room re-opening"
+    },
+    {
+      "label": "Sun 2:00 p.m.",
+      "text": "Winter Market — village green"
+    },
+    {
+      "label": "Next week",
+      "text": "Order the family-dinner roast by Saturday"
+    }
   ],
   "word": {
     "term": "hibernal",
@@ -102,38 +134,78 @@
     {
       "title": "To-Do",
       "items": [
-        { "label": "Fri", "text": "Order the new cold-frame cover" },
-        { "label": "Today", "text": "Email Sam about the weekend carpool" },
-        { "label": "", "text": "Pick up picture frames from the repair shop" }
+        {
+          "label": "Fri",
+          "text": "Order the new cold-frame cover"
+        },
+        {
+          "label": "Today",
+          "text": "Email Sam about the weekend carpool"
+        },
+        {
+          "label": "",
+          "text": "Pick up picture frames from the repair shop"
+        }
       ]
     },
     {
       "title": "Holiday Planner",
       "items": [
-        { "label": "In 3 days", "text": "Winter Fair — bake two dozen cookies; bring the tote bag" },
-        { "label": "In 7 days", "text": "Family dinner — order the roast by Saturday" }
+        {
+          "label": "In 3 days",
+          "text": "Winter Fair — bake two dozen cookies; bring the tote bag"
+        },
+        {
+          "label": "In 7 days",
+          "text": "Family dinner — order the roast by Saturday"
+        }
       ]
     },
     {
       "title": "Shopping",
       "items": [
-        { "text": "Rolled oats" },
-        { "text": "Brown sugar" },
-        { "text": "Stamps" },
-        { "text": "Cocoa" }
+        {
+          "text": "Rolled oats"
+        },
+        {
+          "text": "Brown sugar"
+        },
+        {
+          "text": "Stamps"
+        },
+        {
+          "text": "Cocoa"
+        }
       ]
     }
   ],
   "doodles": [
-    { "image": "art/doodle-1.svg", "caption": "From the Art Desk" },
-    { "image": "art/doodle-2.svg", "caption": "Morning, Maplewood" }
+    {
+      "image": "art/demo-doodle-1.png",
+      "caption": "From the Art Desk"
+    },
+    {
+      "image": "art/demo-doodle-2.png",
+      "caption": "Morning, Maplewood"
+    }
   ],
   "art_prompts": {
-    "hero": "Warm small-town library with big windows on a snowy morning, people walking in with books",
-    "stories": ["Town work truck salting a snowy street at dawn", "Frost on a wooden cold frame in a backyard", "School library table stacked with new books"],
-    "outings": ["Reading room with window seats and a cocoa table", "Outdoor winter market with stalls and string lights on a village green"],
-    "doodles": ["Tiny ink doodle of a cup and a library book", "Tiny ink doodle of a scarf and mittens"]
+    "hero": "A small-town library on a snowy morning: warm lamplight spilling through tall arched windows onto a shoveled stone walk, fresh snow piled on the sill and hedges, an adult in a wool coat and a child carrying books up the steps, bare maples and a single parked bicycle under a lamp, soft rose-gold sunrise behind a low cloud bank.",
+    "stories": [
+      "A town work truck salting a snowy main street at dawn, amber beacon glowing, tire tracks in fresh snow, storefronts still dark, cold blue sky warming at the horizon.",
+      "Frost ferns on the glass of a wooden cold frame in a backyard, winter kale and spinach glowing green underneath, a trowel resting on the frame, soft morning light raking across the garden.",
+      "A school library table stacked with new books, a striped scarf and a pair of mittens beside them, late-afternoon sun through tall windows, dust motes in the light."
+    ],
+    "outings": [
+      "A reading room with deep window seats, a cocoa table by the fireplace, knitted blankets, readers in soft silhouette, snow falling outside the tall windows and a warm lamp on every table.",
+      "An outdoor winter market on a village green at dusk: wooden stalls with striped awnings, strings of warm bulbs between bare trees, steam rising from a soup pot, a child pulling a wooden sled, glowing lanterns across snow."
+    ],
+    "doodles": [
+      "A tiny cup of cocoa beside an open library book, a little steam curl rising, a pair of mittens under the cup.",
+      "A small scarf wrapped around a wooden lamp post, one loose end trailing in the wind, a single snowflake beside it."
+    ]
   },
   "signoff": "…a warm and well-read week.",
-  "tagline": "Maplewood's morning paper · demo edition"
+  "tagline": "Maplewood's morning paper · demo edition",
+  "hero_image": "art/demo-hero.png"
 }

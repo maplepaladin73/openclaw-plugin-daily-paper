@@ -30,7 +30,7 @@ Content JSON:
   - `"Shopping"` from local.shopping, or holiday-planner shopping lists
   Omit a box when its list is empty.
 - `doodles`: leave absent/empty now; the Art wave fills images.
-- `art_prompts`: `{ "hero": "...", "stories": [...], "outings": [...], "doodles": [...] }` — short visual descriptions, no text/lettering in images.
+- `art_prompts`: `{ "hero": "...", "stories": [...], "outings": [...], "doodles": [...] }` — the brief for the illustrator. Write ONE rich paragraph per image, not keywords: name the place and time of day, season and weather, light source and mood, and 3–4 specific telling details (deep snow on a hedge, a warm kitchen window, tire tracks on a two-lane road, frost on a cold frame). Hero is a wide 16:9 atmospheric establishing scene; story and outing images are small specific moments; doodles are one tiny deadpan ink-on-cream scene with lots of empty space, tied to something in today's paper. Match the real season/weather from wire.json and the calendar; do not force holiday imagery the day does not have. Never request text, letters, signs with words, speech bubbles, logos, watermarks, or recognizable real people. Keep it family-friendly.
 - optional `signoff`, `tagline`.
 
 ## Rules

@@ -15,6 +15,7 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
 - **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
 - **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
 - **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
+- **A real art desk.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes — or fall back to the host `image_generate` tool. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
 - **Graceful failure.** Weather unavailable? The page still renders. Image tool down? The static hero stays. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
 
 This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**Workshop Wonders** track).
@@ -57,7 +58,7 @@ openclaw daily-paper discover
 openclaw daily-paper install --register
 ```
 
-`demo` writes a self-contained edition under `./.daily-paper-demo/editions/<date>/daily-paper-<date>.png`. The bundled family is fictional (Sam, Jordan, Bram, Lucy, and Pepper the rabbit).
+`demo` writes a self-contained edition under `./.daily-paper-demo/editions/<date>/daily-paper-<date>.png`. The bundled family is fictional (Sam, Jordan, Bram, Lucy, and Pepper the rabbit); the bundled illustrations in `assets/sample/` were generated with the plugin’s own Krea 2 art backend and are part of the repo.
 
 From a local checkout without installing the plugin:
 
@@ -153,6 +154,15 @@ Secret-like keys are never copied; discovery does not read credentials. The map 
   "delivery": { "channel": "", "target": "" },
   "render": { "chromiumPath": "", "width": 1400, "height": 5200, "trim": true },
   "llm": { "baseUrl": "", "model": "", "apiKeyEnv": "" },
+  "art": {
+    "backend": "host",
+    "comfyUrl": "http://127.0.0.1:8188",
+    "workflowPath": "",
+    "timeoutMs": 240000,
+    "styleSuffix": "…house style…",
+    "doodleStyleSuffix": "…ink doodle style…",
+    "sizes": { "hero": [1216, 640], "story": [512, 320], "outing": [512, 384], "doodle": [384, 384] }
+  },
   "sources": "sources.json",
   "files": {
     "calendar": "calendar.json",
@@ -169,7 +179,13 @@ Notes:
 
 - **Calendar**: point `files.calendar` at a JSON file (`[{ "date": "YYYY-MM-DD", "time": "HH:MM", "title": "…" }]` or `{ "events": [...] }`), an `.ics` file, or set `files.calendarCommand` to any command that prints lines. `calendarCommand` output is best-effort parsed as `YYYY-MM-DD HH:MM title`.
 - **LLM (optional)**: by default the editorial and art waves run as OpenClaw agent turns. If you prefer a deterministic headless editorial call, set `llm.baseUrl` to an OpenAI-compatible `/v1` endpoint, `llm.model`, and `llm.apiKeyEnv` (the name of the env var holding the key). `openclaw daily-paper wave editorial` will then call it directly.
-- **Art (optional)**: the art wave prompt tells an OpenClaw agent to use the host's `image_generate` tool (or a local image backend) and save files under `editions/<date>/art/`. If no image is produced, the renderer uses the bundled hero and text-only stories.
+- **Art**: `art.backend` picks how illustrations are made:
+  - `host` (default) — the art wave is an agent turn that uses the host `image_generate` tool with the exact house style suffixes and aspect hints.
+  - `comfy` — the art wave is a deterministic command wave that posts `art_prompts` to a local ComfyUI Krea 2 Turbo + Realism workflow (same approach as the original home paper), saves PNGs under `editions/<date>/art/`, and updates the content JSON. No Python dependency; the workflow graph is patched by node lookup. `workflowPath` defaults to `KREA2_WORKFLOW`, then `~/.openclaw/workspace/comfyui/api/krea2_textfusion_realism_openwebui.json`.
+  - `auto` — try ComfyUI, otherwise report that an agent art turn is needed.
+  - `none` — skip art.
+  In every case, if no image is produced the renderer uses the bundled hero and text-only stories.
+- **House style**: `styleSuffix` and `doodleStyleSuffix` are appended to every prompt (`src/style.ts` holds the defaults). The defaults are the paper's DNA: vintage newspaper illustration, warm muted palette, clean shapes, richly detailed scene, expressive light and atmosphere, painted brush texture, layered depth, no signature, no text; doodles use fine-line ink on cream. Keep them unless you want a different-looking paper.
 - **Delivery**: set `delivery.channel` and `delivery.target` so the press wave's message tool call knows where to send the PNG. Leave blank to only print the path.
 - **Routes compared with the original home workflow**: it is the same idea (gather → write → art → render → post) packaged so anyone can install it, with a generic year-round content model instead of one family's hardcoded sections.
 

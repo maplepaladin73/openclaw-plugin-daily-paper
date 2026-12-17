@@ -65,7 +65,7 @@ export function renderPrompt(
 export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBin = "openclaw"): CronSpec[] {
   const dir = path.resolve(paperDir);
   const tz = config.timezone;
-  const mkCommand = (wave: "wire" | "local", description: string): CronSpec => {
+  const mkCommand = (wave: "wire" | "local" | "art", description: string, timeoutSeconds = 300): CronSpec => {
     const command = `${openclawBin} daily-paper wave ${wave} --dir ${shellQuote(dir)} --json`;
     return {
       wave,
@@ -84,7 +84,7 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
         "--command", command,
         "--command-cwd", dir,
         "--declaration-key", `daily-paper:${wave}`,
-        "--timeout-seconds", "300",
+        "--timeout-seconds", String(timeoutSeconds),
         "--json",
       ],
       preview: `${openclawBin} cron add --name "Daily Paper — ${wave}" --cron "${config.schedule[wave]}" --command ${shellQuote(command)}`,
@@ -133,7 +133,9 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
       ["read", "write", "exec", "web_search", "web_fetch", "daily_paper_save_content", "daily_paper_discover"],
       900,
     ),
-    mkAgent("art", "Daily Paper: generate illustrations", "art", ["read", "write", "exec", "image_generate", "daily_paper_save_content"], 1200),
+    config.art?.backend === "comfy"
+      ? mkCommand("art", "Daily Paper: generate illustrations (local ComfyUI Krea 2)", 1800)
+      : mkAgent("art", "Daily Paper: generate illustrations", "art", ["read", "write", "exec", "image_generate", "daily_paper_save_content", "daily_paper_art"], 1200),
     mkAgent("press", "Daily Paper: render and deliver the edition", "press", ["read", "write", "exec", "message", "daily_paper_render"], 600),
   ];
 }
