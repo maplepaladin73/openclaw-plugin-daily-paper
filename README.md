@@ -11,12 +11,14 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
  (sources)   (weather) (calendar)  (content)   (images)  (PNG)
 ```
 
-- **Plugin, not a prompt.** TypeScript tool plugin with four agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
+- **Plugin, not a prompt.** TypeScript tool plugin with five agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
 - **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
 - **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
 - **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
 - **A real art desk, and a stock library.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes — or fall back to the host `image_generate` tool. If no generator is available (or a slot fails), the press fills missing images from a bundled stock library of 50 holiday/seasonal/everyday Krea illustrations — Hanukkah, Shabbat, Christmas, Kwanzaa, New Year, spring, autumn, summer, winter and general — matched to the prompt, holiday, and season. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
-- **Graceful failure.** Weather unavailable? The page still renders. Image tool down? The static hero stays. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
+- **Graceful failure.** Weather unavailable? The page still renders. No image generator? The stock library fills every slot. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
+
+**Demo video (100 seconds, narrated):** [docs/demo.mp4](docs/demo.mp4) · [captions](docs/demo.srt)
 
 This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**Workshop Wonders** track).
 
@@ -29,7 +31,7 @@ This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/chal
 | 04:30 | `wire` | Weather for the household location (wttr.in, Open-Meteo fallback). |
 | 05:25 | `local` | Calendar + routines + to-dos + holiday planner + shopping list → today's run sheet, horizon, and back-page boxes. |
 | 05:40 | `editorial` | Agent reads the gathered files and the discovery map, optionally searches for a few relevant stories, and saves the day's structured content JSON. |
-| 05:55 | `art` | Agent generates the hero illustration, optional thumbnails, outings art, and 1–4 margin doodles. Missing art degrades to the static hero. |
+| 05:55 | `art` | Agent generates the hero illustration, optional thumbnails, outings art, and 1–4 margin doodles. Missing art is filled from the bundled stock library at press time. |
 | 06:05 | `press` | Validate → HTML → PNG (headless Chromium) → deliver through OpenClaw messaging. |
 
 The exact times, timezone, title, edition line, location, delivery target, and whether art/outings/word-of-the-day sections appear are all in `paper.json`.

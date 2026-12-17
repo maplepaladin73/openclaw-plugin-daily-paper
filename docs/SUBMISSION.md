@@ -5,7 +5,7 @@
 - Challenge: OpenClaw Challenge: Round 2
 - Track: **Workshop Wonders**
 - Repo: https://github.com/maplepaladin73/openclaw-plugin-daily-paper
-- Demo video: `[VIDEO_URL]`
+- Demo video: https://github.com/maplepaladin73/openclaw-plugin-daily-paper/blob/main/docs/demo.mp4
 - Live sample edition: `docs/sample-edition.png`
 - Published plugin: `[CLAWHUB_URL]` (pending publish)
 

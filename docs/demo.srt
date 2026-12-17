@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:10,822
+Every morning a family pieces the same picture from six apps. Daily Paper does it while you sleep.
+
+2
+00:00:10,972 --> 00:00:25,382
+Five scheduled waves. Facts from code; one editorial model turn; art; press. Registered only on request.
+
+3
+00:00:25,532 --> 00:00:40,203
+Read-only discovery of workspace, sessions, and integrations into one sources map.
+
+4
+00:00:40,353 --> 00:00:54,148
+Boxes are data, not seasonal code. Any box, any month; empty sections disappear.
+
+5
+00:00:54,298 --> 00:01:08,400
+Krea 2 via ComfyUI, host image generation, or 50 bundled stock illustrations as fallback.
+
+6
+00:01:08,550 --> 00:01:20,388
+Validated content, Chromium, PNG. JSON report: warnings empty, page trimmed.
+
+7
+00:01:20,538 --> 00:01:32,435
+Five tools, an installable manifest, five cron lines. Register only when ready.
+
+8
+00:01:32,585 --> 00:01:40,174
+Install. Demo. Register. Everything else is a morning you get back.
