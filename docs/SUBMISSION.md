@@ -27,6 +27,8 @@ Every family has a morning problem. The weather is in one app, the day's schedul
 
 It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, five agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 46 tests, and a mock family so anyone can see a finished edition without configuring a model.
 
+**Built with local models.** The plugin, tests, docs, and demo scripts were built in an OpenClaw agent session running DeepSeek V4.1 Flash locally on a two-node NVIDIA DGX Spark pair. The illustrations were generated locally with ComfyUI/Krea on an RTX 5090, and the demo narration used Mistral Voxtral through a local relay. No cloud coding agent was used.
+
 ## What it does
 
 Daily Paper turns the resources already inside an OpenClaw home into a shared family front page:
