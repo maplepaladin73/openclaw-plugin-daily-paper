@@ -27,7 +27,7 @@ gh repo create maplepaladin73/openclaw-plugin-daily-paper --public \
 - Confirm the account/org name first (`gh auth status`).
 - Add topics: `openclaw`, `openclaw-plugin`, `newspaper`, `family`, `ai-agent`.
 - Put the sample image at the top of the README? It is already linked as `docs/sample-edition.png`; add an inline `<img>` line if desired.
-- Tag `v0.1.4` once published (0.1.0 was the initial package; 0.1.1 added verify and containment; 0.1.2 removed generic tools from the editorial wave; 0.1.4 removes the host art agent and caps ComfyUI image downloads).
+- Tag `v0.1.5` once published (0.1.0 was the initial package; 0.1.1 added verify and containment; 0.1.2 removed generic tools from the editorial wave; 0.1.4 removed the host art agent and capped ComfyUI downloads; 0.1.5 binds tools to admin-configured paper dir and makes session scanning opt-in allowlist).
 
 ## 3. ClawHub
 

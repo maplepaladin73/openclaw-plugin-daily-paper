@@ -45,6 +45,11 @@ export interface PaperConfig {
     trim: boolean;
   };
   sources: string;
+  sessions: {
+    /** Session transcript excerpts are disabled by default; enable only with an explicit agent allowlist. */
+    scan: boolean;
+    allowedAgents: string[];
+  };
   art: ArtConfig;
   llm: {
     baseUrl: string;
@@ -91,6 +96,7 @@ export function defaultConfig(partial: Partial<PaperConfig> = {}): PaperConfig {
     delivery: { channel: "", target: "" },
     render: { chromiumPath: "", width: 1400, height: 5200, trim: true },
     sources: "sources.json",
+    sessions: { scan: false, allowedAgents: [] },
     art: defaultArtConfig(),
     llm: { baseUrl: "", model: "", apiKeyEnv: "" },
     files: {

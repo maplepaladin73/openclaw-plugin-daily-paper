@@ -157,20 +157,29 @@ function recentMemoryTopics(ws: string): { memoryDays: number; topics: string[] 
   return { memoryDays: names.length, topics: topics.slice(0, 6) };
 }
 
-function scanSessions(): DiscoveryResult["sessions"] {
+function scanSessions(config: PaperConfig): DiscoveryResult["sessions"] {
   const home = os.homedir();
   const stores: DiscoveryResult["sessions"]["stores"] = [];
   const topics: string[] = [];
   const candidates: string[] = [];
+  const allowed = new Set((config.sessions?.allowedAgents ?? []).map((a) => a.trim()).filter(Boolean));
+  if (!config.sessions?.scan || allowed.size === 0) {
+    return {
+      found: false,
+      stores,
+      recentTopics: topics,
+      note:
+        "Session transcript scanning is disabled by default. Enable `sessions.scan` and list approved agent names in `sessions.allowedAgents` in paper.json to include recent user-line topics.",
+    };
+  }
   const agentsDir = path.join(home, ".openclaw", "agents");
   try {
     for (const entry of fs.readdirSync(agentsDir, { withFileTypes: true })) {
-      if (entry.isDirectory()) candidates.push(path.join(agentsDir, entry.name, "sessions"));
+      if (entry.isDirectory() && allowed.has(entry.name)) candidates.push(path.join(agentsDir, entry.name, "sessions"));
     }
   } catch {
     /* no agents dir */
   }
-  candidates.push(path.join(home, ".openclaw", "sessions", "main", "logs"));
   const now = Date.now();
   for (const dir of candidates) {
     if (!exists(dir)) continue;
@@ -218,7 +227,7 @@ function scanSessions(): DiscoveryResult["sessions"] {
     stores,
     recentTopics: topics.slice(0, 5),
     note:
-      "Read-only scan: session store file counts, recent activity, and first user lines of a few recent uncompressed sessions. Archived zstd sessions are not opened.",
+      "Read-only scan of allowlisted agent session stores: file counts, recent activity, and first user lines of a few recent uncompressed sessions. Archived zstd sessions are not opened.",
   };
 }
 
@@ -367,14 +376,17 @@ export async function discoverResources(
     evidence: exists(resolveConfigFile(paperDir, config, "shopping")) ? ["shopping file present"] : ["no shopping file yet"],
     usedBy: ["local", "editorial"],
   };
+  const sessionsEnabled = Boolean(config.sessions?.scan && (config.sessions.allowedAgents ?? []).some((a) => a.trim()));
   integrations.sessions = {
-    status: "available",
-    detail: "Session history is scanned read-only for recent topics.",
+    status: sessionsEnabled ? "available" : "partial",
+    detail: sessionsEnabled
+      ? "Allowlisted session history is scanned read-only for recent user-line topics."
+      : "Session transcript scanning is disabled by default; enable sessions.scan with sessions.allowedAgents in paper.json if you want recent topics.",
     evidence: [],
     usedBy: ["discover", "editorial"],
   };
 
-  const sessions = scanSessions();
+  const sessions = scanSessions(config);
   integrations.sessions.evidence = sessions.stores.map((s) => `${s.path}: ${s.files} files (${s.recent7d} in 7d)`);
 
   const chromium = findChromium(config.render?.chromiumPath);

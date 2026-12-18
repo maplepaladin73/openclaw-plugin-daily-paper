@@ -10,8 +10,8 @@ import { defaultRenderDate } from "./render.js";
 import { discover } from "./waves.js";
 import { version } from "./version.js";
 
-function paperDirFrom(arg: unknown): string | undefined {
-  return typeof arg === "string" && arg.trim() ? arg.trim() : process.env.DAILY_PAPER_DIR || undefined;
+function paperDirFrom(): string | undefined {
+  return process.env.DAILY_PAPER_DIR || undefined;
 }
 
 function textResult(text: string, details: Record<string, unknown> = {}) {
@@ -33,11 +33,10 @@ export default definePluginEntry({
       description:
         "Scan the OpenClaw environment read-only — workspace memory/profile, session history, integrations (calendar, search, images, delivery, to-dos) — and write sources.json for the Daily Paper. Returns a short map of what is available and what needs setup.",
       parameters: Type.Object({
-        dir: Type.Optional(Type.String({ description: "Paper directory (default: $DAILY_PAPER_DIR or ~/.openclaw/daily-paper)." })),
         quick: Type.Optional(Type.Boolean({ description: "Skip network probes." })),
       }),
-      async execute(_toolCallId: string, params: { dir?: string; quick?: boolean }) {
-        const r = await discover(paperDirFrom(params.dir), { quick: Boolean(params.quick) });
+      async execute(_toolCallId: string, params: { quick?: boolean }) {
+        const r = await discover(paperDirFrom(), { quick: Boolean(params.quick) });
         return textResult(r.summary.join("\n"), { paperDir: r.paperDir, sources: r.result });
       },
     });
@@ -49,10 +48,9 @@ export default definePluginEntry({
         "Read-only: returns today's date plus sources.json, wire.json, and local.json for one edition. Use this in the editorial wave instead of generic read, write, or exec tools; it reads only those three files inside the configured paper directory.",
       parameters: Type.Object({
         editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
-        dir: Type.Optional(Type.String({ description: "Paper directory." })),
       }),
-      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string }) {
-        const loaded = loadConfig(paperDirFrom(params.dir));
+      async execute(_toolCallId: string, params: { editionDate?: string }) {
+        const loaded = loadConfig(paperDirFrom());
         const date = params.editionDate || defaultRenderDate(loaded.config);
         const paths = editionPaths(loaded.paperDir, date);
         const read = (file: string): unknown => {
@@ -88,11 +86,10 @@ export default definePluginEntry({
         "Validate and save the structured content JSON for one edition (hero, rail tiles, stories, outings, run sheet, horizon, word, extra boxes, doodles, art prompts). Use this in the editorial and art waves instead of writing files by hand.",
       parameters: Type.Object({
         editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
-        dir: Type.Optional(Type.String({ description: "Paper directory." })),
         content: Type.Any({ description: "The edition content object." }),
       }),
-      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string; content: unknown }) {
-        const loaded = loadConfig(paperDirFrom(params.dir));
+      async execute(_toolCallId: string, params: { editionDate?: string; content: unknown }) {
+        const loaded = loadConfig(paperDirFrom());
         const date = params.editionDate || defaultRenderDate(loaded.config);
         const saved = saveEditionContent(loaded.paperDir, date, params.content);
         const warnings = saved.validation.warnings.length ? `\nwarnings:\n- ${saved.validation.warnings.join("\n- ")}` : "";
@@ -111,11 +108,10 @@ export default definePluginEntry({
         "Generate the edition's illustrations from its art_prompts using the local ComfyUI Krea 2 workflow when art.backend is comfy (or auto with ComfyUI reachable). Updates the content JSON with image paths. For host/auto without ComfyUI, the press wave uses bundled stock art.",
       parameters: Type.Object({
         editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
-        dir: Type.Optional(Type.String({ description: "Paper directory." })),
         force: Type.Optional(Type.Boolean({ description: "Regenerate images even if files already exist." })),
       }),
-      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string; force?: boolean }) {
-        const loaded = loadConfig(paperDirFrom(params.dir));
+      async execute(_toolCallId: string, params: { editionDate?: string; force?: boolean }) {
+        const loaded = loadConfig(paperDirFrom());
         const date = params.editionDate || defaultRenderDate(loaded.config);
         const r = await generateArtForEdition({
           paperDir: loaded.paperDir,
@@ -139,11 +135,10 @@ export default definePluginEntry({
         "Validate the saved content, assemble the newspaper HTML, render it to PNG with headless Chromium, and return the PNG path. Use this in the press wave before delivering the file.",
       parameters: Type.Object({
         editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
-        dir: Type.Optional(Type.String({ description: "Paper directory." })),
         keepHtml: Type.Optional(Type.Boolean({ description: "Keep the intermediate HTML file." })),
       }),
-      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string; keepHtml?: boolean }) {
-        const loaded = loadConfig(paperDirFrom(params.dir));
+      async execute(_toolCallId: string, params: { editionDate?: string; keepHtml?: boolean }) {
+        const loaded = loadConfig(paperDirFrom());
         const date = params.editionDate || defaultRenderDate(loaded.config);
         const r = await renderEdition({
           paperDir: loaded.paperDir,
@@ -167,10 +162,9 @@ export default definePluginEntry({
       label: "Daily Paper status",
       description: "Show the Daily Paper configuration, discovery state, and latest rendered edition.",
       parameters: Type.Object({
-        dir: Type.Optional(Type.String({ description: "Paper directory." })),
       }),
-      async execute(_toolCallId: string, params: { dir?: string }) {
-        const loaded = loadConfig(paperDirFrom(params.dir));
+      async execute(_toolCallId: string, params: Record<string, never>) {
+        const loaded = loadConfig(paperDirFrom());
         const status = editionStatus(loaded.paperDir, loaded.config);
         const latest = status.latest as { date?: string; pngPath?: string } | null;
         const text = [
@@ -205,7 +199,7 @@ export default definePluginEntry({
       acceptsArgs: true,
       async handler(ctx: { args?: string }) {
         const arg = (ctx.args ?? "").trim().toLowerCase();
-        const dir = paperDirFrom(undefined);
+        const dir = paperDirFrom();
         if (arg.startsWith("disc")) {
           const r = await discover(dir, { quick: true });
           return { text: r.summary.join("\n") };

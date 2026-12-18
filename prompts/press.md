@@ -6,7 +6,7 @@ Paper directory: {{PAPER_DIR}}
 ## Do this
 
 1. Render the edition:
-   - Tool: call `daily_paper_render` with `editionDate: "{{DATE}}"`, `dir: "{{PAPER_DIR}}"`.
+   - Tool: call `daily_paper_render` with `editionDate: "{{DATE}}"` (the configured paper directory is used automatically).
    - CLI equivalent: `openclaw daily-paper render --date {{DATE}} --dir {{PAPER_DIR}} --json`
    This validates the content, assembles the HTML, renders the PNG with headless Chromium, and returns the PNG path.
    If the content is missing, run the editorial wave first or report the missing file — do not invent content.

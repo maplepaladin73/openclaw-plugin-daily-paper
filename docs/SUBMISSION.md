@@ -58,7 +58,7 @@ Five waves run on cron:
 
 Where OpenClaw fits: the agent is the editorial desk; the plugin supplies the tools, deterministic gather, art wave, strict validation, renderer, and delivery instructions. `daily-paper install --register` creates the five cron jobs with exact prompts, tool allowlists, and declaration keys so re-running does not duplicate them.
 
-Before the first paper, `openclaw daily-paper discover` writes a read-only `sources.json` covering environment, workspace resources and memory days, a light household profile parse, session counts/recent topics, integration status, and wave readiness. It never copies credentials. Then `openclaw daily-paper verify` runs the same local gather the morning wave uses and prints counts and samples from the real configured sources; a sentinel item can be checked end to end.
+Before the first paper, `openclaw daily-paper discover` writes a read-only `sources.json` covering environment, workspace resources and memory days, a light household profile parse, session counts/recent topics only when explicitly enabled with an agent allowlist, integration status, and wave readiness. It never copies credentials. Then `openclaw daily-paper verify` runs the same local gather the morning wave uses and prints counts and samples from the real configured sources; a sentinel item can be checked end to end.
 
 Under the hood:
 

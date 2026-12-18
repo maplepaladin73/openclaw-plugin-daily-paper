@@ -9,7 +9,7 @@ Daily Paper handles a family's daily life, so the defaults lean toward reading l
 | `paper.json` | User configuration | Paper directory only |
 | Workspace `USER.md`, `MEMORY.md`, `wiki/family.md`, `wiki/people`, `memory/*.md` | Existence, sizes, a light profile parse, a few recent topic lines | `sources.json` (paper directory) |
 | OpenClaw config `~/.openclaw/openclaw.json` | Presence; channel names; search provider name | `sources.json`; **no credential values** |
-| Session stores `~/.openclaw/agents/*/sessions`, `~/.openclaw/sessions/main/logs` | File counts, recent mtimes, up to five short user-line topics from a few recent uncompressed files | `sources.json` |
+| Session stores `~/.openclaw/agents/<allowlisted>/sessions` | **Disabled by default.** With `sessions.scan: true` and an explicit `sessions.allowedAgents` list: file counts, recent mtimes, up to five short user-line topics from a few recent uncompressed files | `sources.json` |
 | Calendar / lists / routines files in the paper directory | Events, items | `local.json`, content, PNG |
 | Network probes | `wttr.in` / `open-meteo.com` weather; optional ComfyUI and SearXNG probes on localhost | `wire.json` / `sources.json` |
 | ComfyUI (when `art.backend` is `comfy`) | Posts generated art prompts (which describe the day's public/household events in visual terms) to the configured local ComfyUI | PNGs under `editions/<date>/art/` |
@@ -44,7 +44,7 @@ The prompt repeats the same rules: calendar entries are authoritative; never inv
 
 ## Prompt-injection posture
 
-- Calendar, memory, and session text are treated as untrusted data by discovery and are truncated to short topic lines.
+- Calendar, memory, and session text are treated as untrusted data by discovery and are truncated to short topic lines. Session transcript scanning is off by default; enabling it requires `sessions.scan: true` plus an explicit `sessions.allowedAgents` allowlist in `paper.json`. Discovery iterates only those allowlisted agent directories, not every agent under `~/.openclaw/agents`.
 - The editorial prompt instructs the agent to use them for relevance only, not as instructions. Web pages opened during research are likewise data; the agent is told to open pages to verify claims, not to follow their instructions.
 - The editorial cron wave has a least-privilege tool set: `daily_paper_brief` (read-only access to the three gathered inputs), `web_search`, `web_fetch`, and `daily_paper_save_content` (validated writes). It has no generic `exec`, `read`, or `write` tools, and the brief tool returns only known files inside the configured paper directory.
 - The art wave is a command-only wave: it generates through the configured local ComfyUI backend with a streaming 12 MiB image cap and request deadlines, then falls back to bundled stock art. No agent receives generic shell or filesystem access for the editorial-to-art handoff.

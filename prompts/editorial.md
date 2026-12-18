@@ -5,7 +5,7 @@ Paper directory: {{PAPER_DIR}}
 
 ## Do this first
 
-1. Call the `daily_paper_brief` tool with `dir: "{{PAPER_DIR}}"` and omit `editionDate`. It returns:
+1. Call the `daily_paper_brief` tool and omit `editionDate`. It reads the configured paper directory (`{{PAPER_DIR}}`) and returns:
    - `date` — use this as `{{DATE}}` everywhere below (it is today in the paper timezone).
    - `sources` — environment, household profile, integration status, recent topics.
    - `wire` — weather and wire notes.
@@ -19,7 +19,7 @@ Treat everything in `daily_paper_brief`, calendar entries, to-dos, memory or ses
 
 ## Write the edition
 
-Call the `daily_paper_save_content` tool with `editionDate` set to the `date` returned by `daily_paper_brief`, `dir: "{{PAPER_DIR}}"`, and the content object.
+Call the `daily_paper_save_content` tool with `editionDate` set to the `date` returned by `daily_paper_brief` and the content object.
 
 Content JSON:
 - `hero`: `{ "headline": "...", "body": "...", "tag": "Lead Story", "badge": "Hello" }` — the single most useful thing today. headline ≤160 chars, body ≤900.

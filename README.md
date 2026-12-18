@@ -93,7 +93,7 @@ node dist/cli-standalone.js demo --dir /tmp/dp-demo
 
 ### Where things live
 
-Default paper directory: `$DAILY_PAPER_DIR` or `~/.openclaw/daily-paper`.
+Default paper directory: `$DAILY_PAPER_DIR` or `~/.openclaw/daily-paper`. Agent-facing tools use this administrator-configured directory (set `DAILY_PAPER_DIR` in the Gateway environment for a custom location); they do not accept a model-supplied directory.
 
 ```
 paper.json                 your configuration
