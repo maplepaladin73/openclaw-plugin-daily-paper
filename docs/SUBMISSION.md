@@ -3,7 +3,7 @@
 **Static submission info**
 
 - Challenge: OpenClaw Challenge: Round 2
-- Track: **Workshop Wonders**
+- Track: **All I Want for Clawmas**
 - Tags: `#openclawchallenge` (add as a tag in the DEV editor; also include the hashtag in the post body)
 - Repo: https://github.com/maplepaladin73/openclaw-plugin-daily-paper
 - Demo video: https://github.com/maplepaladin73/openclaw-plugin-daily-paper/blob/main/docs/demo.mp4
@@ -80,9 +80,11 @@ What the video shows:
 
 ## Track
 
-**Workshop Wonders.**
+**All I Want for Clawmas.**
 
-Daily Paper is an OpenClaw automation, plugin, and knowledge-management workflow. It tackles a recurring operations problem with a real plugin architecture: discovery of local resources, a deterministic multi-wave pipeline, strict content contracts, a renderer, a cron installer, a setup verifier, and a stock-art fallback. It is not a one-off prompt; it is reusable infrastructure for turning scattered household knowledge into a scheduled, inspectable briefing — the same shape a team would use for an operations or knowledge-management digest.
+Daily Paper removes a recurring household headache: assembling the family's morning from six apps and a fridge door. It is personal administration and household management — calendar, routines, to-dos, shopping, and the holiday planner — delivered as one readable page in the family chat. The whole point is time saved and ease of adoption: install the plugin, run the demo, set the paper directory, verify that real to-dos are arriving, and register the five cron waves. No paid service is required, and missing weather, calendar, or image generation degrades gracefully instead of leaving a blank page.
+
+It is also built as a real OpenClaw plugin rather than a one-off prompt: discovery, strict content contracts, a setup verifier, stock-art fallback, and a cron installer. But it enters **All I Want for Clawmas** because the problem it solves is a family's everyday morning, not a workplace workflow.
 
 ## Setup
 
