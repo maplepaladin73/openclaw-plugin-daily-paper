@@ -20,7 +20,7 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
 
 **Demo video (100 seconds, narrated):** [docs/demo.mp4](docs/demo.mp4) · [captions](docs/demo.srt)
 
-This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**Workshop Wonders** track).
+This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**All I Want for Clawmas** track).
 
 ---
 
