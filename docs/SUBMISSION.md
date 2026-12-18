@@ -71,8 +71,7 @@ Under the hood:
 
 **Trust boundary callout.** The editorial wave has no `exec`, `read`, or `write` tools: it receives gathered inputs through the read-only `daily_paper_brief` tool, treats web and household content as untrusted data, and saves only through the validating content tool. The art wave is a deterministic command wave (local ComfyUI only) with stock fallback, so no agent receives generic shell or filesystem access across the editorial-to-art handoff. ComfyUI responses are streamed with a 12 MiB cap, signature validation, and request deadlines.
 
-<details>
-<summary>Test and validation output</summary>
+### Test and validation output
 
 ```text
 $ npm test
@@ -82,7 +81,6 @@ $ npm test
 $ npm run plugin:validate
 Plugin daily-paper is valid.
 ```
-</details>
 
 ## Demo
 
