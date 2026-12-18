@@ -4,7 +4,7 @@ import { Type } from "typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { generateArtForEdition } from "./art.js";
 import { registerDailyPaperCli } from "./cli.js";
-import { loadConfig } from "./config.js";
+import { editionPaths, loadConfig } from "./config.js";
 import { editionStatus, renderEdition, saveEditionContent } from "./edition.js";
 import { defaultRenderDate } from "./render.js";
 import { discover } from "./waves.js";
@@ -39,6 +39,45 @@ export default definePluginEntry({
       async execute(_toolCallId: string, params: { dir?: string; quick?: boolean }) {
         const r = await discover(paperDirFrom(params.dir), { quick: Boolean(params.quick) });
         return textResult(r.summary.join("\n"), { paperDir: r.paperDir, sources: r.result });
+      },
+    });
+
+    api.registerTool({
+      name: "daily_paper_brief",
+      label: "Read Daily Paper brief inputs",
+      description:
+        "Read-only: returns today's date plus sources.json, wire.json, and local.json for one edition. Use this in the editorial wave instead of generic read, write, or exec tools; it reads only those three files inside the configured paper directory.",
+      parameters: Type.Object({
+        editionDate: Type.Optional(Type.String({ description: "Edition date YYYY-MM-DD (default: today in the paper timezone)." })),
+        dir: Type.Optional(Type.String({ description: "Paper directory." })),
+      }),
+      async execute(_toolCallId: string, params: { editionDate?: string; dir?: string }) {
+        const loaded = loadConfig(paperDirFrom(params.dir));
+        const date = params.editionDate || defaultRenderDate(loaded.config);
+        const paths = editionPaths(loaded.paperDir, date);
+        const read = (file: string): unknown => {
+          if (!fs.existsSync(file)) return null;
+          try {
+            return JSON.parse(fs.readFileSync(file, "utf8"));
+          } catch {
+            return null;
+          }
+        };
+        const sourcesFile = path.join(loaded.paperDir, "sources.json");
+        const brief = {
+          date,
+          paperDir: loaded.paperDir,
+          sources: read(sourcesFile),
+          wire: read(paths.wire),
+          local: read(paths.local),
+        };
+        const missing = [
+          ...(brief.sources ? [] : ["sources.json"]),
+          ...(brief.wire ? [] : ["wire.json"]),
+          ...(brief.local ? [] : ["local.json"]),
+        ];
+        const payload = { ...brief, missing };
+        return textResult(JSON.stringify(payload, null, 2), payload);
       },
     });
 

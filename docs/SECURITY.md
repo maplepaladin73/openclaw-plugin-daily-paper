@@ -46,6 +46,7 @@ The prompt repeats the same rules: calendar entries are authoritative; never inv
 
 - Calendar, memory, and session text are treated as untrusted data by discovery and are truncated to short topic lines.
 - The editorial prompt instructs the agent to use them for relevance only, not as instructions. Web pages opened during research are likewise data; the agent is told to open pages to verify claims, not to follow their instructions.
+- The editorial cron wave has a least-privilege tool set: `daily_paper_brief` (read-only access to the three gathered inputs), `web_search`, `web_fetch`, and `daily_paper_save_content` (validated writes). It has no generic `exec`, `read`, or `write` tools, and the brief tool returns only known files inside the configured paper directory.
 - The plugin itself never executes content from `sources.json`, `wire.json`, `local.json`, or `content-*.json`.
 
 ## Demo and public repository

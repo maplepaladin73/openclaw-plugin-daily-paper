@@ -54,9 +54,10 @@ export function renderPrompt(
     .replaceAll("{{DATE}}", date)
     .replaceAll("{{DELIVERY_INSTRUCTIONS}}", deliveryInstructions(config));
   if (opts.forCron) {
-    const note =
-      `NOTE: TODAY below means the current date in ${config.timezone}. Compute it first with exec ` +
-      `(\`TZ=${config.timezone} date +%F\`) and use that YYYY-MM-DD everywhere.\n\n`;
+    const note = name === "editorial"
+      ? `NOTE: TODAY below means the current date in ${config.timezone}. Call daily_paper_brief first and use the date it returns (YYYY-MM-DD) everywhere.\n\n`
+      : `NOTE: TODAY below means the current date in ${config.timezone}. Compute it first with exec ` +
+        `(\`TZ=${config.timezone} date +%F\`) and use that YYYY-MM-DD everywhere.\n\n`;
     text = note + text;
   }
   return text;
@@ -130,7 +131,7 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
       "editorial",
       "Daily Paper: write the day's edition content JSON",
       "editorial",
-      ["read", "write", "exec", "web_search", "web_fetch", "daily_paper_save_content", "daily_paper_discover"],
+      ["daily_paper_brief", "web_search", "web_fetch", "daily_paper_save_content"],
       900,
     ),
     config.art?.backend === "comfy"

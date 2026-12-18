@@ -2,7 +2,7 @@
   "id": "daily-paper",
   "name": "Daily Paper",
   "description": "Turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "activation": {
     "onStartup": true
   },
@@ -19,6 +19,7 @@
   "contracts": {
     "tools": [
       "daily_paper_discover",
+      "daily_paper_brief",
       "daily_paper_save_content",
       "daily_paper_art",
       "daily_paper_render",

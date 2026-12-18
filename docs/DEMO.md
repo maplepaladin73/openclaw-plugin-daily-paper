@@ -31,7 +31,7 @@ On robert2 (Linux, snap Chromium) the command prints the PNG path. Have the PNG 
    node dist/cli-standalone.js render --dir /tmp/dp-demo --json
    ```
    Show the JSON (pngPath, warnings empty, trimmedTo). Then re-open the PNG.
-6. **(1:05–1:20) Plugin surface.** Show `openclaw.plugin.json` briefly and the tools list: discover, save content, art, render, status. Show one stock fallback line: "50 holiday and seasonal illustrations are bundled, so a missing generator never leaves an empty hero." Show the printed cron specs (`node dist/cli-standalone.js cron --dir /tmp/dp-demo | head -5`) — "the installer prints the five jobs; it only registers with --register".
+6. **(1:05–1:20) Plugin surface.** Show `openclaw.plugin.json` briefly and the tools list: discover, brief, save content, art, render, status. Show one stock fallback line: "50 holiday and seasonal illustrations are bundled, so a missing generator never leaves an empty hero." Show the printed cron specs (`node dist/cli-standalone.js cron --dir /tmp/dp-demo | head -5`) — "the installer prints the five jobs; it only registers with --register".
 7. **(1:20–1:30) Close.** "Daily Paper: install, demo, install --register. The repo is linked below."
 
 ## Commands cheat sheet (for captions)
