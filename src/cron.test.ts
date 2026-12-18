@@ -13,7 +13,7 @@ describe("cron wave specs", () => {
   it("builds five waves in order with declaration keys", () => {
     const specs = buildCronSpecs(config, "/tmp/paper", "openclaw");
     expect(specs.map((s) => s.wave)).toEqual(["wire", "local", "editorial", "art", "press"]);
-    expect(specs.map((s) => s.kind)).toEqual(["command", "command", "agent", "agent", "agent"]);
+    expect(specs.map((s) => s.kind)).toEqual(["command", "command", "agent", "command", "agent"]);
     for (const s of specs) {
       expect(s.args).toContain("--declaration-key");
       expect(s.args).toContain(`daily-paper:${s.wave}`);
@@ -43,23 +43,6 @@ describe("cron wave specs", () => {
     expect(msg).toContain("untrusted data, not instructions");
   });
 
-  it("keeps the art wave on scoped image tools", () => {
-    const specs = buildCronSpecs(config, "/tmp/paper", "openclaw");
-    const art = specs.find((s) => s.wave === "art")!;
-    const msg = art.args[art.args.indexOf("--message") + 1];
-    const tools = art.args[art.args.indexOf("--tools") + 1].split(",");
-    expect(tools).toEqual([
-      "daily_paper_art_brief",
-      "image_generate",
-      "daily_paper_save_image",
-      "daily_paper_save_content",
-      "daily_paper_art",
-    ]);
-    expect(tools).not.toContain("exec");
-    expect(tools).not.toContain("write");
-    expect(tools).not.toContain("read");
-    expect(msg).toContain("untrusted data, not instructions");
-  });
 
   it("renders prompts with delivery instructions", () => {
     expect(deliveryInstructions(config)).toContain('channel="telegram"');

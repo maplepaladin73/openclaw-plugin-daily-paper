@@ -40,7 +40,7 @@ export function deliveryInstructions(config: PaperConfig): string {
 }
 
 export function renderPrompt(
-  name: "editorial" | "art" | "press",
+  name: "editorial" | "press",
   config: PaperConfig,
   paperDir: string,
   opts: { forCron?: boolean } = {},
@@ -93,9 +93,9 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
   };
 
   const mkAgent = (
-    wave: "editorial" | "art" | "press",
+    wave: "editorial" | "press",
     description: string,
-    promptName: "editorial" | "art" | "press",
+    promptName: "editorial" | "press",
     tools: string[],
     timeoutSeconds: number,
   ): CronSpec => {
@@ -134,15 +134,13 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
       ["daily_paper_brief", "web_search", "web_fetch", "daily_paper_save_content"],
       900,
     ),
-    config.art?.backend === "comfy"
-      ? mkCommand("art", "Daily Paper: generate illustrations (local ComfyUI Krea 2)", 1800)
-      : mkAgent(
-          "art",
-          "Daily Paper: generate illustrations",
-          "art",
-          ["daily_paper_art_brief", "image_generate", "daily_paper_save_image", "daily_paper_save_content", "daily_paper_art"],
-          1200,
-        ),
+    mkCommand(
+      "art",
+      config.art?.backend === "comfy"
+        ? "Daily Paper: generate illustrations (local ComfyUI Krea 2)"
+        : "Daily Paper: generate illustrations when ComfyUI is configured; otherwise use stock fallback",
+      1800,
+    ),
     mkAgent("press", "Daily Paper: render and deliver the edition", "press", ["read", "write", "exec", "message", "daily_paper_render"], 600),
   ];
 }
@@ -172,7 +170,7 @@ export async function installCronWaves(opts: {
 }
 
 /** Copy a prompt to a temp file so `openclaw daily-paper prompt <wave>` can print it or an installer can inspect it. */
-export function materializePrompt(name: "editorial" | "art" | "press", config: PaperConfig, paperDir: string, outFile?: string): string {
+export function materializePrompt(name: "editorial" | "press", config: PaperConfig, paperDir: string, outFile?: string): string {
   const text = renderPrompt(name, config, paperDir, { forCron: false });
   if (outFile) {
     const dir = path.dirname(outFile);
@@ -182,6 +180,6 @@ export function materializePrompt(name: "editorial" | "art" | "press", config: P
   return text;
 }
 
-export function bundledPromptPath(name: "editorial" | "art" | "press"): string {
+export function bundledPromptPath(name: "editorial" | "press"): string {
   return packageAsset("prompts", `${name}.md`);
 }

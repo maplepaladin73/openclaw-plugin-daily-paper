@@ -150,11 +150,11 @@ export function editorialInputFiles(paperDir: string, config: PaperConfig, date:
   return [path.join(paperDir, config.sources ?? "sources.json"), paths.wire, paths.local].filter((f) => exists(f));
 }
 
-export function promptFilePath(name: "editorial" | "art" | "press"): string {
+export function promptFilePath(name: "editorial" | "press"): string {
   return packageAsset("prompts", `${name}.md`);
 }
 
-export function readPromptTemplate(name: "editorial" | "art" | "press"): string {
+export function readPromptTemplate(name: "editorial" | "press"): string {
   return fs.readFileSync(promptFilePath(name), "utf8");
 }
 

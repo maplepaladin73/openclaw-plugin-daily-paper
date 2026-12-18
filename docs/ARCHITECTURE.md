@@ -16,7 +16,7 @@ Daily Paper makes each of those a separate, inspectable step. A failure in one s
 
 ```
 openclaw-plugin-daily-paper
-├── src/index.ts         plugin entry: 8 tools, CLI registration, /paper command
+├── src/index.ts         plugin entry: 6 tools, CLI registration, /paper command
 ├── src/cli.ts           `openclaw daily-paper …` (Commander)
 ├── src/config.ts        paper.json: defaults, merge, edition paths
 ├── src/discover.ts      read-only source discovery → sources.json
@@ -31,7 +31,7 @@ openclaw-plugin-daily-paper
 ├── src/edition.ts       validate → render orchestration, status, latest.json
 ├── src/waves.ts         wave dispatch, install wiring, demo (mock edition)
 ├── src/cron.ts          five cron specs, prompt rendering, registration
-├── prompts/             editorial.md, art.md, press.md (agent-turn prompts)
+├── prompts/             editorial.md, press.md (agent-turn prompts)
 ├── examples/mock/       fictional family data for tests and `demo`
 └── assets/sample/       bundled sample illustrations
 ```
@@ -67,7 +67,7 @@ No daemon, no database, no queue. State is files under the paper directory. The 
 | `wire` | command | `paper.json` location(s), wttr.in / Open-Meteo | `editions/<date>/wire.json` | Weather failure → empty list + note; page still renders |
 | `local` | command | `calendar.json`/`.ics`/command, `routines.json`, `todos.json`, `shopping.json`, `holiday-planner.json` | `editions/<date>/local.json` | Missing files → empty lists + notes |
 | `editorial` | agent turn (or LLM) | `sources.json`, `wire.json`, `local.json`, web search | `content-<date>.json` | Validation rejects placeholders/bounds; nothing is written if invalid |
-| `art` | command (comfy) or agent turn (host) | content JSON + `art_prompts`, Krea workflow | `art/*.png`, updated content JSON | Missing image or ComfyUI down → renderer falls back to static hero / text |
+| `art` | command | content JSON + `art_prompts`, Krea workflow | `art/*.png`, updated content JSON | Missing image or ComfyUI down → renderer falls back to static hero / text |
 | `press` | agent turn | content JSON, `wire.json`, images, stock library | HTML, PNG, `press-<date>.json`, `latest.json` | Missing images are filled from stock; missing Chromium or invalid content → named error, no PNG |
 
 ## Design decisions
@@ -80,7 +80,7 @@ No daemon, no database, no queue. State is files under the paper directory. The 
 
 **Chromium over loopback.** The self-contained HTML is served on `127.0.0.1` for the seconds it takes to screenshot. This avoids filesystem restrictions (including snap-confined Chromium), and means images never need to be reachable from the browser. The screenshot is written inside the home directory first, then copied to the paper directory, for the same reason.
 
-**The art desk is part of the plugin.** The paper's look is a house style, not an afterthought: two suffix presets (painterly newspaper illustration for scenes, fine-line ink on cream for doodles), fixed slot sizes, and a pure-Node client for the Krea 2 Turbo + Realism ComfyUI workflow. The workflow graph is found structurally (KSampler → CLIPTextEncode positive, EmptyLatentImage, SaveImage), so variants keep working. When no local workflow exists, the art wave falls back to the host's `image_generate` tool with the same suffixes and aspect hints; the editorial prompt carries the art-direction guide so image prompts are written as rich paragraphs, not keywords.
+**The art desk is part of the plugin.** The paper's look is a house style, not an afterthought: two suffix presets (painterly newspaper illustration for scenes, fine-line ink on cream for doodles), fixed slot sizes, and a pure-Node client for the Krea 2 Turbo + Realism ComfyUI workflow. The workflow graph is found structurally (KSampler → CLIPTextEncode positive, EmptyLatentImage, SaveImage), so variants keep working. When no local workflow exists, the art wave is a no-op and the press falls back to bundled stock art; the editorial prompt carries the art-direction guide so image prompts are written as rich paragraphs, not keywords.
 
 **Stock keeps the page whole when the generator is absent.** A reader never sees a headline floating over an empty hero band. `stock.ts` scores each entry by prompt keywords, holiday hints (menorah, challah, fireworks…), and season; the press copies a matching file into `editions/<date>/art/` and writes the path back into the content JSON. Existing commissioned/generated art is never replaced, and `art.stockFallback=false` turns the behaviour off. Entries are generated with the same Krea 2 house style (and the separate ink doodle style), so a stock page looks like a generated one.
 

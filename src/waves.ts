@@ -72,21 +72,20 @@ export async function runWave(wave: WaveName, opts: WaveOptions = {}): Promise<W
     }
     case "art": {
       const backend = config.art?.backend ?? "host";
-      const agentNote =
-        "The art wave runs as an OpenClaw agent turn using the host's image_generate tool (see prompts/art.md or `openclaw daily-paper prompt art`). " +
-        "Set art.backend to \"comfy\" in paper.json to generate locally with the Krea 2 workflow. " +
-        "Renderer falls back to static art when images are absent.";
+      const fallbackNote =
+        "No local ComfyUI art generated; the press wave uses the bundled stock library. " +
+        "Set art.backend to \"comfy\" in paper.json to generate illustrations with the Krea 2 workflow.";
       if (backend === "none") {
         return { wave, ok: true, date, summary: "art: disabled (art.backend=none)", data: { generated: [], skipped: [], failed: [] } };
       }
       if (backend === "host" || (backend === "auto" && !(await comfyAvailable(config)))) {
-        return { wave, ok: false, date, note: agentNote, summary: "art: agent turn required" };
+        return { wave, ok: true, date, note: fallbackNote, summary: "art: stock fallback" };
       }
       const r = await generateArtForEdition({ paperDir, date, config });
       const unavailable = !r.generated.length && !r.skipped.length && !r.failed.length;
       if (unavailable && r.notes.length) {
         if (backend === "auto") {
-          return { wave, ok: false, date, note: `${r.notes.join("; ")}. ${agentNote}`, data: r, summary: "art: agent turn required" };
+          return { wave, ok: true, date, note: `${r.notes.join("; ")}. ${fallbackNote}`, data: r, summary: "art: stock fallback" };
         }
         return { wave, ok: false, date, note: r.notes.join("; "), data: r, summary: `art: ${r.notes[0]}` };
       }

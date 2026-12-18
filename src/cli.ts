@@ -250,16 +250,16 @@ export function registerDailyPaperCli(program: Command): void {
 
   root
     .command("prompt <name>")
-    .description("Print the rendered agent prompt for a wave (editorial | art | press)")
+    .description("Print the rendered agent prompt for a wave (editorial | press)")
     .option("-d, --dir <path>", "Paper directory")
     .action((name: string, opts: { dir?: string }) => {
-      if (!["editorial", "art", "press"].includes(name)) {
-        process.stderr.write(`daily-paper prompt: unknown prompt "${name}" (expected editorial, art, press)\n`);
+      if (!["editorial", "press"].includes(name)) {
+        process.stderr.write(`daily-paper prompt: unknown prompt "${name}" (expected editorial, press)\n`);
         process.exitCode = 1;
         return;
       }
       const loaded = loadConfig(opts.dir);
-      process.stdout.write(renderPrompt(name as "editorial" | "art" | "press", loaded.config, loaded.paperDir, { forCron: false }) + "\n");
+      process.stdout.write(renderPrompt(name as "editorial" | "press", loaded.config, loaded.paperDir, { forCron: false }) + "\n");
     });
 
   root

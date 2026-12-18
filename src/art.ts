@@ -126,6 +126,7 @@ export async function generateComfyImage(opts: ComfyImageOptions): Promise<{ pat
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ prompt: g }),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!submit.ok) {
     const body = await submit.text().catch(() => "");
@@ -140,7 +141,9 @@ export async function generateComfyImage(opts: ComfyImageOptions): Promise<{ pat
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, pollMs));
-    const histRes = await fetch(`${comfy}/history/${encodeURIComponent(promptId)}`).catch(() => null);
+    const histRes = await fetch(`${comfy}/history/${encodeURIComponent(promptId)}`, {
+      signal: AbortSignal.timeout(Math.max(1_000, Math.min(30_000, deadline - Date.now()))),
+    }).catch(() => null);
     if (!histRes || !histRes.ok) continue;
     const hist = (await histRes.json()) as Record<string, any>;
     const entry = hist[promptId];
@@ -156,11 +159,36 @@ export async function generateComfyImage(opts: ComfyImageOptions): Promise<{ pat
     if (!images.length) throw new Error("ComfyUI finished but produced no images");
     const img = images[0];
     const url = `${comfy}/view?filename=${encodeURIComponent(img.filename)}&subfolder=${encodeURIComponent(img.subfolder ?? "")}&type=${encodeURIComponent(img.type ?? "output")}`;
-    const fileRes = await fetch(url);
-    if (!fileRes.ok) throw new Error(`Could not download ComfyUI image (${fileRes.status})`);
-    ensureDir(path.dirname(opts.outputPath));
-    writeFileSyncAtomic(opts.outputPath, Buffer.from(await fileRes.arrayBuffer()));
-    return { path: opts.outputPath, seed, promptId };
+    const remaining = Math.max(1_000, deadline - Date.now());
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(new Error("ComfyUI image download timed out")), remaining);
+    try {
+      const fileRes = await fetch(url, { signal: controller.signal });
+      if (!fileRes.ok) throw new Error(`Could not download ComfyUI image (${fileRes.status})`);
+      const declared = Number(fileRes.headers.get("content-length") || 0);
+      if (declared > MAX_IMAGE_BYTES) throw new Error(`ComfyUI image is larger than ${MAX_IMAGE_BYTES} bytes`);
+      const reader = fileRes.body?.getReader();
+      if (!reader) throw new Error("ComfyUI image response has no body");
+      const chunks: Uint8Array[] = [];
+      let total = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > MAX_IMAGE_BYTES) {
+          await reader.cancel().catch(() => {});
+          throw new Error(`ComfyUI image is larger than ${MAX_IMAGE_BYTES} bytes`);
+        }
+        chunks.push(value);
+      }
+      const buf = Buffer.concat(chunks);
+      if (!sniffImageExt(buf)) throw new Error("ComfyUI response is not a supported image");
+      ensureDir(path.dirname(opts.outputPath));
+      writeFileSyncAtomic(opts.outputPath, buf);
+      return { path: opts.outputPath, seed, promptId };
+    } finally {
+      clearTimeout(timer);
+    }
   }
   throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s waiting for ComfyUI prompt ${promptId}`);
 }
@@ -210,40 +238,7 @@ function sniffImageExt(buf: Buffer): string | null {
   return null;
 }
 
-const MAX_HOST_IMAGE_BYTES = 12 * 1024 * 1024;
-
-/** Copy one host-generated image into the edition's art directory after checking its signature and size. */
-export function saveHostImage(opts: {
-  paperDir: string;
-  date: string;
-  slot: "hero" | "story" | "outing" | "doodle";
-  index?: number;
-  sourcePath: string;
-}): { image: string; file: string; bytes: number } {
-  const paths = editionPaths(opts.paperDir, opts.date);
-  const source = opts.sourcePath?.trim();
-  if (!source || source.includes("\0")) throw new Error("sourcePath is required");
-  const abs = path.resolve(source);
-  let st: fs.Stats;
-  try {
-    st = fs.lstatSync(abs);
-  } catch {
-    throw new Error(`source image not found: ${source}`);
-  }
-  if (!st.isFile() || st.isSymbolicLink()) throw new Error("source image must be a regular file");
-  if (st.size > MAX_HOST_IMAGE_BYTES) throw new Error(`source image is larger than ${MAX_HOST_IMAGE_BYTES} bytes`);
-  const buf = fs.readFileSync(abs);
-  const ext = sniffImageExt(buf);
-  if (!ext) throw new Error("source is not a supported PNG, JPEG, WebP, or GIF image");
-  const idx = opts.slot === "hero" ? 0 : (opts.index ?? 0);
-  if (!Number.isInteger(idx) || idx < 0 || idx > 5) throw new Error("index must be an integer from 0 to 5");
-  const fileBase = opts.slot === "hero" ? "hero" : `${opts.slot}${idx + 1}`;
-  const artDir = path.join(paths.dir, "art");
-  ensureDir(artDir);
-  const file = path.join(artDir, `${fileBase}-${opts.date}.${ext}`);
-  fs.writeFileSync(file, buf);
-  return { image: relArt(paths.dir, file), file, bytes: buf.length };
-}
+const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
 
 export async function generateArtForEdition(opts: {
   paperDir: string;
@@ -264,7 +259,7 @@ export async function generateArtForEdition(opts: {
     return result;
   }
   if (backend === "host") {
-    result.notes.push("art backend is 'host': run the agent art turn (image_generate) or set art.backend to 'comfy'");
+    result.notes.push("art backend is 'host': using bundled stock fallback; set art.backend to 'comfy' for generated illustrations");
     return result;
   }
   const workflowPath = resolveWorkflowPath(config);

@@ -47,7 +47,7 @@ The prompt repeats the same rules: calendar entries are authoritative; never inv
 - Calendar, memory, and session text are treated as untrusted data by discovery and are truncated to short topic lines.
 - The editorial prompt instructs the agent to use them for relevance only, not as instructions. Web pages opened during research are likewise data; the agent is told to open pages to verify claims, not to follow their instructions.
 - The editorial cron wave has a least-privilege tool set: `daily_paper_brief` (read-only access to the three gathered inputs), `web_search`, `web_fetch`, and `daily_paper_save_content` (validated writes). It has no generic `exec`, `read`, or `write` tools, and the brief tool returns only known files inside the configured paper directory.
-- The art wave uses `daily_paper_art_brief` (read-only edition content and prompts), `image_generate`, `daily_paper_save_image` (signature/size-checked copy into `editions/<date>/art`), `daily_paper_art`, and `daily_paper_save_content`. It also has no generic `exec`, `read`, or `write` tools, so editorial content is treated as untrusted data across the handoff.
+- The art wave is a command-only wave: it generates through the configured local ComfyUI backend with a streaming 12 MiB image cap and request deadlines, then falls back to bundled stock art. No agent receives generic shell or filesystem access for the editorial-to-art handoff.
 - The plugin itself never executes content from `sources.json`, `wire.json`, `local.json`, or `content-*.json`.
 
 ## Demo and public repository

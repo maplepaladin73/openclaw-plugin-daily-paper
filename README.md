@@ -11,11 +11,11 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
  (sources)   (weather) (calendar)  (content)   (images)  (PNG)
 ```
 
-- **Plugin, not a prompt.** TypeScript tool plugin with eight agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
+- **Plugin, not a prompt.** TypeScript tool plugin with six agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
 - **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
 - **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
 - **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
-- **A real art desk, and a stock library.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes — or fall back to the host `image_generate` tool. If no generator is available (or a slot fails), the press fills missing images from a bundled stock library of 50 holiday/seasonal/everyday Krea illustrations — Hanukkah, Shabbat, Christmas, Kwanzaa, New Year, spring, autumn, summer, winter and general — matched to the prompt, holiday, and season. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
+- **A real art desk, and a stock library.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes. If no local generator is available (or a slot fails), the press fills missing images from a bundled stock library of 50 holiday/seasonal/everyday Krea illustrations — Hanukkah, Shabbat, Christmas, Kwanzaa, New Year, spring, autumn, summer, winter and general — matched to the prompt, holiday, and season. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
 - **Graceful failure.** Weather unavailable? The page still renders. No image generator? The stock library fills every slot. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
 
 **Demo video (100 seconds, narrated):** [docs/demo.mp4](docs/demo.mp4) · [captions](docs/demo.srt)
@@ -123,7 +123,7 @@ openclaw daily-paper content --date D --file f Validate + save an edition conten
 openclaw daily-paper render [--date D] [--keep-html]
 openclaw daily-paper status
 openclaw daily-paper stock --list|--apply
-openclaw daily-paper prompt <editorial|art|press>
+openclaw daily-paper prompt <editorial|press>
 openclaw daily-paper cron [--register]         Print (or register) the five cron wave specifications
 openclaw daily-paper today
 openclaw daily-paper demo
@@ -137,8 +137,6 @@ Registered by the plugin and available to any OpenClaw agent:
 
 - `daily_paper_discover` — read-only scan; writes `sources.json`; returns a human-readable map.
 - `daily_paper_brief` — read-only brief inputs for the editorial wave (`sources.json`, `wire.json`, `local.json` and today's date); no generic filesystem or exec access.
-- `daily_paper_art_brief` — read-only art brief for the art wave: saved content, `art_prompts`, backend and existing images.
-- `daily_paper_save_image` — copy one host-generated PNG/JPEG/WebP/GIF into the edition's `art/` directory after signature and size checks.
 - `daily_paper_save_content` — validate and save the structured edition content (used by the editorial and art waves).
 - `daily_paper_art` — generate illustrations for an edition (ComfyUI Krea 2 backend when configured).
 - `daily_paper_render` — validate, build HTML, render PNG; returns the PNG path.
@@ -210,7 +208,7 @@ Notes:
 - **Calendar**: point `files.calendar` at a JSON file (`[{ "date": "YYYY-MM-DD", "time": "HH:MM", "title": "…" }]` or `{ "events": [...] }`), an `.ics` file, or set `files.calendarCommand` to any command that prints lines. `calendarCommand` output is best-effort parsed as `YYYY-MM-DD HH:MM title`.
 - **LLM (optional)**: by default the editorial and art waves run as OpenClaw agent turns. If you prefer a deterministic headless editorial call, set `llm.baseUrl` to an OpenAI-compatible `/v1` endpoint, `llm.model`, and `llm.apiKeyEnv` (the name of the env var holding the key). `openclaw daily-paper wave editorial` will then call it directly.
 - **Art**: `art.backend` picks how illustrations are made:
-  - `host` (default) — the art wave is an agent turn that uses the host `image_generate` tool with the exact house style suffixes and aspect hints.
+  - `host` (default) — no ComfyUI generation; the press wave uses bundled stock art (or your own pre-generated files under `editions/<date>/art/`).
   - `comfy` — the art wave is a deterministic command wave that posts `art_prompts` to a local ComfyUI Krea 2 Turbo + Realism workflow (same approach as the original home paper), saves PNGs under `editions/<date>/art/`, and updates the content JSON. No Python dependency; the workflow graph is patched by node lookup. `workflowPath` defaults to `KREA2_WORKFLOW`, then `~/.openclaw/workspace/comfyui/api/krea2_textfusion_realism_openwebui.json`.
   - `auto` — try ComfyUI, otherwise report that an agent art turn is needed.
   - `none` — skip art.
@@ -271,7 +269,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the full threat model and [docs/ARC
 ```bash
 npm install
 npm run build         # tsc → dist/
-npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (49)
+npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (47)
 npm run plugin:validate
 node dist/cli-standalone.js demo --dir /tmp/dp-demo
 ```
