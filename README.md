@@ -11,7 +11,7 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
  (sources)   (weather) (calendar)  (content)   (images)  (PNG)
 ```
 
-- **Plugin, not a prompt.** TypeScript tool plugin with six agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
+- **Plugin, not a prompt.** TypeScript tool plugin with eight agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
 - **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
 - **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
 - **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
@@ -137,6 +137,8 @@ Registered by the plugin and available to any OpenClaw agent:
 
 - `daily_paper_discover` — read-only scan; writes `sources.json`; returns a human-readable map.
 - `daily_paper_brief` — read-only brief inputs for the editorial wave (`sources.json`, `wire.json`, `local.json` and today's date); no generic filesystem or exec access.
+- `daily_paper_art_brief` — read-only art brief for the art wave: saved content, `art_prompts`, backend and existing images.
+- `daily_paper_save_image` — copy one host-generated PNG/JPEG/WebP/GIF into the edition's `art/` directory after signature and size checks.
 - `daily_paper_save_content` — validate and save the structured edition content (used by the editorial and art waves).
 - `daily_paper_art` — generate illustrations for an edition (ComfyUI Krea 2 backend when configured).
 - `daily_paper_render` — validate, build HTML, render PNG; returns the PNG path.
@@ -269,7 +271,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the full threat model and [docs/ARC
 ```bash
 npm install
 npm run build         # tsc → dist/
-npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (47)
+npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (49)
 npm run plugin:validate
 node dist/cli-standalone.js demo --dir /tmp/dp-demo
 ```

@@ -25,7 +25,7 @@ Every family has a morning problem. The weather is in one app, the day's schedul
 
 **Daily Paper** is an OpenClaw plugin that does that assembly while you sleep. It discovers what your OpenClaw already knows about your household, gathers the day in scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG, and sends it to the family chat.
 
-It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, six agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 47 tests, and a mock family so anyone can see a finished edition without configuring a model.
+It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, eight agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 49 tests, and a mock family so anyone can see a finished edition without configuring a model.
 
 **Built with local models.** The plugin, tests, docs, and demo scripts were built in an OpenClaw agent session running DeepSeek V4.1 Flash locally on a two-node NVIDIA DGX Spark pair. The illustrations were generated locally with ComfyUI/Krea on an RTX 5090, and the demo narration used Mistral Voxtral through a local relay. No cloud coding agent was used.
 
@@ -63,7 +63,7 @@ Under the hood:
 - **Pragmatic Chromium.** The self-contained HTML is served on `127.0.0.1` just long enough for a headless screenshot, and the shot is written to a home temp path before being copied into the paper folder (snap-confined Chromium cannot reach `/tmp` or dot-directories).
 - **House art direction.** Two style presets ship with the plugin: painterly newspaper illustration (warm muted palette, clean shapes, expressive light, layered depth) and fine-line ink doodles on cream. The editorial wave writes art prompts as rich paragraphs; the art wave keeps slot sizes and aspect hints consistent.
 - **Never an empty page.** Missing art falls back to a bundled stock library of 50 holiday, seasonal, and everyday illustrations, chosen by prompt words, holiday hints, and season.
-- **Hardened boundaries.** Edition dates must be real `YYYY-MM-DD` dates and are confined to the paper's `editions/` directory; only whitelisted content fields are written; embedded images must be real PNG/JPEG/WebP/GIF files inside that edition directory, with traversal and symlink escapes rejected. The editorial wave has no `exec`, `read`, or `write` tools: it receives gathered inputs through the read-only `daily_paper_brief` tool, treats web and household content as untrusted data, and saves only through the validating content tool.
+- **Hardened boundaries.** Edition dates must be real `YYYY-MM-DD` dates and are confined to the paper's `editions/` directory; only whitelisted content fields are written; embedded images must be real PNG/JPEG/WebP/GIF files inside that edition directory, with traversal and symlink escapes rejected. The editorial and art waves have no `exec`, `read`, or `write` tools: they receive gathered inputs through scoped read-only brief tools, treat web, household, and generated content as untrusted data, and save only through validating content/image tools.
 
 ## Demo
 
@@ -128,7 +128,7 @@ node dist/cli-standalone.js demo --dir /tmp/dp-demo
 Verification and tests:
 
 ```bash
-npm test                 # 47 tests
+npm test                 # 49 tests
 npm run plugin:validate  # "Plugin daily-paper is valid."
 openclaw daily-paper verify --sentinel "Paper setup check 4F7K" --strict
 ```

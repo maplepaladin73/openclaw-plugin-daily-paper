@@ -3,7 +3,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { buildImagePrompt, generateArtForEdition, generateComfyImage, inspectWorkflow, HOUSE_STYLE, DOODLE_STYLE } from "./art.js";
+import { buildImagePrompt, generateArtForEdition, generateComfyImage, inspectWorkflow, saveHostImage, HOUSE_STYLE, DOODLE_STYLE } from "./art.js";
 import { defaultConfig } from "./config.js";
 import { buildCronSpecs } from "./cron.js";
 
@@ -189,5 +189,19 @@ describe("cron art wave backend", () => {
   it("keeps the agent wave for the host image tool", () => {
     const specs = buildCronSpecs(defaultConfig(), "/tmp/paper", "openclaw");
     expect(specs.find((s) => s.wave === "art")!.kind).toBe("agent");
+  });
+});
+
+describe("host image import", () => {
+  it("copies a real image into the edition and rejects non-images", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "dp-host-art-"));
+    const source = path.join(root, "generated.png");
+    fs.copyFileSync(path.join(process.cwd(), "assets", "sample", "demo-hero.png"), source);
+    const saved = saveHostImage({ paperDir: path.join(root, "paper"), date: "2026-12-17", slot: "story", index: 1, sourcePath: source });
+    expect(saved.image).toBe("art/story2-2026-12-17.png");
+    expect(fs.existsSync(saved.file)).toBe(true);
+    const fake = path.join(root, "fake.png");
+    fs.writeFileSync(fake, "not an image");
+    expect(() => saveHostImage({ paperDir: path.join(root, "paper"), date: "2026-12-17", slot: "hero", sourcePath: fake })).toThrow(/not a supported/);
   });
 });

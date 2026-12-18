@@ -16,7 +16,7 @@ Daily Paper makes each of those a separate, inspectable step. A failure in one s
 
 ```
 openclaw-plugin-daily-paper
-├── src/index.ts         plugin entry: 6 tools, CLI registration, /paper command
+├── src/index.ts         plugin entry: 8 tools, CLI registration, /paper command
 ├── src/cli.ts           `openclaw daily-paper …` (Commander)
 ├── src/config.ts        paper.json: defaults, merge, edition paths
 ├── src/discover.ts      read-only source discovery → sources.json

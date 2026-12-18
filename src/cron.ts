@@ -136,7 +136,13 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
     ),
     config.art?.backend === "comfy"
       ? mkCommand("art", "Daily Paper: generate illustrations (local ComfyUI Krea 2)", 1800)
-      : mkAgent("art", "Daily Paper: generate illustrations", "art", ["read", "write", "exec", "image_generate", "daily_paper_save_content", "daily_paper_art"], 1200),
+      : mkAgent(
+          "art",
+          "Daily Paper: generate illustrations",
+          "art",
+          ["daily_paper_art_brief", "image_generate", "daily_paper_save_image", "daily_paper_save_content", "daily_paper_art"],
+          1200,
+        ),
     mkAgent("press", "Daily Paper: render and deliver the edition", "press", ["read", "write", "exec", "message", "daily_paper_render"], 600),
   ];
 }

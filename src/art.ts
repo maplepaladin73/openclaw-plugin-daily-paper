@@ -202,6 +202,49 @@ function relArt(editionDir: string, file: string): string {
   return path.relative(editionDir, file).split(path.sep).join("/");
 }
 
+function sniffImageExt(buf: Buffer): string | null {
+  if (buf.length >= 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "jpg";
+  if (buf.length >= 6 && (buf.subarray(0, 6).toString("ascii") === "GIF87a" || buf.subarray(0, 6).toString("ascii") === "GIF89a")) return "gif";
+  if (buf.length >= 12 && buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP") return "webp";
+  return null;
+}
+
+const MAX_HOST_IMAGE_BYTES = 12 * 1024 * 1024;
+
+/** Copy one host-generated image into the edition's art directory after checking its signature and size. */
+export function saveHostImage(opts: {
+  paperDir: string;
+  date: string;
+  slot: "hero" | "story" | "outing" | "doodle";
+  index?: number;
+  sourcePath: string;
+}): { image: string; file: string; bytes: number } {
+  const paths = editionPaths(opts.paperDir, opts.date);
+  const source = opts.sourcePath?.trim();
+  if (!source || source.includes("\0")) throw new Error("sourcePath is required");
+  const abs = path.resolve(source);
+  let st: fs.Stats;
+  try {
+    st = fs.lstatSync(abs);
+  } catch {
+    throw new Error(`source image not found: ${source}`);
+  }
+  if (!st.isFile() || st.isSymbolicLink()) throw new Error("source image must be a regular file");
+  if (st.size > MAX_HOST_IMAGE_BYTES) throw new Error(`source image is larger than ${MAX_HOST_IMAGE_BYTES} bytes`);
+  const buf = fs.readFileSync(abs);
+  const ext = sniffImageExt(buf);
+  if (!ext) throw new Error("source is not a supported PNG, JPEG, WebP, or GIF image");
+  const idx = opts.slot === "hero" ? 0 : (opts.index ?? 0);
+  if (!Number.isInteger(idx) || idx < 0 || idx > 5) throw new Error("index must be an integer from 0 to 5");
+  const fileBase = opts.slot === "hero" ? "hero" : `${opts.slot}${idx + 1}`;
+  const artDir = path.join(paths.dir, "art");
+  ensureDir(artDir);
+  const file = path.join(artDir, `${fileBase}-${opts.date}.${ext}`);
+  fs.writeFileSync(file, buf);
+  return { image: relArt(paths.dir, file), file, bytes: buf.length };
+}
+
 export async function generateArtForEdition(opts: {
   paperDir: string;
   date: string;
