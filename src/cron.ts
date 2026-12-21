@@ -56,8 +56,9 @@ export function renderPrompt(
   if (opts.forCron) {
     const note = name === "editorial"
       ? `NOTE: TODAY below means the current date in ${config.timezone}. Call daily_paper_brief first and use the date it returns (YYYY-MM-DD) everywhere.\n\n`
-      : `NOTE: TODAY below means the current date in ${config.timezone}. Compute it first with exec ` +
-        `(\`TZ=${config.timezone} date +%F\`) and use that YYYY-MM-DD everywhere.\n\n`;
+      : `NOTE: TODAY below means the current date in ${config.timezone}. Call daily_paper_status first and ` +
+        `use the "latest" date it returns when today's edition is current; otherwise pass no date and let ` +
+        `daily_paper_render default to today in the paper timezone.\n\n`;
     text = note + text;
   }
   return text;
@@ -141,7 +142,7 @@ export function buildCronSpecs(config: PaperConfig, paperDir: string, openclawBi
         : "Daily Paper: generate illustrations when ComfyUI is configured; otherwise use stock fallback",
       1800,
     ),
-    mkAgent("press", "Daily Paper: render and deliver the edition", "press", ["read", "write", "exec", "message", "daily_paper_render"], 600),
+    mkAgent("press", "Daily Paper: render and deliver the edition", "press", ["message", "daily_paper_render", "daily_paper_status"], 600),
   ];
 }
 

@@ -38,11 +38,18 @@ The exact times, timezone, title, edition line, location, delivery target, and w
 
 ## Quick start
 
-Requirements: OpenClaw ≥ 2026.5.17, Node 24.22.1+ (or 26.12.1+), and Chrome/Chromium for the press wave.
+Requirements: OpenClaw ≥ 2026.5.17 (developed and validated against 2026.12.14), Node 24.22.1+ (or 26.12.1+), and Chrome/Chromium for the press wave.
+
+`openclaw plugins validate` checks generated metadata and needs a host new enough to expose `defineToolPlugin` metadata (2026.12.14 does; 2026.12.6 rejects `definePluginEntry` entries with "does not expose tool or feature authoring metadata"). Installing and running the plugin is unaffected; `npm run plugin:validate` uses the pinned devDependency.
 
 ```bash
-# 1. Install the plugin (once published to ClawHub) or from a git checkout
-openclaw plugins install openclaw-plugin-daily-paper
+# 1. Install the plugin from ClawHub (owner-scoped package name)
+openclaw plugins install @maplepaladin73/openclaw-plugin-daily-paper --accept-capabilities
+
+# ...or from a git checkout
+git clone https://github.com/maplepaladin73/openclaw-plugin-daily-paper && cd openclaw-plugin-daily-paper
+npm install && npm run build
+openclaw plugins install path:.
 
 # 2. See a full edition with mock data — no model, no network
 openclaw daily-paper demo
@@ -151,7 +158,7 @@ Plus a chat command: `/paper` (status) and `/paper discover`.
 - **Environment**: platform, arch, hostname, Node version, timezone, paper directory, workspace path, Chromium path, whether an OpenClaw config exists.
 - **Workspace and memory**: which files exist (`USER.md`, `MEMORY.md`, `wiki/family.md`, `wiki/people`, `memory/`), how many memory days exist, a few recent memory topics, and a light profile parse (owner name and household lines) used only to make the editorial wave relevant.
 - **Session history**: session store locations and file counts (including recent activity), plus up to five recent user-line topics from a small number of uncompressed recent sessions. Archived zstd sessions are not opened.
-- **Integrations**: calendar sources (khal, ICS, JSON, command), weather, web search provider (from OpenClaw config or a local SearXNG probe), image generation (ComfyUI probe; otherwise the host's `image_generate` tool), delivery channels and target, to-do and shopping files.
+- **Integrations**: calendar sources (JSON, ICS, command), weather, web search provider (from OpenClaw config or a local SearXNG probe), image generation (ComfyUI probe; stock fallback otherwise), delivery channels and target, to-do and shopping files. khal is detected and reported, but is not read automatically — export an `.ics` or point `files.calendarCommand` at `khal`.
 - **Recommendations**: which waves are ready and what still needs setup.
 
 Secret-like keys are never copied; discovery does not read credentials. The map is written only inside your paper directory.
@@ -206,14 +213,15 @@ Secret-like keys are never copied; discovery does not read credentials. The map 
 Notes:
 
 - **Calendar**: point `files.calendar` at a JSON file (`[{ "date": "YYYY-MM-DD", "time": "HH:MM", "title": "…" }]` or `{ "events": [...] }`), an `.ics` file, or set `files.calendarCommand` to any command that prints lines. `calendarCommand` output is best-effort parsed as `YYYY-MM-DD HH:MM title`.
-- **LLM (optional)**: by default the editorial and art waves run as OpenClaw agent turns. If you prefer a deterministic headless editorial call, set `llm.baseUrl` to an OpenAI-compatible `/v1` endpoint, `llm.model`, and `llm.apiKeyEnv` (the name of the env var holding the key). `openclaw daily-paper wave editorial` will then call it directly.
+- **LLM (optional)**: by default the editorial wave runs as an OpenClaw agent turn (the installed cron prompt uses the agent's own model) and the art wave is a command. If you prefer a deterministic headless editorial call, set `llm.baseUrl` to an OpenAI-compatible `/v1` endpoint, `llm.model`, and `llm.apiKeyEnv` (the name of the env var holding the key). `openclaw daily-paper wave editorial` will then call it directly.
 - **Art**: `art.backend` picks how illustrations are made:
-  - `host` (default) — no ComfyUI generation; the press wave uses bundled stock art (or your own pre-generated files under `editions/<date>/art/`).
+  - `host` (default) — no generation; the press wave uses bundled stock art (or your own pre-generated files under `editions/<date>/art/`).
   - `comfy` — the art wave is a deterministic command wave that posts `art_prompts` to a local ComfyUI Krea 2 Turbo + Realism workflow (same approach as the original home paper), saves PNGs under `editions/<date>/art/`, and updates the content JSON. No Python dependency; the workflow graph is patched by node lookup. `workflowPath` defaults to `KREA2_WORKFLOW`, then `~/.openclaw/workspace/comfyui/api/krea2_textfusion_realism_openwebui.json`.
-  - `auto` — try ComfyUI, otherwise report that an agent art turn is needed.
+  - `auto` — try ComfyUI, otherwise fall back to the stock library.
   - `none` — skip art.
   In every case, if no image is produced the renderer uses the bundled hero and text-only stories.
   Missing slots (or all art when `backend` is `host` and no generator is connected) are filled at press time from `assets/stock/` unless `art.stockFallback` is `false`. List the library with `openclaw daily-paper stock --list` or apply it to an edition with `openclaw daily-paper stock --apply --dir <dir>`.
+- **Paper directory**: `$DAILY_PAPER_DIR` wins, then `plugins.entries.daily-paper.config.defaultDir`, then `~/.openclaw/daily-paper`. The agent tools never accept a model-supplied directory.
 - **House style**: `styleSuffix` and `doodleStyleSuffix` are appended to every prompt (`src/style.ts` holds the defaults). The defaults are the paper's DNA: vintage newspaper illustration, warm muted palette, clean shapes, richly detailed scene, expressive light and atmosphere, painted brush texture, layered depth, no signature, no text; doodles use fine-line ink on cream. Keep them unless you want a different-looking paper.
 - **Delivery**: set `delivery.channel` and `delivery.target` so the press wave's message tool call knows where to send the PNG. Leave blank to only print the path.
 - **Routes compared with the original home workflow**: it is the same idea (gather → write → art → render → post) packaged so anyone can install it, with a generic year-round content model instead of one family's hardcoded sections.
@@ -269,7 +277,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the full threat model and [docs/ARC
 ```bash
 npm install
 npm run build         # tsc → dist/
-npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (47)
+npm test              # vitest: parser, validation, render, cron, discovery, verify, security tests (50)
 npm run plugin:validate
 node dist/cli-standalone.js demo --dir /tmp/dp-demo
 ```

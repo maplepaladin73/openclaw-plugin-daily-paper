@@ -29,7 +29,7 @@ export const DEFAULT_ART_SIZES: ArtSizes = {
 };
 
 export interface ArtConfig {
-  /** host = agent's image_generate tool; comfy = local ComfyUI Krea 2 workflow; auto = try comfy, else agent; none = skip art. */
+  /** host = stock library only; comfy = local ComfyUI Krea 2 workflow; auto = try comfy, else stock; none = skip art. */
   backend: "host" | "comfy" | "auto" | "none";
   comfyUrl: string;
   workflowPath: string;

@@ -11,6 +11,13 @@ export function packageAsset(...parts: string[]): string {
   return path.join(PACKAGE_ROOT, ...parts);
 }
 
+let pluginDefaultDir: string | undefined;
+
+/** Applied by the plugin entry from `api.pluginConfig.defaultDir`; environment wins. */
+export function setPluginDefaultDir(dir: unknown): void {
+  if (typeof dir === "string" && dir.trim()) pluginDefaultDir = dir.trim();
+}
+
 export function expandHome(p: string): string {
   if (!p) return p;
   if (p === "~") return os.homedir();
@@ -21,6 +28,7 @@ export function expandHome(p: string): string {
 export function defaultPaperDir(): string {
   const fromEnv = process.env.DAILY_PAPER_DIR;
   if (fromEnv && fromEnv.trim()) return path.resolve(expandHome(fromEnv.trim()));
+  if (pluginDefaultDir) return path.resolve(expandHome(pluginDefaultDir));
   return path.join(os.homedir(), ".openclaw", "daily-paper");
 }
 

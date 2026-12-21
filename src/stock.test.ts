@@ -27,6 +27,16 @@ describe("stock library", () => {
     expect(seasonForDate("2026-10-20")).toBe("autumn");
   });
 
+  it("does not pick holiday art for ordinary seasonal prompts", () => {
+    // "street" contains "tree" and "snow" tags winter; neither is a Christmas hint.
+    const street = pickStock({ kind: "hero", query: "a quiet street under fresh snow", date: "2026-12-20" });
+    expect(street?.holidays ?? []).toEqual([]);
+    const dinner = pickStock({ kind: "story", query: "family dinner table winter evening", date: "2026-12-20" });
+    expect(dinner?.holidays ?? []).toEqual([]);
+    const quiet = pickStock({ kind: "hero", query: "The house is quiet, the kettle is on, and the week is light.", date: "2026-06-15" });
+    expect(quiet?.holidays ?? []).toEqual([]);
+  });
+
   it("matches holiday prompts to holiday images", () => {
     const hanukkah = pickStock({ kind: "hero", query: "A menorah glowing in a snowy window on Hanukkah night", date: "2026-12-17" });
     expect(hanukkah?.holidays).toContain("hanukkah");

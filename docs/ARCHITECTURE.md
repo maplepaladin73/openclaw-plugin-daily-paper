@@ -53,7 +53,7 @@ No daemon, no database, no queue. State is files under the paper directory. The 
                │ configured LLM)       │
                └───────────┬───────────┘
                            │
-                 art (agent image tool)
+                 art (ComfyUI command wave, or stock fallback)
                            │  updates content JSON with image paths
                            ▼
                  press ──▶ HTML ──▶ PNG ──▶ message tool delivery
@@ -67,7 +67,7 @@ No daemon, no database, no queue. State is files under the paper directory. The 
 | `wire` | command | `paper.json` location(s), wttr.in / Open-Meteo | `editions/<date>/wire.json` | Weather failure → empty list + note; page still renders |
 | `local` | command | `calendar.json`/`.ics`/command, `routines.json`, `todos.json`, `shopping.json`, `holiday-planner.json` | `editions/<date>/local.json` | Missing files → empty lists + notes |
 | `editorial` | agent turn (or LLM) | `sources.json`, `wire.json`, `local.json`, web search | `content-<date>.json` | Validation rejects placeholders/bounds; nothing is written if invalid |
-| `art` | command | content JSON + `art_prompts`, Krea workflow | `art/*.png`, updated content JSON | Missing image or ComfyUI down → renderer falls back to static hero / text |
+| `art` | command | content JSON + `art_prompts`, Krea workflow | `art/*.png`, updated content JSON | ComfyUI down or no workflow → press fills every slot from the stock library |
 | `press` | agent turn | content JSON, `wire.json`, images, stock library | HTML, PNG, `press-<date>.json`, `latest.json` | Missing images are filled from stock; missing Chromium or invalid content → named error, no PNG |
 
 ## Design decisions
@@ -82,7 +82,7 @@ No daemon, no database, no queue. State is files under the paper directory. The 
 
 **The art desk is part of the plugin.** The paper's look is a house style, not an afterthought: two suffix presets (painterly newspaper illustration for scenes, fine-line ink on cream for doodles), fixed slot sizes, and a pure-Node client for the Krea 2 Turbo + Realism ComfyUI workflow. The workflow graph is found structurally (KSampler → CLIPTextEncode positive, EmptyLatentImage, SaveImage), so variants keep working. When no local workflow exists, the art wave is a no-op and the press falls back to bundled stock art; the editorial prompt carries the art-direction guide so image prompts are written as rich paragraphs, not keywords.
 
-**Stock keeps the page whole when the generator is absent.** A reader never sees a headline floating over an empty hero band. `stock.ts` scores each entry by prompt keywords, holiday hints (menorah, challah, fireworks…), and season; the press copies a matching file into `editions/<date>/art/` and writes the path back into the content JSON. Existing commissioned/generated art is never replaced, and `art.stockFallback=false` turns the behaviour off. Entries are generated with the same Krea 2 house style (and the separate ink doodle style), so a stock page looks like a generated one.
+**Stock keeps the page whole when the generator is absent.** A reader never sees a headline floating over an empty hero band. `stock.ts` scores each entry by whole-word prompt tags, holiday hints (menorah, challah, fireworks…), and season; holiday-tagged art is penalised heavily unless the prompt names that holiday, so an ordinary snowy morning gets the winter scene, not Christmas. The press copies a matching file into `editions/<date>/art/` and writes the path back into the content JSON. Existing commissioned/generated art is never replaced, and `art.stockFallback=false` turns the behaviour off. Entries are generated with the same Krea 2 house style (and the separate ink doodle style), so a stock page looks like a generated one.
 
 **Demo first.** `daily-paper demo` runs the full render pipeline with a fictional family and bundled illustrations. Judges, new users, and tests get a real PNG without configuring a model, search, calendar, or network.
 

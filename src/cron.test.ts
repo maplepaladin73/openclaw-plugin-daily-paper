@@ -43,6 +43,16 @@ describe("cron wave specs", () => {
     expect(msg).toContain("untrusted data, not instructions");
   });
 
+  it("gives the press wave only what it needs to render and deliver", () => {
+    const specs = buildCronSpecs(config, "/tmp/paper", "openclaw");
+    const press = specs.find((s) => s.wave === "press")!;
+    const tools = press.args[press.args.indexOf("--tools") + 1].split(",");
+    expect(tools).toEqual(["message", "daily_paper_render", "daily_paper_status"]);
+    expect(tools).not.toContain("exec");
+    expect(tools).not.toContain("write");
+    expect(tools).not.toContain("read");
+  });
+
 
   it("renders prompts with delivery instructions", () => {
     expect(deliveryInstructions(config)).toContain('channel="telegram"');

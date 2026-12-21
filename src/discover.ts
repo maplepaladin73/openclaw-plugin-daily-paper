@@ -242,7 +242,7 @@ async function probeImages(): Promise<IntegrationSource> {
     evidence.push(`GET ${comfy}/system_stats responded`);
   } else {
     evidence.push(`ComfyUI not reachable at ${comfy}`);
-    detail = "No local ComfyUI detected; the art wave can still use OpenClaw's configured image_generate tool.";
+    detail = "No local ComfyUI detected; press-time stock art fills every slot (set art.backend=comfy to generate illustrations).";
     status = "partial";
   }
   return { status, detail, evidence, usedBy: ["art"] };
@@ -301,31 +301,36 @@ export async function discoverResources(
     usedBy: ["wire", "editorial"],
   };
 
-  // calendar
-  const calEvidence: string[] = [];
+  // calendar — only what the local wave can actually read counts as usable
+  const calUsable: string[] = [];
+  const calHints: string[] = [];
   const khalConfig = path.join(os.homedir(), ".config", "khal", "config");
   const khalBin = whichSync("khal");
   const calFile = resolveConfigFile(paperDir, config, "calendar");
-  if (config.files.calendarCommand) calEvidence.push(`calendarCommand configured`);
-  if (calFile && exists(calFile)) calEvidence.push(`calendar file: ${calFile}`);
-  if (exists(khalConfig)) calEvidence.push(`khal config: ${khalConfig}`);
-  if (khalBin) calEvidence.push(`khal binary: ${khalBin}`);
+  if (config.files.calendarCommand) calUsable.push(`calendarCommand configured`);
+  if (calFile && exists(calFile)) calUsable.push(`calendar file: ${calFile}`);
+  if (exists(khalConfig)) calHints.push(`khal config: ${khalConfig}`);
+  if (khalBin) calHints.push(`khal binary: ${khalBin}`);
   const icsDir = path.join(os.homedir(), ".local", "share", "khal-sanitized");
   if (exists(icsDir)) {
     try {
       const n = fs.readdirSync(icsDir).length;
-      calEvidence.push(`ICS mirror dir: ${icsDir} (${n} entries)`);
+      calHints.push(`ICS mirror dir: ${icsDir} (${n} entries)`);
     } catch {
       /* ignore */
     }
   }
+  const khalHint =
+    calHints.length > 0 && calUsable.length === 0
+      ? " khal is installed but is not read automatically: export an .ics, point files.calendar at it, or set files.calendarCommand."
+      : "";
   integrations.calendar = {
-    status: calEvidence.length >= 2 ? "available" : calEvidence.length === 1 ? "partial" : "missing",
+    status: calUsable.length > 0 ? "available" : "missing",
     detail:
-      calEvidence.length >= 1
+      calUsable.length > 0
         ? "Calendar input detected; the local wave reads calendar.json, an ICS file, or a configured command."
-        : "No calendar found. Add calendar.json / calendar.ics in the paper directory, or set files.calendarCommand.",
-    evidence: calEvidence,
+        : `No calendar found. Add calendar.json / calendar.ics in the paper directory, or set files.calendarCommand.${khalHint}`,
+    evidence: [...calUsable, ...calHints],
     usedBy: ["local", "editorial"],
   };
 
@@ -394,7 +399,7 @@ export async function discoverResources(
     { name: "wire", schedule: config.schedule.wire, mode: "command", ready: true },
     { name: "local", schedule: config.schedule.local, mode: "command", ready: true },
     { name: "editorial", schedule: config.schedule.editorial, mode: "agent", ready: true },
-    { name: "art", schedule: config.schedule.art, mode: "agent", ready: true },
+    { name: "art", schedule: config.schedule.art, mode: "command", ready: config.art?.backend !== "none" },
     { name: "press", schedule: config.schedule.press, mode: "agent", ready: Boolean(chromium) },
   ];
   const notes: string[] = [];

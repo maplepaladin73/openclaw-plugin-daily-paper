@@ -9,6 +9,7 @@ import { editionStatus, renderEdition, saveEditionContent } from "./edition.js";
 import { defaultRenderDate } from "./render.js";
 import { discover } from "./waves.js";
 import { version } from "./version.js";
+import { setPluginDefaultDir } from "./util.js";
 
 function paperDirFrom(): string | undefined {
   return process.env.DAILY_PAPER_DIR || undefined;
@@ -24,6 +25,8 @@ export default definePluginEntry({
   description:
     "Turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
   register(api) {
+    setPluginDefaultDir(api.pluginConfig?.defaultDir);
+
     // -----------------------------------------------------------------
     // Agent tools
     // -----------------------------------------------------------------

@@ -44,7 +44,7 @@ export function seasonForDate(date: string): Season {
 }
 
 const HOLIDAY_TAGS: Record<string, string[]> = {
-  hanukkah: ["hanukkah", "chanukah", "menorah", "dreidel", "latke", "gelt", "candle"],
+  hanukkah: ["hanukkah", "chanukah", "menorah", "dreidel", "latke", "gelt"],
   shabbat: ["shabbat", "shabbos", "challah", "kiddush", "friday night"],
   passover: ["passover", "pesach", "seder", "matzah"],
   "rosh-hashanah": ["rosh hashanah", "shofar", "apples and honey"],
@@ -63,7 +63,9 @@ export function holidayHints(text: string): string[] {
   const lower = text.toLowerCase();
   const out: string[] = [];
   for (const [holiday, words] of Object.entries(HOLIDAY_TAGS)) {
-    if (words.some((w) => lower.includes(w))) out.push(holiday);
+    if (words.some((w) => new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(lower))) {
+      out.push(holiday);
+    }
   }
   return out;
 }
@@ -78,22 +80,44 @@ const STOP = new Set([
   "small", "little", "quiet", "warm", "soft", "fresh", "some", "one", "two", "three", "four", "very", "scene", "image",
 ]);
 
+/**
+ * Score one stock tag against the query. Tags match whole words (or a short
+ * inflection of a word: "snow" matches "snowy", "sled" matches "sledding"),
+ * never arbitrary substrings — otherwise "tree" matches "street" and a plain
+ * winter scene picks Christmas art.
+ */
+function tagScore(tag: string, query: string, words: Set<string>): number {
+  const t = tag.toLowerCase().trim();
+  if (!t) return 0;
+  if (t.includes(" ")) {
+    const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`).test(query) ? 5 : 0;
+  }
+  if (words.has(t)) return 3;
+  for (const w of words) {
+    if (w.length > t.length && w.length <= t.length + 4 && w.startsWith(t)) return 2;
+  }
+  return 0;
+}
+
+/** A holiday-tagged image loses this much unless the query hints at that holiday. */
+const HOLIDAY_MISMATCH_PENALTY = 6;
+
 function scoreEntry(entry: StockEntry, query: string, season: Season, holidays: string[]): number {
   const q = query.toLowerCase();
   const words = new Set(tokenize(query));
   let score = 0;
   for (const tag of entry.tags ?? []) {
-    const t = tag.toLowerCase();
-    if (q.includes(t)) score += t.includes(" ") ? 5 : 3;
-    else if (words.has(t)) score += 2;
-    else if (t.length > 4 && q.includes(t.slice(0, 4))) score += 0.5;
+    score += tagScore(tag, q, words);
   }
   for (const h of entry.holidays ?? []) {
     if (holidays.includes(h.toLowerCase())) score += 6;
   }
   if (entry.seasons?.includes(season)) score += 1.5;
   if (entry.seasons?.includes("any")) score += 0.5;
-  if (entry.holidays?.length && !entry.holidays.some((h) => holidays.includes(h.toLowerCase()))) score -= 0.75;
+  if (entry.holidays?.length && !entry.holidays.some((h) => holidays.includes(h.toLowerCase()))) {
+    score -= HOLIDAY_MISMATCH_PENALTY;
+  }
   return score;
 }
 
