@@ -110,6 +110,8 @@ It is also built as a real OpenClaw plugin rather than a one-off prompt: discove
 
 Requirements: OpenClaw ≥ 2026.5.17, Node 24.22.1+ (or 26.12.1+), and Chrome/Chromium for the press wave. No paid service is required; weather, search, calendar, and image generation are optional and fall back gracefully.
 
+Package: [clawhub.ai/maplepaladin73/plugins/daily-paper](https://clawhub.ai/maplepaladin73/plugins/daily-paper) · Source: [github.com/maplepaladin73/openclaw-plugin-daily-paper](https://github.com/maplepaladin73/openclaw-plugin-daily-paper)
+
 ```bash
 # From ClawHub
 openclaw plugins install @maplepaladin73/openclaw-plugin-daily-paper --accept-capabilities
