@@ -9,6 +9,7 @@
 - Demo video: https://github.com/maplepaladin73/openclaw-plugin-daily-paper/blob/main/docs/demo.mp4
 - Sample edition: https://github.com/maplepaladin73/openclaw-plugin-daily-paper/blob/main/docs/sample-edition.png
 - ClawHub package: https://clawhub.ai/maplepaladin73/plugins/daily-paper
+- Live DEV post: https://dev.to/robert_anderson/daily-paper-a-family-newspaper-press-for-openclaw-4pc9
 - Cover image: `docs/demo-thumbnail.jpg`
 
 Paste the article body below into DEV (Markdown).
@@ -66,7 +67,7 @@ Under the hood:
 - **Generic renderer.** The HTML builder assembles the page from typed content: sections appear only when present, all text is HTML-escaped, images are embedded as data URIs.
 - **Pragmatic Chromium.** The self-contained HTML is served on `127.0.0.1` just long enough for a headless screenshot, and the shot is written to a home temp path before being copied into the paper folder (snap-confined Chromium cannot reach `/tmp` or dot-directories).
 - **House art direction.** Two style presets ship with the plugin: painterly newspaper illustration (warm muted palette, clean shapes, expressive light, layered depth) and fine-line ink doodles on cream. The editorial wave writes art prompts as rich paragraphs; the art wave keeps slot sizes and aspect hints consistent.
-- **Never an empty page.** Missing art falls back to a bundled stock library of 50 holiday, seasonal, and everyday illustrations, chosen by prompt words, holiday hints, and season.
+- **Never an empty page.** Missing art falls back to a bundled stock library of 50 holiday, seasonal, and everyday illustrations, chosen by whole-word prompt tags, holiday hints, and season; holiday art is only used when the prompt names the holiday.
 - **Hardened boundaries.** Edition dates must be real `YYYY-MM-DD` dates and are confined to the paper's `editions/` directory; only whitelisted content fields are written; embedded images must be real PNG/JPEG/WebP/GIF files inside that edition directory, with traversal and symlink escapes rejected.
 
 **Trust boundary callout.** The editorial wave has no `exec`, `read`, or `write` tools: it receives gathered inputs through the read-only `daily_paper_brief` tool, treats web and household content as untrusted data, and saves only through the validating content tool. The art wave is a deterministic command wave (local ComfyUI only) with stock fallback, so no agent receives generic shell or filesystem access across the editorial-to-art handoff. ComfyUI responses are streamed with a 12 MiB cap, signature validation, and request deadlines.
@@ -110,8 +111,13 @@ It is also built as a real OpenClaw plugin rather than a one-off prompt: discove
 Requirements: OpenClaw ≥ 2026.5.17, Node 24.22.1+ (or 26.12.1+), and Chrome/Chromium for the press wave. No paid service is required; weather, search, calendar, and image generation are optional and fall back gracefully.
 
 ```bash
-# From ClawHub (after publication) or from the public repo:
-openclaw plugins install openclaw-plugin-daily-paper
+# From ClawHub
+openclaw plugins install @maplepaladin73/openclaw-plugin-daily-paper --accept-capabilities
+
+# ...or from the public repo
+git clone https://github.com/maplepaladin73/openclaw-plugin-daily-paper.git
+cd openclaw-plugin-daily-paper && npm install && npm run build
+openclaw plugins install path:.
 
 # See a full edition with mock data — no model, no network
 openclaw daily-paper demo
