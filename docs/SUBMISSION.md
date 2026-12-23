@@ -30,7 +30,7 @@ Every family has a morning problem. The weather is in one app, the day's schedul
 
 **Daily Paper** is an OpenClaw plugin that does that assembly while you sleep. It discovers what your OpenClaw already knows about your household, gathers the day in scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG, and sends it to the family chat.
 
-It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, six agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 50 tests, and a mock family so anyone can see a finished edition without configuring a model.
+It is a real OpenClaw plugin — not a single prompt: TypeScript tool entry, manifest, six agent tools, a CLI, a `/paper` command, wave prompts, a cron installer, 67 tests, and a mock family so anyone can see a finished edition without configuring a model.
 
 **Built with local models.** The plugin, tests, docs, and demo scripts were built in an OpenClaw agent session running DeepSeek V4.1 Flash locally on a two-node NVIDIA DGX Spark pair. The illustrations were generated locally with ComfyUI/Krea on an RTX 5090, and the demo narration used Mistral Voxtral through a local relay. No cloud coding agent was used.
 
@@ -77,7 +77,7 @@ Under the hood:
 ```text
 $ npm test
  Test Files  11 passed (11)
-      Tests  50 passed (50)
+      Tests  67 passed (67)
 
 $ npm run plugin:validate
 Plugin daily-paper is valid.
@@ -153,7 +153,7 @@ node dist/cli-standalone.js demo --dir /tmp/dp-demo
 Verification and tests:
 
 ```bash
-npm test                 # 50 tests
+npm test                 # 67 tests
 npm run plugin:validate  # "Plugin daily-paper is valid."
 openclaw daily-paper verify --sentinel "Paper setup check 4F7K" --strict
 ```
