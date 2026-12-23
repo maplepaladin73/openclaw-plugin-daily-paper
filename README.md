@@ -298,6 +298,10 @@ node dist/cli-standalone.js demo --dir /tmp/dp-demo
 
 The idea and renderer evolved from a personal daily family newspaper that has run in one OpenClaw home since late October 2026. Everything in this repository — the plugin, CLI, discovery, wave commands, content validation, generic HTML renderer, mock family, tests, and docs — is new work created for the OpenClaw Challenge: Round 2. No personal data, prompts, or credentials from the original home instance are included.
 
+## Credits
+
+Daily Paper was built with a local model, and that model runs on someone else's engineering. The DeepSeek V4.1 Flash engine used to build this plugin — the reproducible Docker/vLLM deployment, DGX Spark fabric tuning, expert streaming, and benchmarks — is [**spark-ds41f**](https://github.com/christopherowen/spark-ds41f) by [**Christopher Owen**](https://github.com/christopherowen) (Apache-2.0). Without it this project would have been written by a cloud model, or not at all. Thank you, Mr. Owen.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

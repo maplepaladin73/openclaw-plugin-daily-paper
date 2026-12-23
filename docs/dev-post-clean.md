@@ -160,4 +160,6 @@ The newer sections are deliberately careful about other people's words: the dail
 
 No paid service is required. Optional providers: the author's demo narration used Mistral Voxtral TTS via a local relay; the demo art used the same Krea 2 ComfyUI workflow as the optional art backend. Everything in the repo is MIT-licensed.
 
+**Credit where it is due.** The local model that built this plugin — DeepSeek V4.1 Flash on a two-node DGX Spark pair — runs on the deployment and tuning engine [spark-ds41f](https://github.com/christopherowen/spark-ds41f) by [Christopher Owen](https://github.com/christopherowen) (Apache-2.0). His reproducible Docker/vLLM stack, fabric tuning, and expert-streaming work is what made a local build practical on this hardware. Thank you, Mr. Owen.
+
 *Built with OpenClaw on a mini PC and a Mac mini. The type is DejaVu Serif because a newspaper should look like a newspaper.*
