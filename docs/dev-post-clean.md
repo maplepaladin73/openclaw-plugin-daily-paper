@@ -156,6 +156,8 @@ The `verify --sentinel` flow is the acceptance test for setup: add the sentinel 
 
 The idea and the page design grew out of a personal daily family newspaper that has run in my OpenClaw home since late October 2026. This repository — plugin, CLI, discovery, wave commands, validation, generic renderer, prompts, mock family, tests, and docs — is new work created for this challenge. No personal data, prompts, credentials, or family content from the original home instance are included. The mock family and sample art are fictional/original.
 
+The newer sections are deliberately careful about other people's words: the daily sentence is written by the paper unless the household supplies a line and its source, in which case the source is printed with it. Nothing in the package quotes, names, or implies a real living person.
+
 No paid service is required. Optional providers: the author's demo narration used Mistral Voxtral TTS via a local relay; the demo art used the same Krea 2 ComfyUI workflow as the optional art backend. Everything in the repo is MIT-licensed.
 
 *Built with OpenClaw on a mini PC and a Mac mini. The type is DejaVu Serif because a newspaper should look like a newspaper.*
