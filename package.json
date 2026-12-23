@@ -21,7 +21,8 @@
     "docs/SECURITY.md",
     "docs/ARCHITECTURE.md",
     "docs/sample-cover.jpg",
-    "docs/demo-thumbnail.jpg"
+    "docs/demo-thumbnail.jpg",
+    "docs/sample-back-page.png"
   ],
   "peerDependencies": {
     "openclaw": ">=2026.5.17"

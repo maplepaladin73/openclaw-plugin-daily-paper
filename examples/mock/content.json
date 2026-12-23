@@ -215,10 +215,10 @@
   "tagline": "Maplewood's morning paper · demo edition",
   "hero_image": "art/demo-hero.png",
   "mindful": {
-    "sentence": "I am not required to carry more than this moment at this moment.",
-    "source": "Emily",
+    "sentence": "Today I only have to do the next small thing.",
+    "source": "the paper",
     "exhale": "One long breath out, longer than the breath in.",
-    "smile": "Tell the kids one thing you liked about today.",
+    "smile": "Tell someone one thing you liked about today.",
     "encouragement": "Good days are built out of ordinary ones."
   },
   "together": [

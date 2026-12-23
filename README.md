@@ -23,6 +23,8 @@ discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ─�
 - **A real art desk, and a stock library.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes. If no local generator is available (or a slot fails), the press fills missing images from a bundled stock library of 50 holiday/seasonal/everyday Krea illustrations — Hanukkah, Shabbat, Christmas, Kwanzaa, New Year, spring, autumn, summer, winter and general — matched to the prompt, holiday, and season. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
 - **Graceful failure.** Weather unavailable? The page still renders. No image generator? The stock library fills every slot. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
 
+![The back page: run sheet, activity ideas, priming, and a sentence for today](docs/sample-back-page.png)
+
 **Demo video (100 seconds, narrated):** [docs/demo.mp4](docs/demo.mp4) · [captions](docs/demo.srt)
 
 [![Watch the demo](docs/demo-thumbnail.jpg)](docs/demo.mp4)
