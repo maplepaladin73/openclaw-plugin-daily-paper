@@ -29,7 +29,12 @@ export function deliveryInstructions(config: PaperConfig): string {
   if (channel && target) {
     return (
       `Use the message tool: action="send", channel="${channel}", target="${target}", ` +
-      `media="<pngPath>", caption="${config.title} — <date>". ` +
+      `message="${config.title} — <date> — open the PDF for the full-resolution edition", ` +
+      `attachments=[{"type":"file","media":"<pdfPath>","name":"<date>.pdf","mimeType":"application/pdf"}]. ` +
+      `Send the PDF as a DOCUMENT, not as an image: chat channels downscale image attachments ` +
+      `(OpenClaw caps outbound images at 2048px on the long side), which makes a tall front page ` +
+      `unreadable on a phone. The PDF keeps full resolution and zooms. ` +
+      `If no PDF was produced, send the PNG instead: media="<pngPath>". ` +
       `Do not send any other text or attachments.`
     );
   }

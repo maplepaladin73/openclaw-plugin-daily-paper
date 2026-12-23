@@ -201,11 +201,54 @@
       "An outdoor winter market on a village green at dusk: wooden stalls with striped awnings, strings of warm bulbs between bare trees, steam rising from a soup pot, a child pulling a wooden sled, glowing lanterns across snow."
     ],
     "doodles": [
-      "A tiny cup of cocoa beside an open library book, a little steam curl rising, a pair of mittens under the cup.",
-      "A small scarf wrapped around a wooden lamp post, one loose end trailing in the wind, a single snowflake beside it."
+      {
+        "prompt": "A tiny figure in a winter coat looking up at a snow-laden branch.",
+        "caption": "First snow on the lane"
+      },
+      {
+        "prompt": "A small kitchen window with a warm light on and a cat on the sill.",
+        "caption": "Kitchen light left on"
+      }
     ]
   },
   "signoff": "…a warm and well-read week.",
   "tagline": "Maplewood's morning paper · demo edition",
-  "hero_image": "art/demo-hero.png"
+  "hero_image": "art/demo-hero.png",
+  "mindful": {
+    "sentence": "I am not required to carry more than this moment at this moment.",
+    "source": "Emily",
+    "exhale": "One long breath out, longer than the breath in.",
+    "smile": "Tell the kids one thing you liked about today.",
+    "encouragement": "Good days are built out of ordinary ones."
+  },
+  "together": [
+    {
+      "title": "Magic of Lights at Wesley Clover Parks",
+      "body": "Drive-through light show on a two-kilometre route, over two million lights, one price per car. Stay in the car on a wet or bitter night.",
+      "when": "Nightly to Jan 2",
+      "fit": "Fits: all ages",
+      "cost": "paid, per car",
+      "where": "Kanata",
+      "src": "wesleycloverparks.com (example listing)"
+    },
+    {
+      "title": "Free Thursday at the National Gallery",
+      "body": "Free admission every Thursday from 5 to 8 p.m., with art activities and tours on. One wing is plenty with a small child.",
+      "when": "Thursdays 5–8 p.m.",
+      "fit": "Fits: older children",
+      "cost": "free",
+      "where": "Downtown",
+      "src": "gallery.ca (example listing)"
+    }
+  ],
+  "priming": [
+    {
+      "when": "09:30",
+      "title": "Bram to the dentist",
+      "label": "Appointment",
+      "prepare": "Health card in the wallet. Note where it hurts before you go in.",
+      "first_step": "Put the card in your coat pocket now.",
+      "proximity": "this morning"
+    }
+  ]
 }

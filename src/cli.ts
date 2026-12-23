@@ -209,7 +209,7 @@ export function registerDailyPaperCli(program: Command): void {
 
   root
     .command("render")
-    .description("Render the edition PNG (validate → HTML → headless Chromium)")
+    .description("Render the edition PNG + full-resolution PDF (validate → HTML → headless Chromium)")
     .option("-d, --dir <path>", "Paper directory")
     .option("--date <YYYY-MM-DD>", "Edition date (default: today)")
     .option("--keep-html", "Keep the intermediate HTML")
@@ -221,7 +221,8 @@ export function registerDailyPaperCli(program: Command): void {
         const r = await renderEdition({ paperDir: loaded.paperDir, date, config: loaded.config, keepHtml: Boolean(opts.keepHtml) });
         if (opts.json) printJson(r);
         else {
-          process.stdout.write(`${r.pngPath}\n`);
+          process.stdout.write(`png: ${r.pngPath}\n`);
+          if (r.pdfPath) process.stdout.write(`pdf: ${r.pdfPath}\n`);
           for (const w of r.warnings) process.stderr.write(`warning: ${w}\n`);
         }
       } catch (e) {
@@ -296,7 +297,7 @@ export function registerDailyPaperCli(program: Command): void {
     .action(async (opts: { dir?: string; date?: string; json?: boolean }) => {
       try {
         const r = await demoEdition({ dir: opts.dir, date: opts.date });
-        if (opts.json) printJson({ paperDir: r.paperDir, date: r.date, pngPath: r.pngPath, warnings: r.warnings });
+        if (opts.json) printJson({ paperDir: r.paperDir, date: r.date, pngPath: r.pngPath, pdfPath: r.render.pdfPath ?? null, warnings: r.warnings });
         else {
           process.stdout.write(`${r.pngPath}\n`);
           for (const w of r.warnings) process.stderr.write(`warning: ${w}\n`);

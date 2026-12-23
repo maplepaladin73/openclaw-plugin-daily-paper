@@ -2,23 +2,30 @@
 
 **An OpenClaw plugin that turns your agent into a family newspaper press.**
 
-Every morning while you sleep, OpenClaw discovers what it already knows about your household, gathers the day in a few scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG, and delivers it to your family chat.
+![A Daily Paper edition: masthead, illustrated hero lead, and a rail of the day's cards](docs/sample-cover.jpg)
+
+Every morning while you sleep, OpenClaw discovers what it already knows about your household, gathers the day in a few scheduled waves, writes and illustrates a one-page newspaper, renders it to a PNG and a full-resolution PDF, and delivers it to your family chat.
 
 It is built for a real problem: keeping a busy household informed without anyone having to assemble the picture themselves. Weather, the day's calendar and routines, the handful of stories that actually matter to this family, real outings, to-dos, holiday planning, and a shopping list — in one warm, readable page instead of six apps and a group chat.
 
 ```
 discovery ──▶ wire ──▶ local ──▶ editorial ──▶ art ──▶ press ──▶ family chat
- (sources)   (weather) (calendar)  (content)   (images)  (PNG)
+ (sources)   (weather) (calendar)  (content)   (images)  (PNG+PDF)
 ```
 
 - **Plugin, not a prompt.** TypeScript tool plugin with six agent tools, a registered CLI (`openclaw daily-paper …`), a `/paper` chat command, tested wave logic, and a wave installer that registers the cron jobs with exact prompts and tool allowlists.
 - **Year-round by design.** Nothing in the renderer or prompts assumes a holiday or season. Christmas, Hanukkah, a winter fair, a summer road trip, a tax deadline — it is all just calendar items, planner entries, and household profile.
+- **Readable where it lands.** The press renders the page twice: a PNG for a quick look, and a full-resolution PDF that is delivered as a *document*. Chat channels downscale image attachments (OpenClaw caps outbound images at 2048px on the long side), which turns a tall front page into unreadable mush on a phone; the PDF keeps every pixel and prints at a comfortable ~8.5pt body size.
+- **A page for the person reading it, not just the household.** Three optional sections turn the paper from a status board into something warmer: `together` (suggested family activities — *ideas, not appointments* — that may be real sourced local listings with a place and a named source, filtered by season and by when they close), `priming` ("Before You Go": each of today's appointments with what to have ready and the single first step, which is the shape OT guidance actually asks for), and `mindful` (a daily grounding sentence with attribution plus "time to exhale" and "time to smile"). All disappear when empty. The editorial prompt is explicit that the hero must never be a chore list, and content validation rejects a headline that opens with an instruction verb.
+- **Two pages, and a readable one.** Two pages is the default (`render.pages: 1` gives one long sheet); the press splits at a page break into a front page (news) and a back page (run sheet, horizon, ideas, priming, sentence). A single tall sheet halved the type size; two shorter sheets roughly double it. The run sheet itself carries scheduled pause points and splits any free block over 90 minutes at hourly boundaries with a real 5-minute break — while an interrupted block stays whole and says how many appointments fall inside it, rather than inventing a schedule the calendar contradicts.
 - **Honest-size sections.** The content schema lets the editorial wave drop any section it has no real material for. Empty outings disappear instead of leaving placeholder picks. Every story names its source.
 - **Safe by default.** Discovery is read-only, runs locally, and never copies secrets. The public demo uses a fictional family and bundled sample art. The paper is built from your own files and tools unless you explicitly configure a delivery target or an LLM endpoint.
 - **A real art desk, and a stock library.** The plugin can drive the same local ComfyUI pipeline the original paper uses — Krea 2 Turbo + Realism LoRAs, fixed 8-step workflow, ported house style suffixes, separate ink-on-cream doodle style, slot-specific sizes. If no local generator is available (or a slot fails), the press fills missing images from a bundled stock library of 50 holiday/seasonal/everyday Krea illustrations — Hanukkah, Shabbat, Christmas, Kwanzaa, New Year, spring, autumn, summer, winter and general — matched to the prompt, holiday, and season. Demo editions ship real Krea-generated illustrations so the mock page looks like the real thing.
 - **Graceful failure.** Weather unavailable? The page still renders. No image generator? The stock library fills every slot. Calendar missing? Discovery says so before the first run. Chromium missing? You get a named blocker, not a silent empty file.
 
 **Demo video (100 seconds, narrated):** [docs/demo.mp4](docs/demo.mp4) · [captions](docs/demo.srt)
+
+[![Watch the demo](docs/demo-thumbnail.jpg)](docs/demo.mp4)
 
 This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) (**All I Want for Clawmas** track).
 
@@ -32,7 +39,7 @@ This project was built for the [OpenClaw Challenge: Round 2](https://dev.to/chal
 | 05:25 | `local` | Calendar + routines + to-dos + holiday planner + shopping list → today's run sheet, horizon, and back-page boxes. |
 | 05:40 | `editorial` | Agent reads the gathered files and the discovery map, optionally searches for a few relevant stories, and saves the day's structured content JSON. |
 | 05:55 | `art` | Agent generates the hero illustration, optional thumbnails, outings art, and 1–4 margin doodles. Missing art is filled from the bundled stock library at press time. |
-| 06:05 | `press` | Validate → HTML → PNG (headless Chromium) → deliver through OpenClaw messaging. |
+| 06:05 | `press` | Validate → HTML → PNG + PDF (headless Chromium) → deliver the PDF as a document through OpenClaw messaging. |
 
 The exact times, timezone, title, edition line, location, delivery target, and whether art/outings/word-of-the-day sections appear are all in `paper.json`.
 
@@ -40,7 +47,7 @@ The exact times, timezone, title, edition line, location, delivery target, and w
 
 Requirements: OpenClaw ≥ 2026.5.17 (developed and validated against 2026.12.14), Node 24.22.1+ (or 26.12.1+), and Chrome/Chromium for the press wave.
 
-`openclaw plugins validate` checks generated metadata and needs a host new enough to expose `defineToolPlugin` metadata (2026.12.14 does; 2026.12.6 rejects `definePluginEntry` entries with "does not expose tool or feature authoring metadata"). Installing and running the plugin is unaffected; `npm run plugin:validate` uses the pinned devDependency.
+Installation and use do not require `openclaw plugins validate`; that command only checks generated plugin metadata and needs a recent host SDK. See **Development** at the end if you want to run it.
 
 ```bash
 # 1. Install the plugin from ClawHub (owner-scoped package name)
@@ -54,7 +61,7 @@ openclaw plugins install path:.
 # 2. See a full edition with mock data — no model, no network
 openclaw daily-paper demo
 
-# 3. Set up your own paper directory (runs discovery; does NOT register cron yet)
+# 3. Set up your own paper directory (creates paper.json and runs discovery once)
 openclaw daily-paper install \
   --title "The Hollis Paper" \
   --edition "Maplewood Edition" \
@@ -62,16 +69,16 @@ openclaw daily-paper install \
   --timezone "America/Toronto" \
   --channel telegram --target "<chat id>"
 
-# 4. Read the discovery map, then register the five cron waves
-openclaw daily-paper discover
-
-# 5. Check that your real to-do list and calendar are picked up
+# 4. Check that your real to-do list and calendar are picked up
 openclaw daily-paper verify
 
+# 5. Register the five morning cron waves
 openclaw daily-paper install --register
 ```
 
-`demo` writes a self-contained edition under `./.daily-paper-demo/editions/<date>/daily-paper-<date>.png`. The bundled family is fictional (Sam, Jordan, Bram, Lucy, and Pepper the rabbit); the bundled illustrations in `assets/sample/` were generated with the plugin’s own Krea 2 art backend and are part of the repo.
+`discover` can be re-run any time the household's sources change.
+
+`demo` writes a self-contained edition under `./.daily-paper-demo/editions/<date>/daily-paper-<date>.png` and a full-resolution `daily-paper-<date>.pdf` beside it. The bundled family is fictional (Sam, Jordan, Bram, Lucy, and Pepper the rabbit); the bundled illustrations in `assets/sample/` were generated with the plugin’s own Krea 2 art backend and are part of the repo.
 
 ### Verify your setup (especially to-dos)
 
@@ -177,7 +184,8 @@ Secret-like keys are never copied; discovery does not read credentials. The map 
   "extraLocations": [],
   "footer": "The Daily Paper · assembled by OpenClaw",
   "signoff": "…a brilliant day ahead.",
-  "sections": { "outings": true, "doodles": true, "horizon": true, "word": true, "boxes": true },
+  "sections": { "outings": true, "doodles": true, "horizon": true, "word": true, "boxes": true,
+                "together": true, "mindful": true, "priming": true },
   "schedule": {
     "wire": "30 4 * * *",
     "local": "25 5 * * *",
@@ -186,7 +194,7 @@ Secret-like keys are never copied; discovery does not read credentials. The map 
     "press": "5 6 * * *"
   },
   "delivery": { "channel": "", "target": "" },
-  "render": { "chromiumPath": "", "width": 1400, "height": 5200, "trim": true },
+  "render": { "chromiumPath": "", "width": 1400, "height": 5200, "trim": true, "pdf": true, "pages": 2 },
   "llm": { "baseUrl": "", "model": "", "apiKeyEnv": "" },
   "art": {
     "backend": "host",

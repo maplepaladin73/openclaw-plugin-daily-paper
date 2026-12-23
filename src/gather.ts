@@ -362,6 +362,13 @@ export interface LocalData {
   sources: { calendar: string };
 }
 
+function fmtClock(minutes: number): string {
+  const m = ((minutes % 1440) + 1440) % 1440;
+  const hh = String(Math.floor(m / 60)).padStart(2, "0");
+  const mm = String(m % 60).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
 function fmtEventLabel(e: CalEvent): string {
   const d = e.date;
   const shortDay = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }).format(parseDateOnly(d));
@@ -392,7 +399,65 @@ export async function gatherLocal(paperDir: string, config: PaperConfig, date: s
     const line = e.time ? `${e.time} ${e.title}` : e.title;
     if (!runSheet.some((r) => r.includes(e.title))) runSheet.push(line);
   }
-  if (!runSheet.length) notes.push("run sheet is empty");
+
+  // Schedule accommodations (Rob, 2026-12-23). A run sheet of back-to-back
+  // appointments is a work order; the OT guidance this feature is built around is
+  // a short break after every hour of sustained work, plus two deliberate pauses
+  // a day. Applied here, deterministically, so the editorial model cannot omit it.
+  const RANGE_RE = /^(\d{2}):(\d{2})-(\d{2}):(\d{2})\s+(.*)$/;
+  const toMin = (hh: string, mm: string) => Number(hh) * 60 + Number(mm);
+  type Span = { start: number; end: number; title: string; text: string };
+  const spans: Span[] = [];
+  const untimed: string[] = [];
+  for (const line of runSheet) {
+    const m = RANGE_RE.exec(line);
+    if (m) spans.push({ start: toMin(m[1], m[2]), end: toMin(m[3], m[4]), title: m[5], text: line });
+    else {
+      const single = /^(\d{2}):(\d{2})\s+(.*)$/.exec(line);
+      if (single) {
+        const st = toMin(single[1], single[2]);
+        spans.push({ start: st, end: st, title: single[3], text: line });
+      } else untimed.push(line);
+    }
+  }
+  const BREAK = "\u2014 5-minute break \u2014 stand up, water, look out a window";
+  const out: string[] = [...untimed];
+  for (const sp of spans) {
+    const length = sp.end - sp.start;
+    if (length < 90) {
+      out.push(sp.text);
+      continue;
+    }
+    const inside = spans.filter(
+      (o) => o !== sp && o.start < sp.end && o.end > sp.start && o.start >= sp.start && o.end <= sp.end,
+    );
+    if (inside.length) {
+      // Interrupted block: do not invent sub-blocks that contradict the calendar.
+      out.push(sp.text);
+      out.push(
+        `\u2014 note \u2014 ${inside.length} appointment${inside.length === 1 ? "" : "s"} ` +
+          `fall${inside.length === 1 ? "s" : ""} inside this block; work around ` +
+          `${inside.length === 1 ? "it" : "them"}`,
+      );
+      continue;
+    }
+    // Free block: hourly segments separated by a real break.
+    let cur = sp.start;
+    const cuts: number[] = [];
+    for (let c = sp.start + 60; c <= sp.end - 15; c += 60) cuts.push(c);
+    if (!cuts.length) {
+      out.push(sp.text);
+      continue;
+    }
+    for (const c of cuts) {
+      out.push(`${fmtClock(cur)}-${fmtClock(c)} ${sp.title}`);
+      out.push(BREAK);
+      cur = c + 5;
+    }
+    const endPadded = sp.end + 5 * cuts.length;
+    out.push(`${fmtClock(cur)}-${fmtClock(endPadded)} ${sp.title}`);
+  }
+  if (!out.length) notes.push("run sheet is empty");
 
   const horizon: Array<{ label: string; text: string }> = upcoming
     .filter((e) => e.date > date)

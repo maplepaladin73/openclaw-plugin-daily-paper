@@ -1,6 +1,6 @@
 {
   "name": "openclaw-plugin-daily-paper",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -15,10 +15,13 @@
     "assets",
     "prompts",
     "examples",
-    "docs",
     "openclaw.plugin.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "docs/SECURITY.md",
+    "docs/ARCHITECTURE.md",
+    "docs/sample-cover.jpg",
+    "docs/demo-thumbnail.jpg"
   ],
   "peerDependencies": {
     "openclaw": ">=2026.5.17"
@@ -43,7 +46,7 @@
       "openclawVersion": "2026.12.6"
     }
   },
-  "description": "Daily Paper — turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
+  "description": "Daily Paper \u2014 turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
   "license": "MIT",
   "bin": {
     "openclaw-daily-paper": "dist/cli-standalone.js"

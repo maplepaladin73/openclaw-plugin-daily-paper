@@ -44,6 +44,10 @@ export function loadWire(paperDir: string, date: string): WireData | null {
 export interface EditionRenderSummary {
   date: string;
   pngPath: string;
+  /** Second sheet when render.pages = 2. */
+  page2Path?: string;
+  /** Full-resolution PDF beside the PNG (absent if PDF generation was off or failed). */
+  pdfPath?: string;
   htmlPath: string;
   contentPath: string;
   warnings: string[];
@@ -76,6 +80,8 @@ export async function renderEdition(opts: {
   const summary: EditionRenderSummary = {
     date,
     pngPath: paths.png,
+    page2Path: press.page2Path,
+    pdfPath: press.pdfPath,
     htmlPath: paths.html,
     contentPath: paths.content,
     warnings: [...built.warnings, ...press.warnings],
@@ -87,6 +93,8 @@ export async function renderEdition(opts: {
     date,
     renderedAt: new Date().toISOString(),
     pngPath: paths.png,
+    page2Path: press.page2Path ?? null,
+    pdfPath: press.pdfPath ?? null,
     htmlPath: opts.keepHtml ? paths.html : null,
     warnings: summary.warnings,
     chromium: press.chromium,
@@ -95,6 +103,8 @@ export async function renderEdition(opts: {
   writeJson(path.join(paperDir, "latest.json"), {
     date,
     pngPath: paths.png,
+    page2Path: press.page2Path ?? null,
+    pdfPath: press.pdfPath ?? null,
     renderedAt: new Date().toISOString(),
   });
   if (opts.keepHtml === false) {

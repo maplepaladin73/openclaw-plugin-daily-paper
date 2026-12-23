@@ -2,7 +2,7 @@
   "id": "daily-paper",
   "name": "Daily Paper",
   "description": "Turns OpenClaw into a family newspaper press: discovers resources, gathers the day in scheduled waves, writes and illustrates an edition, renders it, and delivers it.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "activation": {
     "onStartup": true
   },
@@ -29,7 +29,7 @@
   "cliCommands": [
     {
       "name": "daily-paper",
-      "description": "Daily Paper — a family newspaper assembled by OpenClaw",
+      "description": "Daily Paper \u2014 a family newspaper assembled by OpenClaw",
       "hasSubcommands": true
     }
   ]

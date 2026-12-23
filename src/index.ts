@@ -150,8 +150,10 @@ export default definePluginEntry({
           keepHtml: Boolean(params.keepHtml),
         });
         const warn = r.warnings.length ? `\nwarnings:\n- ${r.warnings.join("\n- ")}` : "";
-        return textResult(`Rendered ${r.pngPath} (${date}).${warn}`, {
+        const pdfNote = r.pdfPath ? `\nPDF (deliver this as a document): ${r.pdfPath}` : "";
+        return textResult(`Rendered ${r.pngPath} (${date}).${pdfNote}${warn}`, {
           pngPath: r.pngPath,
+          pdfPath: r.pdfPath ?? null,
           htmlPath: r.htmlPath,
           date,
           warnings: r.warnings,

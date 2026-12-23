@@ -26,6 +26,12 @@ export interface PaperConfig {
     horizon: boolean;
     word: boolean;
     boxes: boolean;
+    /** "Together This Week" family activity ideas. */
+    together?: boolean;
+    /** "A sentence for today" + exhale/smile pauses. */
+    mindful?: boolean;
+    /** "Before You Go" priming for the day's appointments. */
+    priming?: boolean;
   };
   schedule: {
     wire: string;
@@ -43,6 +49,10 @@ export interface PaperConfig {
     width: number;
     height: number;
     trim: boolean;
+    /** Also write a full-resolution PDF beside the PNG (default true). */
+    pdf?: boolean;
+    /** 2 = front/back pages split at the marker (default), 1 = one long sheet. */
+    pages?: 1 | 2;
   };
   sources: string;
   sessions: {
@@ -85,7 +95,7 @@ export function defaultConfig(partial: Partial<PaperConfig> = {}): PaperConfig {
     extraLocations: [],
     footer: "The Daily Paper · assembled by OpenClaw",
     signoff: "…a brilliant day ahead.",
-    sections: { outings: true, doodles: true, horizon: true, word: true, boxes: true },
+    sections: { outings: true, doodles: true, horizon: true, word: true, boxes: true, together: true, mindful: true, priming: true },
     schedule: {
       wire: "30 4 * * *",
       local: "25 5 * * *",
@@ -94,7 +104,7 @@ export function defaultConfig(partial: Partial<PaperConfig> = {}): PaperConfig {
       press: "5 6 * * *",
     },
     delivery: { channel: "", target: "" },
-    render: { chromiumPath: "", width: 1400, height: 5200, trim: true },
+    render: { chromiumPath: "", width: 1400, height: 5200, trim: true, pdf: true, pages: 2 },
     sources: "sources.json",
     sessions: { scan: false, allowedAgents: [] },
     art: defaultArtConfig(),

@@ -284,7 +284,7 @@ export async function generateArtForEdition(opts: {
     hero?: string;
     stories?: string[];
     outings?: string[];
-    doodles?: string[];
+    doodles?: (string | { prompt: string; caption?: string })[];
   };
   const want = (kind: ArtKind) => !opts.only || opts.only === kind;
   const run = async (kind: ArtKind, prompt: string | undefined, fileBase: string): Promise<string | null> => {
@@ -357,8 +357,15 @@ export async function generateArtForEdition(opts: {
         made.push(existing);
         continue;
       }
-      const rel = await run("doodle", doodlePrompts[i], `doodle${i + 1}`);
-      if (rel) made.push({ image: rel, caption: "From the Art Desk" });
+      // A doodle may be a bare prompt or {prompt, caption}. The caption is what
+      // connects the sketch to a story on the page; an uncaptioned doodle reads
+      // as a random drawing, so the empty placeholder is the last resort only.
+      const entry = doodlePrompts[i];
+      const prompt = typeof entry === "string" ? entry : entry?.prompt ?? "";
+      const caption = typeof entry === "string" ? "" : (entry?.caption ?? "").trim();
+      if (!prompt) continue;
+      const rel = await run("doodle", prompt, `doodle${i + 1}`);
+      if (rel) made.push({ image: rel, caption: caption || "From the Art Desk" });
     }
     if (made.length) c.doodles = made;
   }

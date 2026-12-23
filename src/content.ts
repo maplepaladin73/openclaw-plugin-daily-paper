@@ -33,6 +33,42 @@ export interface BoxItem {
   text: string;
 }
 
+export interface MindfulContent {
+  /** The day's grounding line ("sentence statement"). */
+  sentence: string;
+  /** Who the line belongs to (a person, or "Emily"). Never guess a therapist. */
+  source?: string;
+  exhale?: string;
+  smile?: string;
+  encouragement?: string;
+}
+
+export interface PrimingItem {
+  /** Clock time of the appointment, e.g. "10:00". */
+  when: string;
+  title: string;
+  /** Short kind label, e.g. "Therapy", "School run". */
+  label?: string;
+  /** What to have ready. */
+  prepare: string;
+  /** The single first action. */
+  first_step?: string;
+  /** How far off it is: now | within the hour | later this morning | ... */
+  proximity?: string;
+}
+
+export interface ActivityIdea {
+  title: string;
+  body: string;
+  when?: string;
+  fit?: string;
+  cost?: string;
+  /** Where it is, for real local options. */
+  where?: string;
+  /** Named source, so a reader can check the listing. */
+  src?: string;
+}
+
 export interface BoxContent {
   title: string;
   items: BoxItem[];
@@ -50,6 +86,12 @@ export interface EditionContent {
   stories?: StoryContent[];
   outings?: OutingContent[];
   boxes?: BoxContent[];
+  /** Daily sentence + pause points + encouragement (deterministic, optional). */
+  mindful?: MindfulContent | null;
+  /** Suggested family activity ideas — explicitly ideas, never calendar events. */
+  together?: ActivityIdea[];
+  /** Ahead-of-time priming for the day's real appointments. */
+  priming?: PrimingItem[];
   run_sheet?: BoxItem[] | string[];
   horizon?: BoxItem[];
   word?: { term: string; def: string } | null;
@@ -58,7 +100,8 @@ export interface EditionContent {
     hero?: string;
     stories?: string[];
     outings?: string[];
-    doodles?: string[];
+    /** A bare prompt, or {prompt, caption} so the sketch can name what it refers to. */
+    doodles?: (string | { prompt: string; caption?: string })[];
   };
   signoff?: string;
   tagline?: string;
@@ -90,6 +133,9 @@ const ROOT_KEYS = [
   "stories",
   "outings",
   "boxes",
+  "mindful",
+  "together",
+  "priming",
   "run_sheet",
   "horizon",
   "word",
@@ -141,17 +187,40 @@ export function validateContent(content: unknown): ValidationResult {
   } else {
     rejectUnknown(content.hero, ["headline", "body", "tag", "badge"], "hero", errors);
     checkText(content.hero.headline, "hero.headline", errors, 160);
+    // A headline reports the day; it does not assign work (Rob, 2026-12-23).
+    // Prompting alone was not enough - a chore headline shipped on 2026-12-23
+    // ("do the lane and barn door in daylight"), so the rule is enforced here.
+    if (typeof content.hero.headline === "string") {
+      const head = content.hero.headline.trim();
+      const first = head.split(/\s+/)[0]?.replace(/[.,:;!?"'\u201c\u201d]/g, "").toLowerCase() ?? "";
+      const BANNED_OPENERS = [
+        "do", "get", "finish", "clear", "fix", "check", "remember",
+        "clean", "scrape", "shovel", "haul", "repair", "patch", "call",
+      ];
+      if (BANNED_OPENERS.includes(first)) {
+        errors.push(
+          `hero.headline: starts with an instruction verb ("${first}") - a headline ` +
+            `reports the day, it does not assign work`,
+        );
+      }
+      if (/\b(barn|eaves|gutter|gutters)\b/i.test(head)) {
+        errors.push(
+          "hero.headline: leads with property maintenance; put chores in the run sheet or a rail tile",
+        );
+      }
+    }
     checkText(content.hero.body, "hero.body", errors, 900);
     if (content.hero.tag !== undefined) checkText(content.hero.tag, "hero.tag", errors, 40, false);
     if (content.hero.badge !== undefined) checkText(content.hero.badge, "hero.badge", errors, 16, false);
   }
   if (content.hero_image !== undefined) checkText(content.hero_image, "hero_image", errors, 500, false);
 
-  // rail 2-4
+  // rail 0-4: honest-size. Padding a quiet day with soft tiles is worse than
+  // showing two, or none (the rail collapses and the hero takes the width).
   if (!Array.isArray(content.rail)) {
-    errors.push("rail: required array of 2-4 tiles");
-  } else if (content.rail.length < 2 || content.rail.length > 4) {
-    errors.push(`rail: must contain 2-4 tiles (got ${content.rail.length})`);
+    errors.push("rail: required array of 0-4 tiles");
+  } else if (content.rail.length > 4) {
+    errors.push(`rail: at most 4 tiles (got ${content.rail.length})`);
   } else {
     content.rail.forEach((tile, i) => {
       const p = `rail[${i}]`;
@@ -248,6 +317,62 @@ export function validateContent(content: unknown): ValidationResult {
     }
   }
 
+  // mindful (optional)
+  if (content.mindful !== undefined && content.mindful !== null) {
+    if (!isObj(content.mindful)) errors.push("mindful: must be an object or null");
+    else {
+      rejectUnknown(content.mindful, ["sentence", "source", "exhale", "smile", "encouragement"], "mindful", errors);
+      checkText(content.mindful.sentence, "mindful.sentence", errors, 220);
+      if (content.mindful.source !== undefined) checkText(content.mindful.source, "mindful.source", errors, 60, false);
+      for (const k of ["exhale", "smile", "encouragement"] as const) {
+        if (content.mindful[k] !== undefined) checkText(content.mindful[k], `mindful.${k}`, errors, 220, false);
+      }
+    }
+  }
+
+  // together: 0-4 activity ideas
+  if (content.together !== undefined) {
+    if (!Array.isArray(content.together)) errors.push("together: must be an array");
+    else {
+      if (content.together.length > 4) errors.push(`together: at most 4 ideas (got ${content.together.length})`);
+      content.together.forEach((idea, i) => {
+        const p = `together[${i}]`;
+        if (!isObj(idea)) {
+          errors.push(`${p}: must be an object`);
+          return;
+        }
+        rejectUnknown(idea, ["title", "body", "when", "fit", "cost", "where", "src"], p, errors);
+        checkText(idea.title, `${p}.title`, errors, 100);
+        checkText(idea.body, `${p}.body`, errors, 300);
+        for (const k of ["when", "fit", "cost", "where", "src"] as const) {
+          if (idea[k] !== undefined) checkText(idea[k], `${p}.${k}`, errors, 60, false);
+        }
+      });
+    }
+  }
+
+  // priming: 0-4 ahead-of-time preparations
+  if (content.priming !== undefined) {
+    if (!Array.isArray(content.priming)) errors.push("priming: must be an array");
+    else {
+      if (content.priming.length > 4) errors.push(`priming: at most 4 items (got ${content.priming.length})`);
+      content.priming.forEach((item, i) => {
+        const p = `priming[${i}]`;
+        if (!isObj(item)) {
+          errors.push(`${p}: must be an object`);
+          return;
+        }
+        rejectUnknown(item, ["when", "title", "label", "prepare", "first_step", "proximity"], p, errors);
+        checkText(item.when, `${p}.when`, errors, 40);
+        checkText(item.title, `${p}.title`, errors, 100);
+        checkText(item.prepare, `${p}.prepare`, errors, 300);
+        for (const k of ["label", "first_step", "proximity"] as const) {
+          if (item[k] !== undefined) checkText(item[k], `${p}.${k}`, errors, 200, false);
+        }
+      });
+    }
+  }
+
   // run_sheet
   if (content.run_sheet !== undefined) {
     if (!Array.isArray(content.run_sheet)) {
@@ -329,11 +454,21 @@ export function validateContent(content: unknown): ValidationResult {
         const arr = content.art_prompts[key];
         if (arr === undefined) continue;
         if (!Array.isArray(arr)) {
-          errors.push(`art_prompts.${key}: must be an array of strings`);
+          errors.push(`art_prompts.${key}: must be an array`);
           continue;
         }
         if (arr.length > 8) errors.push(`art_prompts.${key}: at most 8 prompts`);
-        arr.forEach((p, i) => checkText(p, `art_prompts.${key}[${i}]`, errors, 2000));
+        arr.forEach((p, i) => {
+          const at = `art_prompts.${key}[${i}]`;
+          // Doodles may be {prompt, caption} so the sketch can name what it refers to.
+          if (key === "doodles" && isObj(p)) {
+            rejectUnknown(p, ["prompt", "caption"], at, errors);
+            checkText(p.prompt, `${at}.prompt`, errors, 2000);
+            if (p.caption !== undefined) checkText(p.caption, `${at}.caption`, errors, 200, false);
+            return;
+          }
+          checkText(p, at, errors, 2000);
+        });
       }
     }
   }
@@ -368,6 +503,10 @@ export function sanitizeContent(content: unknown): EditionContent {
       return box;
     });
   }
+  if (c.mindful === null) out.mindful = null;
+  else if (isObj(c.mindful)) out.mindful = pickFields(c.mindful, ["sentence", "source", "exhale", "smile", "encouragement"]);
+  if (Array.isArray(c.together)) out.together = c.together.map((x) => pickFields(x, ["title", "body", "when", "fit", "cost", "where", "src"]));
+  if (Array.isArray(c.priming)) out.priming = c.priming.map((x) => pickFields(x, ["when", "title", "label", "prepare", "first_step", "proximity"]));
   if (Array.isArray(c.run_sheet)) out.run_sheet = c.run_sheet.map((x) => (isObj(x) ? pickFields(x, ["label", "text"]) : x));
   if (Array.isArray(c.horizon)) out.horizon = c.horizon.map((x) => (isObj(x) ? pickFields(x, ["label", "text"]) : x));
   if (c.word === null) out.word = null;
@@ -376,8 +515,14 @@ export function sanitizeContent(content: unknown): EditionContent {
   if (isObj(c.art_prompts)) {
     const ap = pickFields(c.art_prompts, ["hero", "stories", "outings", "doodles"]);
     if (ap) {
-      for (const key of ["stories", "outings", "doodles"]) {
+      for (const key of ["stories", "outings"]) {
         if (Array.isArray(ap[key])) ap[key] = (ap[key] as unknown[]).filter((x) => typeof x === "string");
+      }
+      // Doodles may be strings or {prompt, caption}; keep both shapes.
+      if (Array.isArray(ap.doodles)) {
+        ap.doodles = (ap.doodles as unknown[]).filter(
+          (x) => typeof x === "string" || (isObj(x) && typeof x.prompt === "string"),
+        );
       }
       out.art_prompts = ap;
     }

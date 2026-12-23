@@ -63,6 +63,16 @@ describe("cron wave specs", () => {
     expect(prompt).not.toContain("{{");
   });
 
+  it("delivers the PDF as a document, not the downscaled image", () => {
+    const d = deliveryInstructions(config);
+    expect(d).toContain('"type":"file"');
+    expect(d).toContain("mimeType");
+    expect(d).toContain("application/pdf");
+    expect(d.toLowerCase()).toContain("document");
+    // The PNG remains the fallback when no PDF was produced.
+    expect(d).toContain("If no PDF was produced");
+  });
+
   it("says so when delivery is not configured", () => {
     const c = defaultConfig();
     expect(deliveryInstructions(c)).toContain("No delivery channel/target");
